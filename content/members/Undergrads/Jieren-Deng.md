@@ -11,5 +11,6 @@ previousInstitution:
 currentInstitution: 
 tags: 
  - "alumn"
+left: "2017-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 

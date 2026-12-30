@@ -176,3 +176,105 @@
   row.scrollLeft = cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2;
 })();
 </script>
+
+<script>
+/* Members page: "Find a member" filters the cards and the alumni list as you type.
+   Matches every word typed, ignoring case and accents, against name, role and positions.
+   Section headings with no matching members are hidden while searching. */
+(function(){
+  var input = document.getElementById("qiti-find");
+  var page = document.querySelector(".qiti-members-page");
+  if (!input || !page) { return; }
+  var status = document.getElementById("qiti-find-status");
+
+  function norm(s){ return (s || "").normalize("NFD").replace(/[\u0300-\u036f]/g, "").toLowerCase(); }
+
+  /* every member entry: card column or alumni list item */
+  var items = [];
+  page.querySelectorAll(".qiti-member-card").forEach(function(card){
+    if (card.closest(".qiti-jumpbar")) { return; }
+    items.push({ el: card.parentElement, text: norm(card.textContent) });
+  });
+  page.querySelectorAll(".qiti-alum-item").forEach(function(li){
+    items.push({ el: li, text: norm(li.textContent) });
+  });
+
+  /* headings, in page order, each owning the entries that follow it */
+  var heads = [];
+  page.querySelectorAll("h2, details[id]").forEach(function(h){
+    if (h.id === "group-photos" || h.id === "ex-members") { return; }
+    heads.push(h);
+  });
+  function ownerOf(el){
+    var owner = null;
+    heads.forEach(function(h){
+      if (h.tagName === "DETAILS") {
+        if (h.contains(el)) { owner = h; }
+      } else if (h.compareDocumentPosition(el) & Node.DOCUMENT_POSITION_FOLLOWING) {
+        if (!owner || owner.tagName !== "DETAILS") { owner = h; }
+      }
+    });
+    return owner;
+  }
+  items.forEach(function(it){
+    it.owner = ownerOf(it.el);
+    /* the section name is searchable too ("admin", "postdoc", "undergrad", "alumni") */
+    if (it.owner) {
+      var label = it.owner.tagName === "DETAILS" ? (it.owner.querySelector("summary") || it.owner).textContent : it.owner.textContent;
+      it.text += " " + norm(label);
+    }
+  });
+
+  var photos = document.getElementById("group-photos");
+  var photosBlock = photos && photos.parentElement;
+  var alumniHead = document.getElementById("ex-members");
+
+  function headBlock(h){
+    /* top-row headings sit in a column together with their cards: hide the whole column */
+    if (h.tagName === "H2" && h.parentElement.querySelector(".qiti-member-card")) { return h.parentElement; }
+    return h.tagName === "H2" ? h.parentElement : h;
+  }
+
+  function apply(){
+    var words = norm(input.value).split(/\s+/).filter(Boolean);
+    var searching = words.length > 0, shown = 0, seen = new Map();
+    items.forEach(function(it){
+      var ok = !searching || words.every(function(w){ return it.text.indexOf(w) !== -1; });
+      it.el.classList.toggle("qiti-find-hidden", !ok);
+      if (ok) { shown++; }
+      if (it.owner) { seen.set(it.owner, (seen.get(it.owner) || 0) + (ok ? 1 : 0)); }
+    });
+    var anyAlum = false;
+    heads.forEach(function(h){
+      var n = seen.get(h) || 0;
+      headBlock(h).classList.toggle("qiti-find-hidden", searching && n === 0);
+      if (h.tagName === "DETAILS" && n > 0) { anyAlum = true; if (searching) { h.open = true; } }
+    });
+    if (photosBlock) { photosBlock.classList.toggle("qiti-find-hidden", searching); }
+    if (alumniHead) { alumniHead.classList.toggle("qiti-find-hidden", searching && !anyAlum); }
+    if (status) {
+      status.textContent = !searching ? "" :
+        (shown === 0 ? "No members match \u201c" + input.value.trim() + "\u201d." :
+         shown + (shown === 1 ? " member matches." : " members match."));
+    }
+  }
+
+  var t;
+  input.addEventListener("input", function(){
+    clearTimeout(t);
+    t = setTimeout(function(){
+      apply();
+      /* if the reader was far down the page, bring the results into view */
+      var top = page.getBoundingClientRect().top + window.pageYOffset;
+      if (input.value && window.pageYOffset > top + 40) { window.scrollTo(0, top); }
+    }, 80);
+  });
+  input.addEventListener("keydown", function(e){
+    if (e.key === "Escape") { input.value = ""; apply(); }
+  });
+  /* clicking a section tab clears the search, so the section is there to jump to */
+  document.querySelectorAll(".qiti-jumpbar a.qiti-jump").forEach(function(a){
+    a.addEventListener("click", function(){ if (input.value) { input.value = ""; apply(); } });
+  });
+})();
+</script>

@@ -6,7 +6,7 @@ email: aihara@uwaterloo.ca
 extention: null
 image: images/people/aihara.jpg
 office: null
-previousInstitution: Undergraduate, Cornell University
+previousInstitution: "Undergraduate, Cornell University"
 tags: [aihara, grad]
 tenure: "PhD candidate (2023-)"
 title: Akimasa Ihara

@@ -6,7 +6,7 @@ email: rlhahn@uwaterloo.ca
 extention: null
 image: images/people/rlhahn.jpg
 office: null
-previousInstitution: Undergraduate, University of Waterloo
+previousInstitution: "Undergraduate, University of Waterloo"
 tags: [rlhahn, grad]
 tenure: "PhD candidate (2024-), MSc (2022-24)"
 title: Lewis Hahn

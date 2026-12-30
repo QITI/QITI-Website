@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [ZacharyLyu, COOP, alumn]
 tenure: "PHYS 437 project student (Fall 2024, Physics and Astronomy 4A)"
 title: Zachary Lyu
+left: "2024-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Mingze (Zachary) Lyu was an undergraduate student in Honours Physics. He worked with the QSim group as a part-time contractor and did his PHYS 437A research project with the group in the Fall 2024 term.

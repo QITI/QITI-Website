@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [nkrowe, COOP, alumn]
 tenure: "Undergraduate co-op student (Spring 2025, Mechatronics Eng. 3B)"
 title: Nathan Rowe
+left: "2025-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Nathan was an undergraduate student studying Mechatronics Engineering. He worked as a mechanical designer in the Summer 2025 term.

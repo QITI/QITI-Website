@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [kmacrobb, COOP, alumn]
 tenure: "Undergraduate co-op student (Spring 2025), volunteer (Fall 2025, Physics and Astronomy 4B)"
 title: Kyle MacRobbie
+left: "2025-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Kyle was a Physics and Astronomy undergrad at Waterloo. He enjoyed hiking, soccer, disc golf, and amateur astronomy.

@@ -6,7 +6,7 @@ email: s29chawl@uwaterloo.ca
 extention: null
 image: images/people/s29chawl.jpg
 office: null
-previousInstitution: 'University of Waterloo Physics and Astronomy, Undergraduate researcher (Fall 2023-Fall 2025)'
+previousInstitution: "Undergraduate researcher, QITI group (Fall 2023 - Fall 2025)"
 tags: [s29chawl, grad]
 tenure: "MSc student (2026-)"
 title: Siddharth Chawla

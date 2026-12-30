@@ -6,7 +6,7 @@ email: m5niu@uwaterloo.ca
 extention: null
 image: images/people/m5niu.png
 office: null
-previousInstitution: UCLA
+previousInstitution: "University of California, Los Angeles"
 tags: [m5niu, grad]
 tenure: "PhD student (2025-)"
 title: Mu Niu

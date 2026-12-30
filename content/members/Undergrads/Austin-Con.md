@@ -10,6 +10,7 @@ previousInstitution: null
 tags: [COOP, ajcon, alumn]
 tenure: "Undergraduate co-op student (Winter and Fall 2020)"
 title: Austin Con
+left: "2020-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 

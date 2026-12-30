@@ -6,7 +6,7 @@ email: fsamad@uwaterloo.ca
 extention: null
 image: images/people/fsamad.png
 office: null
-previousInstitution: Masters University of Washington, Undergraduate UC Berkeley
+previousInstitution: "Master's, University of Washington; Undergraduate, University of California, Berkeley"
 tags: [fsamad, grad]
 tenure: "MSc student (2025-)"
 title: Faizan Samad

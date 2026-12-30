@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [nj2snide, COOP, alumn]
 tenure: "Undergraduate researcher (Winter 2021)"
 title: Nathan Snider
+left: "2021-04"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Nathan Snider was pursuing a Bachelor's degree in Mechanical Engineering at the University of Waterloo. Nathan worked with the QuantumION optics and mechanical team during the Winter 2021 term.

@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [a39sood, COOP, alumn]
 tenure: "Undergraduate volunteer (Spring 2025, Physics and Astronomy 2B)"
 title: Aryan Sood
+left: "2025-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Aryan was a 2nd-year Physics and Astronomy student and an aspiring researcher in quantum physics. He joined the team with previous experience as a research assistant in ultra-fast laser optics.

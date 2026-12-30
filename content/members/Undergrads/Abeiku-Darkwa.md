@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [AbeikuDarkwa, COOP, alumn]
 tenure: "Undergraduate co-op student (Fall 2024, Physics and Astronomy 4A)"
 title: Abeiku Darkwa
+left: "2024-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Abeiku worked with the QuantumION project.

@@ -25,6 +25,13 @@
     {{ $gradpdfalumn := union $gradalumn $pdfalumn }}
     {{ $restalumn := symdiff $alumn $gradpdfalumn }}
 
+    {{/* Alumni sections in display order (most recently left first), shared with the
+         Previous/Next bar on profiles: see layouts/partials/member-groups.html */}}
+    {{ range partial "member-groups.html" . }}
+      {{ if eq .anchor "grad-postdoc-alumni" }}{{ $gradpdfalumn = .pages }}{{ end }}
+      {{ if eq .anchor "other-alumni" }}{{ $restalumn = .pages }}{{ end }}
+    {{ end }}
+
     {{/* ========= Top jump buttons (shared with profile pages) ========= */}}
     {{ partial "member-jumpbar.html" (dict "page" . "onMembersPage" true) }}
 

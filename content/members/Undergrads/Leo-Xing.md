@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [l7xing, COOP, alumn]
 tenure: "Undergraduate co-op student (Winter 2023, Mechatronics Eng. 2A)"
 title: Leo Xing
+left: "2023-04"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Leo was an undergraduate Mechatronics co-op student who worked as a mechanical designer in Prof. Islam's group after his Mechatronics Eng. 2A term. Leo worked on a system to stabilize our ion imaging objective lenses.

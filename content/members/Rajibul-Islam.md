@@ -8,7 +8,7 @@ tenure: "Associate Professor, Department of Physics and Astronomy, and Institute
 office: "QNC 4109, RAC1 1112 "
 extention: "+1 519 888 4567 ext. 31995 (QNC Office), 32236/7/8 (labs)"
 email: "krislam@uwaterloo.ca"
-previousInstitution: "Massachusetts Institute of Technology (Postdoc, 2015-16);  Harvard University (Postdoc, 2012-15); University of Maryland (PhD, 2007-12)"
+previousInstitution: "Postdoc, Massachusetts Institute of Technology (2015-16); Postdoc, Harvard University (2012-15); PhD, University of Maryland (2007-12)"
 currentInstitution: 
 googleScholar: "https://scholar.google.com/citations?user=wV7m0q8AAAAJ&hl=en"
 tags:

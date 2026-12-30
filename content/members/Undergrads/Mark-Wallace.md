@@ -6,10 +6,11 @@ email: mewallac@uwaterloo.ca
 extention: null
 image: images/people/mewallac.jpg
 office: null
-previousInstitution: 3A Mechanical Engineering Undergraduate, University of Waterloo
+previousInstitution:
 tags: [mewallac, COOP, alumn]
 tenure: "Undergraduate co-op student (Spring 2021 and Winter 2022, Mechanical Eng. 3B)"
 title: Mark Wallace
+left: "2022-04"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Mark first worked with the QITI research group in Spring 2021, and returned after his 3B Mechanical Engineering school term to continue working on the optics, with more hands-on experience and the chance to see designs from earlier terms come to life.

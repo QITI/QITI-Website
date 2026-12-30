@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [s2sil, COOP, alumn]
 tenure: "Undergraduate co-op student (Spring 2022, Mechanical Eng. 2A)"
 title: Souvik Sil
+left: "2022-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Souvik was a student at the University of Waterloo, very interested in engineering and physics.

@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [lysistrata, COOP, alumn]
 tenure: "Undergraduate co-op student (Winter 2025, Mechanical Eng. 3B)"
 title: Lysistrata Chin Kanellakis
+left: "2025-04"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Lysistrata was a third-year Mechanical Engineering student who joined the QITI team as a mechanical co-op student.

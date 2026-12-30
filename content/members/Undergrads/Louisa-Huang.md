@@ -7,10 +7,11 @@ tenure: "Undergraduate researcher, USEQIP (Spring 2017)"
 office:
 extention:
 email:
-previousInstitution: "Wellesley College, MA"
+previousInstitution: "Wellesley College, Massachusetts"
 currentInstitution: 
 tags: 
  - "alumn"
  - "COOP"
+left: "2017-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 

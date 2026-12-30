@@ -12,6 +12,7 @@ currentInstitution:
 tags: 
  - "alumn"
  - "COOP"
+left: "2018-04"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Kaleb was an undergraduate co-op student in Winter 2018. He worked on digital light processing devices.

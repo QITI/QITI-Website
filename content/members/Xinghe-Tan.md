@@ -6,7 +6,7 @@ email: h3tan@uwaterloo.ca
 extention: null
 image: images/people/h3tan.jpg
 office: null
-previousInstitution: Queen's University
+previousInstitution: "Queen's University"
 tags: [Hawking Tan, grad]
 tenure: "PhD candidate (2024-), MSc (2022-24)"
 title: Xinghe Tan

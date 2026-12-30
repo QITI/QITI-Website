@@ -6,7 +6,7 @@ email: jingwen.zhu@uwaterloo.ca
 extention: null
 image: images/people/j436zhu.jpg
 office: null
-previousInstitution: Undergraduate (BSc, 2016-21), University of Toronto
+previousInstitution: "BSc, University of Toronto (2016-21)"
 tags: [j436zhu, grad]
 tenure: "PhD candidate (2023-), MSc (2021-23)"
 title: "Jingwen (Monica) Zhu"

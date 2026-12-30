@@ -13,6 +13,7 @@ tags:
  - "alumn"
  - "COOP"
  - "mmveenstra"
+left: "2020-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Michael was an undergraduate co-op student in the QITI lab in Spring 2020, in his third year of Mechatronics Engineering at the University of Waterloo. In the QITI lab, Michael worked on electronics projects related to ion trapping.

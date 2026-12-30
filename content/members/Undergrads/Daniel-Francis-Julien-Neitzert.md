@@ -12,4 +12,5 @@ currentInstitution:
 tags: 
  - "alumn"
  - "COOP"
+left: "2019-04"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---

@@ -11,6 +11,7 @@ tags:
  - "alumn"
  - "f3rajabi"
  - "postDoc"
+left: "2021-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Fereshteh was a postdoctoral fellow, working on theoretical aspects of trapped-ion physics. She developed hybrid digital-analog quantum simulation protocols, and investigated optical trapping schemes for ions. 

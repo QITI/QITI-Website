@@ -10,6 +10,7 @@ previousInstitution: null
 tags: [COOP, gatathed, alumn]
 tenure: Undergraduate co-op student (Fall 2021, Spring and Fall 2020, Phys. 3B)
 title: Gaurav Tathed
+left: "2021-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Gaurav was pursuing a Bachelor's degree in Physics and Astronomy at the University of Waterloo. In the Spring 2020 term, he worked in the QITI group as an undergraduate co-op student, using COMSOL to investigate noise sources in ion traps, in particular the thermal effect of radio-frequency voltages on the trapping apparatus.

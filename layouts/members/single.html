@@ -29,7 +29,7 @@
         {{/* Photo card */}}
         <div class="w-100 w-third-ns ph2 mb3">
           <div class="ba b--black-10 bg-white pa3 h-100">
-            {{ $img := partial "member-photo.html" (dict "page" . "size" 600 "fit" true) }}
+            {{ $img := partial "member-photo.html" (dict "page" . "size" 480) }}
 
             <img
               src="{{ $img }}"
@@ -68,21 +68,22 @@
               {{ if .Params.tenure }}
                 <div><span class="fw6 near-black">Position:</span> {{ .Params.tenure }}</div>
               {{ end }}
-              {{ if .Params.email }}
+              {{/* contact details are shown for current members only (alumni's are out of date) */}}
+              {{ $isAlumPage := in (.Params.tags | default (slice)) "alumn" }}
+              {{ if and .Params.email (not $isAlumPage) }}
                 <div>
                   <span class="fw6 near-black">Email:</span>
                   <a class="link dim dark-gray" href="mailto:{{ .Params.email }}">{{ .Params.email }}</a>
                 </div>
               {{ end }}
-              {{ if .Params.extention }}
+              {{ if and .Params.extention (not $isAlumPage) }}
                 <div><span class="fw6 near-black">Extension:</span> {{ .Params.extention }}</div>
               {{ end }}
-              {{ if .Params.office }}
+              {{ if and .Params.office (not $isAlumPage) }}
                 <div><span class="fw6 near-black">Office:</span> {{ .Params.office }}</div>
               {{ end }}
               {{ if .Params.currentInstitution }}
-                {{ $isAlum := in (.Params.tags | default (slice)) "alumn" }}
-                <div><span class="fw6 near-black">{{ if $isAlum }}Next:{{ else }}Current institution:{{ end }}</span> {{ .Params.currentInstitution }}</div>
+                <div><span class="fw6 near-black">{{ if $isAlumPage }}Next:{{ else }}Current institution:{{ end }}</span> {{ .Params.currentInstitution }}</div>
               {{ end }}
               {{ if .Params.previousInstitution }}
                 <div><span class="fw6 near-black">Previous institution:</span> {{ .Params.previousInstitution }}</div>

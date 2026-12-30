@@ -36,8 +36,19 @@
   {{ $groups = $groups | append (dict "title" (index $titleCards $i) "anchor" (anchorize (index $positions $i)) "pages" $l.Reverse) }}
 {{ end }}
 
-{{/* Alumni sections */}}
-{{ $groups = $groups | append (dict "title" "Graduate student and postdoc alumni" "anchor" "grad-postdoc-alumni" "pages" $gradpdfalumn) }}
-{{ $groups = $groups | append (dict "title" "Other alumni" "anchor" "other-alumni" "pages" $restalumn) }}
+{{/* Alumni sections, most recently left first.
+     Order key: the "left" front-matter field (YYYY-MM), or the page date if a page has none. */}}
+{{ $alumGroups := slice (slice "Graduate student and postdoc alumni" "grad-postdoc-alumni" $gradpdfalumn) (slice "Other alumni" "other-alumni" $restalumn) }}
+{{ range $ag := $alumGroups }}
+  {{ $keyed := slice }}
+  {{/* ties (same YYYY-MM) are listed alphabetically: rank by title, inverted for the descending sort */}}
+  {{ range $i, $p := sort (index $ag 2) "Title" "asc" }}
+    {{ $k := printf "%v" ($p.Params.left | default ($p.Date.Format "2006-01")) }}
+    {{ $keyed = $keyed | append (dict "k" (printf "%s|%04d" $k (sub 9999 $i)) "p" $p) }}
+  {{ end }}
+  {{ $sorted := slice }}
+  {{ range sort $keyed "k" "desc" }}{{ $sorted = $sorted | append .p }}{{ end }}
+  {{ $groups = $groups | append (dict "title" (index $ag 0) "anchor" (index $ag 1) "pages" $sorted) }}
+{{ end }}
 
 {{ return $groups }}

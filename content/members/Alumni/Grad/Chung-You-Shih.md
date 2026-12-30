@@ -8,12 +8,13 @@ tenure: "Research Assistant (2023-24), PhD (2019-23), MSc (2017-19)"
 office: "QNC B213"
 extention: "x30172"
 email: "c5shih@uwaterloo.ca"
-previousInstitution: "U Waterloo (PhD (2019-23), MSc (2017-19)), National Taiwan University (BSc)"
+previousInstitution: "BSc, National Taiwan University"
 currentInstitution: "Software developer, Robinhood"
 tags:
  - "alumn"
  - "grad"
  - "c5shih"
+left: "2024-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Chung-You (Gilbert) did his PhD in the QITI group (2019-23), working on individual optical addressing of trapped ions. Previously, he did his MSc research on holographic beam shaping for quantum simulation in the same group. 

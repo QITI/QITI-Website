@@ -10,5 +10,6 @@ previousInstitution: ''
 tags: [sspatil, grad, alumn]
 tenure: "MSc (2024-26), Research Assistant (2022-24)"
 title: Sakshee Patil
+left: "2026-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 Sakshee was a graduate student who previously worked with the QSim team on the coherent addressing scheme of the Bloodstone processor.

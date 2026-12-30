@@ -14,6 +14,7 @@ tags:
  - "alumn"
  - "postDoc"
  - "smotlaku"
+left: "2024-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Sainath was a PhD student (2018-23) in the QITI group developing a 'blade' trap quantum simulator. Previously, he did his MSc thesis from the same group, focusing on analog-digital hybrid quantum simulation protocols.

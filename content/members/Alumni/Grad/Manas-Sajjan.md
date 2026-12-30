@@ -7,12 +7,13 @@ tenure: "MSc (2018-20)"
 office: "QNC B213"
 extention: "x30172"
 email: "m2sajjan@uwaterloo.ca"
-previousInstitution: "PhD in Theoretical Chemistry/Chemical Physics , University of Chicago, 2018"
+previousInstitution: "PhD in Theoretical Chemistry / Chemical Physics, University of Chicago (2018)"
 currentInstitution: "Postdoc, Purdue University"
 tags:
  - "alumn"
  - "m2sajjan"
  - "grad"
+left: "2020-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Manas was interested in the interplay of quantum and statistical physics at mesoscopic and nanoscopic length scales, especially the emergence of thermodynamic or statistical irreversibility from reversible quantum dynamics. His PhD was in modelling quantum transport across single molecular junctions, a highly non-equilibrium phenomenon, using electronic structure and convex optimization. In the QITI group, he explored quantum information in trapped ions. He was responsible for fabricating the trap electrodes, making the RF resonator and associated circuitry, and designing the repumping optics, all of which were essential for the group's first ion-trapping apparatus: a four-rod trap in which we successfully trapped several ions. He also worked on theoretical proposals for testing quantum fluctuation theorems using hybrid ion traps.

@@ -6,7 +6,7 @@ email: flefebvr@uwaterloo.ca
 extention: null
 image: images/people/flefebvr.jpg
 office: null
-previousInstitution: Undergraduate, University of Ottawa
+previousInstitution: "Undergraduate, University of Ottawa"
 tags: [flefebvr, grad]
 tenure: "PhD student (2025-), MSc (2023-25)"
 title: Fabien Lefebvre

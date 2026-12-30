@@ -13,6 +13,7 @@ tags:
  - "alumn"
  - "COOP"
  - "shubele"
+left: "2020-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Scott joined the group in Summer 2020 through the IQC Undergraduate Research Award. His projects included simulating photon counts from trapped-ion qubits onto multiple detectors to correlate measurements and increase detection fidelity, and designing an imaging system that minimizes aberration. He graduated from the University of Alberta in 2020 with a major in Engineering Physics (co-op program) and a minor in Linguistics.

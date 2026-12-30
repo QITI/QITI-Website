@@ -6,7 +6,7 @@ email: t5malik@uwaterloo.ca
 extention: null
 image: images/people/t5malik.jpg
 office: null
-previousInstitution: 'Undergraduate: University of Waterloo (Mechanical)'
+previousInstitution: "Undergraduate in Mechanical Engineering, University of Waterloo"
 tags: [t5malik, COOP, alumn]
 tenure: "Graduate co-op student (MEng, Mechanical and Mechatronics Eng.)"
 title: Taha Malik

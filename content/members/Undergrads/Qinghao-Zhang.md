@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [COOP, zqinghao, alumn]
 tenure: "PHYS 437 project student (Fall 2020)"
 title: Qinghao Zhang
+left: "2020-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 For his PHYS 437 BSc Physics project, Qinghao numerically investigated noise sources in trapped-ion quantum simulations.

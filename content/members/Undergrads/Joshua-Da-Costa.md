@@ -12,6 +12,7 @@ currentInstitution:
 tags: 
  - "alumn"
  - "COOP"
+left: "2019-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Joshua was an undergraduate co-op student in the QITI group for Spring and Fall 2019. His contributions included building radio-frequency amplifier boxes for driving AOMs. 

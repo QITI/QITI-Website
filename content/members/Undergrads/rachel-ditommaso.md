@@ -13,6 +13,7 @@ tags:
  - "alumn"
  - "COOP"
  - "rwditommaso"
+left: "2020-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Rachel worked on the QuantumION project as an undergraduate co-op student.

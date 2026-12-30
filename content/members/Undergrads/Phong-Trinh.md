@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [pttrinh, COOP, alumn]
 tenure: "Undergraduate volunteer (Winter and Spring 2026, Mechatronics Eng. 3A)"
 title: Phong Trinh
+left: "2026-08"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Phong was a Mechatronics Engineering student, passionate about designing and building hardware projects.

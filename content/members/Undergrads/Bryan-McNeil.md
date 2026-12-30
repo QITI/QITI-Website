@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [bmcneil, COOP,alumn]
 tenure: "Undergraduate co-op student (Fall 2025, Mathematical Physics 2B)"
 title: Bryan McNeil
+left: "2025-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Bryan was a second-year Mathematical Physics student, interested in quantum physics and computing research.

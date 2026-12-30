@@ -10,6 +10,7 @@ previousInstitution: ''
 tags: [l2medeir, COOP, alumn]
 tenure: "Undergraduate co-op student (Fall 2021, Mechatronics Eng. 3B)"
 title: Levi Medeiros
+left: "2021-12"   # when they left the group (YYYY-MM); used to order the alumni lists
 ---
 
 Levi was a co-op student on the QuantumION team, learning about quantum computing and optics design.
