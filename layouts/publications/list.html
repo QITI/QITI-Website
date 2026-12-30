@@ -22,10 +22,10 @@
     {{/* title, with a small drawing beside it on wider screens */}}
     <div class="qiti-title-row">
       <h1 class="qiti-page-title">{{ .Title }}</h1>
-      {{/* desktop only; loading="lazy" so phones, where it's hidden, never download it */}}
+      {{/* smaller on phones (still on the title line) */}}
       <img class="qiti-art qiti-art--header" src="{{ "images/art/publications-title-380.webp" | relURL }}"
            srcset="{{ "images/art/publications-title-380.webp" | relURL }} 380w, {{ "images/art/publications-title-760.webp" | relURL }} 760w"
-           sizes="340px" width="340" height="116" alt="" loading="lazy" decoding="async">
+           sizes="(max-width: 48em) 170px, 340px" width="340" height="116" alt="" loading="lazy" decoding="async">
     </div>
 
     {{ with .Content }}<div class="qiti-sec-intro">{{ . }}</div>{{ end }}
@@ -36,16 +36,17 @@
       {{ $pages := $sec.pages }}
       <section id="{{ $sec.anchor }}" class="qiti-pub-section">
         <div class="qiti-sec-head">
+          {{/* optional illustration, placed first so that on phones the text can wrap around it;
+               on the right on desktop, floated right on phones; loads as you scroll to it */}}
+          {{ with $sec.art }}
+            <img class="qiti-sec-art" src="{{ printf "images/art/%s-260.webp" . | relURL }}"
+                 srcset="{{ printf "images/art/%s-260.webp" . | relURL }} 260w, {{ printf "images/art/%s-520.webp" . | relURL }} 520w"
+                 sizes="(max-width: 48em) 200px, 250px" width="250" height="{{ $sec.artH | default 104 }}" alt="" loading="lazy" decoding="async">
+          {{ end }}
           <div class="qiti-sec-head-text">
             <h2 class="qiti-sec-title">{{ $sec.title }}{{ if ge (len $pages) 2 }} <span class="qiti-sec-count">{{ len $pages }}</span>{{ end }}</h2>
             {{ with index $intros $sec.anchor }}<p class="qiti-sec-intro">{{ . }}</p>{{ end }}
           </div>
-          {{/* optional illustration on the right (desktop only; lazy, so phones never download it) */}}
-          {{ with $sec.art }}
-            <img class="qiti-sec-art" src="{{ printf "images/art/%s-260.webp" . | relURL }}"
-                 srcset="{{ printf "images/art/%s-260.webp" . | relURL }} 260w, {{ printf "images/art/%s-520.webp" . | relURL }} 520w"
-                 sizes="250px" width="250" height="{{ $sec.artH | default 104 }}" alt="" loading="lazy" decoding="async">
-          {{ end }}
         </div>
 
         {{ if not $pages }}

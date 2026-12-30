@@ -1268,9 +1268,18 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 .qiti-art{ display: block; }
 .qiti-title-row{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
 .qiti-art--header{ width: 340px; height: auto; flex: 0 0 auto; margin: -0.4rem -0.5rem 0.2rem 0; mix-blend-mode: multiply; }   /* multiply: parts of the picture lighter than the page can't show as a pale halo */
-@media (max-width: 48em){ .qiti-art--header{ display: none; } }   /* not on phones and small tablets */
+@media (max-width: 48em){   /* phones and small tablets: a smaller drawing, still on the title line */
+  .qiti-art--header{ width: auto; flex: 0 1 170px; min-width: 0; max-width: 170px; margin: 0 0 0.7rem 0; }   /* shrinks on very narrow phones */
+  .qiti-title-row .qiti-page-title{ margin-bottom: 0.9rem; }
+}
 /* section heading with an optional illustration on the right (desktop only) */
 .qiti-sec-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
 .qiti-sec-head-text{ min-width: 0; flex: 1 1 auto; }
 .qiti-sec-art{ width: 250px; height: auto; flex: 0 0 auto; margin: -1.5rem 0.25rem 0.7rem 0; mix-blend-mode: multiply; }
-@media (max-width: 48em){ .qiti-sec-art{ display: none; } }
+.qiti-sec-art{ order: 2; }   /* desktop: drawn after the text, on the right */
+@media (max-width: 48em){   /* phones and small tablets: floated right, the heading and intro wrap around it */
+  .qiti-sec-head{ display: flow-root; margin-bottom: 0.4rem; }
+  .qiti-sec-art{ float: right; width: 42%; max-width: 190px; margin: 0.1rem -0.25rem 0.3rem 0.75rem; }
+}
+/* Publications: room for the whole "Find a publication" placeholder */
+.qiti-pubs-page .qiti-find{ flex-basis: 12.25rem; }
