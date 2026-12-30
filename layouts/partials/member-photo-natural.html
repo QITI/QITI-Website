@@ -1,0 +1,44 @@
+{{/* layouts/partials/member-photo-natural.html
+     A web-sized copy of a member's photo for the profile page, keeping its own shape.
+     Only unusually tall or wide photos are cropped:
+       taller than 1.4 x its width  -> cropped to a 4:5 portrait (the busiest part is kept, usually the face)
+       wider than 1.25 x its height -> cropped to a 5:4 landscape
+     Returns a dict: { "url", "w", "h" } (w/h are the copy's size, for the img tag).
+     Usage: {{ $ph := partial "member-photo-natural.html" (dict "page" . "width" 400) }}
+*/}}
+{{ $page := .page }}
+{{ $W := .width | default 400 }}
+
+{{ $path := strings.TrimPrefix "/" (strings.TrimSpace ($page.Params.image | default "")) }}
+{{ if or (eq $path "") (not (fileExists (printf "static/%s" $path))) }}
+  {{ $path = "images/default.png" }}
+{{ end }}
+
+{{ $out := dict "url" ($path | relURL) "w" $W "h" $W }}
+{{ with resources.Get $path }}
+  {{ if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") }}
+    {{ $img := . }}
+    {{ if eq .MediaType.SubType "jpeg" }}
+      {{ with try (images.Filter images.AutoOrient $img) }}{{ if not .Err }}{{ $img = .Value }}{{ end }}{{ end }}
+    {{ end }}
+    {{ $res := false }}
+    {{/* read the size safely: a file with a wrong extension or broken data has none */}}
+    {{ $w0 := 0 }}{{ $h0 := 0 }}
+    {{ with try $img.Width }}{{ if not .Err }}{{ $w0 = .Value }}{{ end }}{{ end }}
+    {{ with try $img.Height }}{{ if not .Err }}{{ $h0 = .Value }}{{ end }}{{ end }}
+    {{ if and (gt $w0 0) (gt $h0 0) }}
+    {{ if lt $w0 $W }}{{ $W = $w0 }}{{ end }}   {{/* never enlarge a small photo */}}
+    {{ $r := div (float $h0) $w0 }}
+    {{ if gt $r 1.4 }}
+      {{ with try ($img.Fill (printf "%dx%d webp q80 Smart" $W (int (math.Round (mul $W 1.25))))) }}{{ if not .Err }}{{ $res = .Value }}{{ end }}{{ end }}
+    {{ else if lt $r 0.8 }}
+      {{ with try ($img.Fill (printf "%dx%d webp q80 Smart" $W (int (math.Round (mul $W 0.8))))) }}{{ if not .Err }}{{ $res = .Value }}{{ end }}{{ end }}
+    {{ else }}
+      {{ with try ($img.Resize (printf "%dx webp q80" $W)) }}{{ if not .Err }}{{ $res = .Value }}{{ end }}{{ end }}
+    {{ end }}
+    {{ end }}
+    {{ with $res }}{{ $out = dict "url" .RelPermalink "w" .Width "h" .Height }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{ return $out }}

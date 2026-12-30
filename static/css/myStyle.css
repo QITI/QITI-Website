@@ -920,3 +920,108 @@ a.qiti-author-highlight{
   .qiti-jumpbar:not(.qiti-jumpbar--profile){ flex-direction: column; align-items: stretch; gap: 0.5rem; }
   .qiti-find{ order: -1; flex-basis: auto; }
 }
+
+
+/* ==========================================================================
+   Member profile page (layouts/members/single.html)
+   ========================================================================== */
+.qiti-prof-hero{
+  display: grid;
+  grid-template-columns: 200px minmax(0, 1fr);
+  gap: 2rem;
+  align-items: start;
+  padding: 1.75rem 0 1.5rem;
+  border-bottom: 1px solid rgba(0,0,0,0.08);
+}
+.qiti-prof-photo{
+  width: 200px !important;
+  height: auto;             /* the photo's own shape (see member-photo-natural.html) */
+  border-radius: 14px;      /* rounded corners: contrasts with the round thumbnails on the Members page */
+  display: block;
+  box-shadow: 0 1px 2px rgba(0,0,0,0.06), 0 0 0 1px rgba(0,0,0,0.08);
+}
+.qiti-prof-kicker{ font-size: 0.95rem; color: rgba(0,0,0,0.55); margin-bottom: 0.15rem; }
+.qiti-prof-kicker a{ color: inherit; text-decoration: none; }
+.qiti-prof-kicker a:hover{ text-decoration: underline; text-underline-offset: 2px; }
+.qiti-prof-name{
+  font-size: clamp(2rem, 4vw, 2.75rem);
+  line-height: 1.05;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: #141114;
+  margin: 0 0 0.5rem;
+}
+.qiti-prof-role{ font-size: 1.1rem; color: rgba(0,0,0,0.72); margin: 0 0 1rem; max-width: 60ch; }
+.qiti-prof-facts{ margin: 0 0 1.1rem; display: grid; gap: 0.35rem; }
+.qiti-prof-facts > div{ display: grid; grid-template-columns: 6.5rem minmax(0,1fr); gap: 0.75rem; }
+.qiti-prof-facts dt{ font-size: 0.85rem; color: rgba(0,0,0,0.5); padding-top: 0.1rem; }
+.qiti-prof-facts dd{ margin: 0; font-size: 0.98rem; color: rgba(0,0,0,0.8); }
+.qiti-prof-links{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.5rem; }
+.qiti-prof-link{
+  display: inline-flex; align-items: center; gap: 0.4rem;
+  padding: 0.38rem 0.8rem;
+  border: 1px solid rgba(0,0,0,0.16);
+  border-radius: 9999px;
+  background: #fff;
+  font-size: 0.9rem;
+  color: rgba(0,0,0,0.78);
+  text-decoration: none;
+  overflow-wrap: anywhere;
+}
+a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,52); color: #111; }
+.qiti-prof-link.is-text{ background: transparent; border-style: dashed; }
+.qiti-prof-link svg{ flex: 0 0 auto; color: rgba(0,0,0,0.5); }
+
+/* About */
+.qiti-prof-about{
+  padding: 1.5rem 0 0.5rem;
+  max-width: 72ch;
+  font-size: 1.05rem;
+  line-height: 1.65;
+  color: rgba(0,0,0,0.82);
+}
+.qiti-prof-about p{ margin: 0 0 0.9rem; }
+.qiti-prof-about h1, .qiti-prof-about h2, .qiti-prof-about h3{ font-size: 1.2rem; margin: 1.6rem 0 0.5rem; color: rgb(52,46,52); }
+.qiti-prof-about hr{ border: 0; border-top: 1px solid rgba(0,0,0,0.08); margin: 1.5rem 0; }
+.qiti-prof-about ul{ padding-left: 1.2rem; margin: 0 0 0.9rem; }
+.qiti-prof-about li{ margin: 0.2rem 0; }
+.qiti-prof-about a{ color: rgb(52,46,52); text-underline-offset: 2px; }
+
+/* Publications: compact list by year */
+.qiti-prof-pubs{ padding: 1.75rem 0 0.5rem; border-top: 1px solid rgba(0,0,0,0.08); margin-top: 1.25rem; }
+.qiti-prof-pubs h2{ font-size: 1.4rem; margin: 0 0 0.75rem; color: rgb(52,46,52); display: flex; align-items: baseline; gap: 0.5rem; }
+.qiti-prof-count{ font-size: 0.9rem; font-weight: 500; color: rgba(0,0,0,0.5); }
+.qiti-prof-year{ display: grid; grid-template-columns: 4.5rem minmax(0,1fr); gap: 1rem; padding: 0.4rem 0; }
+.qiti-prof-year h3{ font-size: 1.05rem; font-weight: 650; color: rgba(0,0,0,0.45); margin: 0.85rem 0 0; }
+.qiti-prof-publist{ list-style: none; margin: 0; padding: 0; }
+.qiti-prof-publist li{ padding: 0.85rem 0; border-top: 1px solid rgba(0,0,0,0.07); }
+.qiti-prof-year:first-of-type .qiti-prof-publist li:first-child{ border-top: 0; }
+.qiti-prof-pubtitle{ font-weight: 600; font-size: 1.02rem; line-height: 1.35; color: #1a161a; text-decoration: none; }
+.qiti-prof-pubtitle:hover{ text-decoration: underline; text-underline-offset: 2px; }
+.qiti-prof-tag{
+  display: inline-block; margin-left: 0.4rem; padding: 0.05rem 0.5rem;
+  font-size: 0.75rem; border-radius: 9999px; vertical-align: 0.1rem;
+  background: rgba(52,46,52,0.08); color: rgba(0,0,0,0.65);
+}
+.qiti-prof-authors{ font-size: 0.9rem; color: rgba(0,0,0,0.6); margin-top: 0.3rem; line-height: 1.45; }
+.qiti-prof-venue{ font-size: 0.88rem; color: rgba(0,0,0,0.55); margin-top: 0.15rem; }
+
+@media (max-width: 30em){
+  .qiti-prof-hero{ grid-template-columns: minmax(0,1fr); gap: 1rem; padding-top: 1.25rem; }
+  .qiti-prof-photo{ width: 140px !important; height: auto; }
+  .qiti-prof-facts > div{ grid-template-columns: minmax(0,1fr); gap: 0; }
+  .qiti-prof-year{ grid-template-columns: minmax(0,1fr); gap: 0; }
+  .qiti-prof-year h3{ margin-top: 1rem; }
+  .qiti-prof-about{ font-size: 1rem; }
+}
+/* long publication lists: first 10 shown, the rest behind "Show all" */
+.qiti-prof-pubs.is-collapsed .qiti-prof-more{ display: none; }
+.qiti-prof-showall{
+  margin: 0.75rem 0 0 5.5rem;
+  font: inherit; font-size: 0.95rem;
+  padding: 0.5rem 1.1rem; min-height: 40px;
+  border: 1px solid rgba(0,0,0,0.18); border-radius: 9999px;
+  background: #fff; color: rgba(0,0,0,0.8); cursor: pointer;
+}
+.qiti-prof-showall:hover, .qiti-prof-showall:focus-visible{ border-color: rgb(52,46,52); color: #111; }
+@media (max-width: 30em){ .qiti-prof-showall{ margin-left: 0; } }

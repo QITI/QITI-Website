@@ -278,3 +278,19 @@
   });
 })();
 </script>
+
+<script>
+/* Profile pages: "Show all N publications" expands the list; a second press collapses it. */
+(function(){
+  var btn = document.querySelector(".qiti-prof-showall");
+  if (!btn) { return; }
+  var sec = document.getElementById("publications");
+  var more = btn.textContent.trim();
+  btn.addEventListener("click", function(){
+    var open = sec.classList.toggle("is-collapsed") === false;
+    btn.setAttribute("aria-expanded", open ? "true" : "false");
+    btn.textContent = open ? "Show fewer" : more;
+    if (!open) { sec.scrollIntoView({ block: "start" }); }
+  });
+})();
+</script>

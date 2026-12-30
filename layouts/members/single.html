@@ -22,150 +22,109 @@
     {{ $memberNav := partial "member-prev-next.html" . }}
     {{ $memberNav }}
 
-    {{/* Top identity block */}}
-    <section class="pb3">
-      <div class="flex flex-column flex-row-ns nl2 nr2 items-stretch">
+    {{ $tags := .Params.tags | default (slice) }}
+    {{ $isAlumPage := in $tags "alumn" }}
+    {{ $ph := partial "member-photo-natural.html" (dict "page" . "width" 400) }}
 
-        {{/* Photo card */}}
-        <div class="w-100 w-third-ns ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100">
-            {{ $img := partial "member-photo.html" (dict "page" . "size" 480) }}
+    {{/* ===== Header: photo, name, role, key facts, contact ===== */}}
+    <header class="qiti-prof-hero">
+      <img class="qiti-prof-photo" src="{{ $ph.url }}" alt="Photo of {{ .Title }}" width="{{ $ph.w }}" height="{{ $ph.h }}">
 
-            <img
-              src="{{ $img }}"
-              alt="Photo of {{ .Title }}"
-              style="display:block; width:100%; max-width:240px; height:auto; border:1px solid rgba(0,0,0,0.08);"
-            />
+      <div class="qiti-prof-id">
+        <div class="qiti-prof-kicker">{{ partial "position.html" . }}</div>
+        <h1 class="qiti-prof-name">{{ .Title }}</h1>
+        {{ with .Params.tenure }}<p class="qiti-prof-role">{{ . }}</p>{{ end }}
 
-            {{ if .Params.orcid }}
-              <div class="mt3">
-                <a class="link dim dark-gray f6"
-                   href="https://orcid.org/{{ .Params.orcid }}"
-                   target="orcid.widget"
-                   rel="me noopener noreferrer">
-                  ORCID: {{ .Params.orcid }}
-                </a>
-              </div>
+        {{ if or .Params.previousInstitution (and $isAlumPage .Params.currentInstitution) }}
+          <dl class="qiti-prof-facts">
+            {{ if and $isAlumPage .Params.currentInstitution }}
+              <div><dt>Now</dt><dd>{{ .Params.currentInstitution }}</dd></div>
             {{ end }}
-          </div>
-        </div>
-
-        {{/* Name + details card */}}
-        <div class="w-100 w-two-thirds-ns ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100">
-
-            <div class="mb2">
-              <h1 class="f2 f1-l fw7 near-black mv0 lh-title">
-                {{ .Title }}
-              </h1>
-
-              <div class="mt2 f5 mid-gray">
-                {{ partial "position.html" . }}
-              </div>
-            </div>
-
-            <div class="mt3 f6 lh-copy mid-gray">
-              {{ if .Params.tenure }}
-                <div><span class="fw6 near-black">Position:</span> {{ .Params.tenure }}</div>
-              {{ end }}
-              {{/* contact details are shown for current members only (alumni's are out of date) */}}
-              {{ $isAlumPage := in (.Params.tags | default (slice)) "alumn" }}
-              {{ if and .Params.email (not $isAlumPage) }}
-                <div>
-                  <span class="fw6 near-black">Email:</span>
-                  <a class="link dim dark-gray" href="mailto:{{ .Params.email }}">{{ .Params.email }}</a>
-                </div>
-              {{ end }}
-              {{ if and .Params.extention (not $isAlumPage) }}
-                <div><span class="fw6 near-black">Extension:</span> {{ .Params.extention }}</div>
-              {{ end }}
-              {{ if and .Params.office (not $isAlumPage) }}
-                <div><span class="fw6 near-black">Office:</span> {{ .Params.office }}</div>
-              {{ end }}
-              {{ if .Params.currentInstitution }}
-                <div><span class="fw6 near-black">{{ if $isAlumPage }}Next:{{ else }}Current institution:{{ end }}</span> {{ .Params.currentInstitution }}</div>
-              {{ end }}
-              {{ if .Params.previousInstitution }}
-                <div><span class="fw6 near-black">Previous institution:</span> {{ .Params.previousInstitution }}</div>
-              {{ end }}
-              {{ if .Params.googleScholar }}
-                <div class="mt2">
-                  <span class="fw6 near-black">Publication history:</span>
-                  <a href="{{ .Params.googleScholar }}" target="_blank" rel="noopener" class="link dim dark-gray">
-                    Google Scholar
-                  </a>
-                </div>
-              {{ end }}
-            </div>
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    {{/* Main content (bio) */}}
-    <section class="pb4">
-      <div class="ba b--black-10 bg-white pa3">
-        <div class="lh-copy f5 dark-gray">
-          {{ .Content }}
-        </div>
-      </div>
-    </section>
-
-    {{/* Publications related to this member (keep your existing matching logic) */}}
-    {{ $authorTag := .Params.tags }}
-    {{ $pubPages := where .Site.RegularPages "Section" "publications" }}
-    {{ $tmp_sec := $pubPages }}
-
-    {{ range $pubPages }}
-      {{ $tmp := . }}
-      {{ range .Params.authors }}
-        {{ if and (ge (len .) 2) (in $authorTag (index . 1)) }}
-          {{ $tmp_sec = symdiff $tmp_sec (slice $tmp) }}
+            {{ with .Params.previousInstitution }}
+              <div><dt>Previously</dt><dd>{{ . }}</dd></div>
+            {{ end }}
+          </dl>
         {{ end }}
-      {{ end }}
+
+        {{/* contact details are shown for current members only (alumni's are out of date) */}}
+        {{ $links := slice }}
+        {{ if not $isAlumPage }}
+          {{ with .Params.email }}{{ $links = $links | append (dict "kind" "email" "href" (printf "mailto:%s" .) "text" .) }}{{ end }}
+          {{ with .Params.office }}{{ $links = $links | append (dict "kind" "office" "text" (printf "Office %s" .)) }}{{ end }}
+          {{ with .Params.extention }}{{ $links = $links | append (dict "kind" "phone" "text" (printf "%s" .)) }}{{ end }}
+        {{ end }}
+        {{ with .Params.googleScholar }}{{ $links = $links | append (dict "kind" "scholar" "href" . "text" "Google Scholar") }}{{ end }}
+        {{ with .Params.orcid }}{{ $links = $links | append (dict "kind" "orcid" "href" (printf "https://orcid.org/%s" .) "text" "ORCID") }}{{ end }}
+        {{ if $links }}
+          <ul class="qiti-prof-links">
+            {{ range $links }}
+              <li>
+                {{ if .href }}<a href="{{ .href }}" class="qiti-prof-link"{{ if ne .kind "email" }} target="_blank" rel="noopener"{{ end }}>{{ else }}<span class="qiti-prof-link is-text">{{ end }}
+                  <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true">
+                    {{ if eq .kind "email" }}<rect x="1.8" y="3.5" width="12.4" height="9" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="m2.5 4.5 5.5 4.3 5.5-4.3" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    {{ else if eq .kind "office" }}<path d="M8 14.5s4.5-4.2 4.5-8a4.5 4.5 0 0 0-9 0c0 3.8 4.5 8 4.5 8Z" fill="none" stroke="currentColor" stroke-width="1.4"/><circle cx="8" cy="6.5" r="1.6" fill="currentColor"/>
+                    {{ else if eq .kind "phone" }}<path d="M4 2.5h2l1 3-1.5 1a8 8 0 0 0 4 4l1-1.5 3 1v2a1.5 1.5 0 0 1-1.6 1.5A11.5 11.5 0 0 1 2.5 4.1 1.5 1.5 0 0 1 4 2.5Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linejoin="round"/>
+                    {{ else if eq .kind "scholar" }}<path d="M8 2 1.5 6 8 10l6.5-4L8 2Z" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linejoin="round"/><path d="M4 7.6v3.2c1 1.2 2.4 1.8 4 1.8s3-.6 4-1.8V7.6" fill="none" stroke="currentColor" stroke-width="1.4"/>
+                    {{ else }}<circle cx="8" cy="8" r="6.3" fill="none" stroke="currentColor" stroke-width="1.4"/><path d="M6 5.5v5M6 4v.1M8.3 5.5v5h1.2a2.5 2.5 0 0 0 0-5H8.3Z" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round"/>{{ end }}
+                  </svg>
+                  {{ .text }}
+                {{ if .href }}</a>{{ else }}</span>{{ end }}
+              </li>
+            {{ end }}
+          </ul>
+        {{ end }}
+      </div>
+    </header>
+
+    {{/* ===== About ===== */}}
+    {{ with .Content }}
+      <section class="qiti-prof-about">
+        {{ . }}
+      </section>
     {{ end }}
 
-    {{ $matched := symdiff $pubPages $tmp_sec }}
+    {{/* ===== Publications by this member (matched on the member's tags) ===== */}}
+    {{ $authorTag := $tags }}
+    {{ $matched := slice }}
+    {{ range where .Site.RegularPages "Section" "publications" }}
+      {{ $pub := . }}{{ $hit := false }}
+      {{ range .Params.authors }}
+        {{ if and (ge (len .) 2) (in $authorTag (index . 1)) }}{{ $hit = true }}{{ end }}
+      {{ end }}
+      {{ if $hit }}{{ $matched = $matched | append $pub }}{{ end }}
+    {{ end }}
     {{ $matched = sort $matched "Date" "desc" }}
-    {{ $counter := len $matched }}
 
-    {{ if ge (len $matched) 1 }}
-      <section class="pb4">
-        <h2 class="f3 mt0 mb3" style="color:rgb(52,46,52)">
-          Publications
-        </h2>
-
-        <div class="flex flex-wrap nl2 nr2 items-stretch">
-          {{ range $matched }}
-<div class="w-100 w-50-l ph2 mb3">
-              <div class="ba b--black-10 bg-white pa3 qiti-card h-100" style="min-height: 220px;">
-
-                <div class="f5 fw6 near-black lh-title">
-                  {{ $counter }}.
-                  <a href="{{ .RelPermalink }}" class="link near-black dim">
-                    {{ .Title }}
-                  </a>
-                </div>
-
-                <div class="f6 mid-gray mt2">
-                {{ partial "authorList.html" (dict "pub" . "highlightTags" $authorTag) }}
-                </div>
-
-                <div class="f6 mid-gray mt1 mb1">
-                  {{ partial "journal-link-bar.html" . }}
-                </div>
-  <a href="{{ .RelPermalink }}" class="qiti-card-hint link dim">Details</a>
-
-
-              </div>
-            </div>
-
-            {{ $counter = sub $counter 1 }}
-          {{ end }}
-        </div>
-
+    {{ if $matched }}
+      {{ $limit := 10 }}{{ $n := 0 }}
+      <section class="qiti-prof-pubs{{ if gt (len $matched) $limit }} is-collapsed{{ end }}" id="publications">
+        <h2>Publications <span class="qiti-prof-count">{{ len $matched }}</span></h2>
+        {{ range ($matched.GroupByDate "2006") }}
+          <div class="qiti-prof-year{{ if ge $n $limit }} qiti-prof-more{{ end }}">
+            <h3>{{ .Key }}</h3>
+            <ol class="qiti-prof-publist">
+              {{ range .Pages }}
+                {{ $ptags := .Params.tags | default (slice) }}
+                {{ $kind := "" }}
+                {{ if in $ptags "Thesis" }}{{ $kind = "Thesis" }}
+                {{ else if and (not .Params.volume) (in (lower (printf "%v" .Params.journal)) "arxiv") }}{{ $kind = "Preprint" }}{{ end }}
+                <li{{ if ge $n $limit }} class="qiti-prof-more"{{ end }}>
+                  {{ $n = add $n 1 }}
+                  <a class="qiti-prof-pubtitle" href="{{ .RelPermalink }}">{{ .Title }}</a>
+                  {{ with $kind }}<span class="qiti-prof-tag">{{ . }}</span>{{ end }}
+                  <div class="qiti-prof-authors">{{ partial "authorList.html" (dict "pub" . "highlightTags" $authorTag) }}</div>
+                  <div class="qiti-prof-venue">{{ partial "journal-link-bar.html" . }}</div>
+                </li>
+              {{ end }}
+            </ol>
+          </div>
+        {{ end }}
+        {{ if gt (len $matched) $limit }}
+          <button type="button" class="qiti-prof-showall" aria-controls="publications" aria-expanded="false">
+            Show all {{ len $matched }} publications
+          </button>
+          <noscript><style>.qiti-prof-pubs.is-collapsed .qiti-prof-more{display:revert!important}.qiti-prof-showall{display:none}</style></noscript>
+        {{ end }}
       </section>
     {{ end }}
 
