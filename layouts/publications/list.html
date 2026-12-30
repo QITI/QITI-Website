@@ -12,17 +12,20 @@
 {{/* sections: anchor, heading, pages, grouped by year? */}}
 {{ $sections := slice
   (dict "anchor" "articles" "title" "Articles" "pages" $articles "byYear" true)
-  (dict "anchor" "theses" "title" "Theses" "pages" $theses "byYear" false)
-  (dict "anchor" "previous-work" "title" "Previous work" "pages" $prevwork "byYear" false)
+  (dict "anchor" "theses" "title" "Theses" "pages" $theses "byYear" false "art" "publications-theses" "artH" 104)
+  (dict "anchor" "previous-work" "title" "Previous work" "pages" $prevwork "byYear" false "art" "publications-previous-work" "artH" 112)
 }}
 
 <article class="pv2 ph0 qiti-pubs-page" style="background-color: rgb(250,248,250);">
   <div class="center mw8 ph3 ph4-ns">
 
-    {{/* title, with a small line drawing beside it on wider screens (inline SVG: no extra download) */}}
+    {{/* title, with a small drawing beside it on wider screens */}}
     <div class="qiti-title-row">
       <h1 class="qiti-page-title">{{ .Title }}</h1>
-      {{ partial "art/pub-header.html" . }}
+      {{/* desktop only; loading="lazy" so phones, where it's hidden, never download it */}}
+      <img class="qiti-art qiti-art--header" src="{{ "images/art/publications-title-380.webp" | relURL }}"
+           srcset="{{ "images/art/publications-title-380.webp" | relURL }} 380w, {{ "images/art/publications-title-760.webp" | relURL }} 760w"
+           sizes="340px" width="340" height="116" alt="" loading="lazy" decoding="async">
     </div>
 
     {{ with .Content }}<div class="qiti-sec-intro">{{ . }}</div>{{ end }}
@@ -32,8 +35,18 @@
     {{ range $sec := $sections }}
       {{ $pages := $sec.pages }}
       <section id="{{ $sec.anchor }}" class="qiti-pub-section">
-        <h2 class="qiti-sec-title qiti-sec-title--art">{{ partial (printf "art/pub-%s.html" $sec.anchor) . }}{{ $sec.title }}{{ if ge (len $pages) 2 }} <span class="qiti-sec-count">{{ len $pages }}</span>{{ end }}</h2>
-        {{ with index $intros $sec.anchor }}<p class="qiti-sec-intro">{{ . }}</p>{{ end }}
+        <div class="qiti-sec-head">
+          <div class="qiti-sec-head-text">
+            <h2 class="qiti-sec-title">{{ $sec.title }}{{ if ge (len $pages) 2 }} <span class="qiti-sec-count">{{ len $pages }}</span>{{ end }}</h2>
+            {{ with index $intros $sec.anchor }}<p class="qiti-sec-intro">{{ . }}</p>{{ end }}
+          </div>
+          {{/* optional illustration on the right (desktop only; lazy, so phones never download it) */}}
+          {{ with $sec.art }}
+            <img class="qiti-sec-art" src="{{ printf "images/art/%s-260.webp" . | relURL }}"
+                 srcset="{{ printf "images/art/%s-260.webp" . | relURL }} 260w, {{ printf "images/art/%s-520.webp" . | relURL }} 520w"
+                 sizes="250px" width="250" height="{{ $sec.artH | default 104 }}" alt="" loading="lazy" decoding="async">
+          {{ end }}
+        </div>
 
         {{ if not $pages }}
           <p class="qiti-sec-intro">No items in this section yet.</p>

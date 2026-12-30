@@ -1264,12 +1264,13 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 .qiti-equal-note{ font-size: 13px; color: rgba(0,0,0,0.5); margin-top: 0.2rem; }
 .qiti-pub-byline + .qiti-equal-note{ margin-top: 0.15rem; }
 
-/* --- line drawings on the Publications page (inline SVG, no download) --- */
+/* --- illustrations on the Publications page --- */
 .qiti-art{ display: block; }
 .qiti-title-row{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
-.qiti-art--header{ width: 265px; height: auto; flex: 0 0 auto; margin: 0 0.25rem 0.45rem 0; }
-.qiti-sec-title--art{ display: flex; align-items: center; gap: 0.55rem; }
-.qiti-sec-title--art .qiti-sec-count{ margin-left: 0; }
-.qiti-art--mark{ width: 36px; height: 36px; flex: 0 0 auto; margin: -5px 0 -5px -3px; }
+.qiti-art--header{ width: 340px; height: auto; flex: 0 0 auto; margin: -0.4rem -0.5rem 0.2rem 0; mix-blend-mode: multiply; }   /* multiply: parts of the picture lighter than the page can't show as a pale halo */
 @media (max-width: 48em){ .qiti-art--header{ display: none; } }   /* not on phones and small tablets */
-@media (max-width: 30em){ .qiti-art--mark{ width: 30px; height: 30px; } }
+/* section heading with an optional illustration on the right (desktop only) */
+.qiti-sec-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1.5rem; }
+.qiti-sec-head-text{ min-width: 0; flex: 1 1 auto; }
+.qiti-sec-art{ width: 250px; height: auto; flex: 0 0 auto; margin: -1.5rem 0.25rem 0.7rem 0; mix-blend-mode: multiply; }
+@media (max-width: 48em){ .qiti-sec-art{ display: none; } }
