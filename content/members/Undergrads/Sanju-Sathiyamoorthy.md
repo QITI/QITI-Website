@@ -8,7 +8,8 @@ image: images/people/s23sathi.jpg
 office: null
 previousInstitution: undergraduate, University of Waterloo
 tags: [s23sathi, COOP, alumn]
-tenure: Undergrad co-op student (Winter 2023, Mechantronics Eng. 2B)
+tenure: "Undergraduate co-op student (Winter 2023, Mechatronics Eng. 2B)"
 title: Sanju Sathiyamoorthy
 ---
-I'm a multi disciplinary student that is passionate about all things engineering! I love problem-solving, designing and analytical thinking. 
+
+Sanju was a multidisciplinary student, passionate about all things engineering, who loved problem-solving, design and analytical thinking.

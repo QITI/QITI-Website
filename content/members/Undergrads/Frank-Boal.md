@@ -1,5 +1,5 @@
 ---
-currentInstitution: 2A Mechatronics Undergraduate, University of Waterloo
+currentInstitution:
 date: 2022-04-01 00:00:00
 draft: false
 email: fetboal@uwaterloo.ca
@@ -8,9 +8,8 @@ image: images/people/FETBOAL.jpg
 office: null
 previousInstitution: Undergraduate, University of Waterloo
 tags: [FETBOAL, COOP, alumn]
-tenure: Undergrad co-op student (Winter 2022, Mechatronics Eng. 2A)
+tenure: "Undergraduate co-op student (Winter 2022, Mechatronics Eng. 2A)"
 title: Frank Boal
 ---
 
-
-My name is Frank Boal and I am a 2A Mechatronics student at UW. In my free time I play hockey goalie and am currently playing Jr. hockey locally while attending school.  
+Frank was a 2A Mechatronics student at UW. In his free time, he played hockey goalie, including Jr. hockey locally while attending school.

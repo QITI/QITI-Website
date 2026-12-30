@@ -1,0 +1,43 @@
+{{/* layouts/partials/member-groups.html
+     Returns the member groups in the order the Members page shows them:
+     a slice of dicts { "title": string, "anchor": id of the section on the Members page,
+     "pages": slice of pages }.
+     The selections below mirror layouts/members/list.html exactly (same filters,
+     same ordering), so Previous/Next on a profile follows the order on the
+     Members page. If you change how list.html builds a section, change it here too.
+     Usage: {{ $groups := partial "member-groups.html" . }}
+*/}}
+{{ $membersPages := where site.RegularPages "Section" "members" }}
+
+{{ $alumn := where $membersPages ".Params.tags" "intersect" (slice "alumn") }}
+{{ $grad := where $membersPages ".Params.tags" "intersect" (slice "grad") }}
+{{ $PDFs := where $membersPages ".Params.tags" "intersect" (slice "postDoc") }}
+{{ $gradalumn := intersect $grad $alumn }}
+{{ $pdfalumn := intersect $alumn $PDFs }}
+{{ $gradpdfalumn := union $gradalumn $pdfalumn }}
+{{ $restalumn := symdiff $alumn $gradpdfalumn }}
+
+{{ $groups := slice }}
+
+{{/* Top row: PI, admin assistant, research associates */}}
+{{ $top := slice (slice "PI" "Principal Investigator" "pi") (slice "adminAssistant" "Administrative Assistant" "pi-admin-ra") (slice "researchAssoc" "Research Associates" "pi-admin-ra") }}
+{{ range $t := $top }}
+  {{ $l := where $membersPages ".Params.tags" "intersect" (slice (index $t 0)) }}
+  {{ $l = symdiff $l (intersect $l $alumn) }}
+  {{ $groups = $groups | append (dict "title" (index $t 1) "anchor" (index $t 2) "pages" $l) }}
+{{ end }}
+
+{{/* Current-member sections (shown newest-first via .Reverse on the Members page) */}}
+{{ $positions := slice "postDoc" "grad" "RA" "COOP" }}
+{{ $titleCards := slice "Postdocs" "Grad Students" "Research Assistants" "Undergrads" }}
+{{ range $i := seq 0 (sub (len $positions) 1) }}
+  {{ $l := where $membersPages ".Params.tags" "intersect" (slice (index $positions $i)) }}
+  {{ $l = symdiff $l (intersect $l $alumn) }}
+  {{ $groups = $groups | append (dict "title" (index $titleCards $i) "anchor" (anchorize (index $positions $i)) "pages" $l.Reverse) }}
+{{ end }}
+
+{{/* Alumni sections */}}
+{{ $groups = $groups | append (dict "title" "Graduate student and postdoc alumni" "anchor" "grad-postdoc-alumni" "pages" $gradpdfalumn) }}
+{{ $groups = $groups | append (dict "title" "Other alumni" "anchor" "other-alumni" "pages" $restalumn) }}
+
+{{ return $groups }}

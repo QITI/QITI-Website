@@ -8,9 +8,8 @@ image: images/people/qinghao-zhang.JPG
 office: null
 previousInstitution: ''
 tags: [COOP, zqinghao, alumn]
-tenure: Undergraduate Researcher, Physics 437 project (Fall 2020)
+tenure: "PHYS 437 project student (Fall 2020)"
 title: Qinghao Zhang
 ---
 
-
-For his PHYS 437 BSc Physics project, Qinghao is numerically investigating noise sources in trapped-ion quantum simulations.
+For his PHYS 437 BSc Physics project, Qinghao numerically investigated noise sources in trapped-ion quantum simulations.

@@ -6,13 +6,12 @@ extention: null
 image: images/people/z253sun.jpg
 office: QNC B206
 previousInstitution: "Trent University"
-currentInstitution: "Max Planck Institute (PhD)"
+currentInstitution: "PhD student, Max Planck Institute"
 tags: [grad, z253sun, alumn]
-tenure: MSc (2019 - 2021)
+tenure: "MSc (2019-21)"
 title: Zewen Sun
 ---
 
+Zewen received his BSc degree in physics from Tianjin Normal University and Trent University via a joint program in 2019, and joined the MSc program at Waterloo in Fall 2019. At Waterloo, his research focused on theoretical and numerical investigations of light-matter interaction, especially the physics of ions trapped in optical potentials.
 
-Zewen received his BSc degree in physics from Tianjin Normal University and Trent University via a joint program, in 2019. He joined the MSc program at Waterloo in Fall 2019. At Waterloo, Zewen's research interest is in theoretical and numerical investigations on various aspects of light-matter interaction, especially the physics of ions trapped in optical potentials.
-
-Besides physics, Zewen is interested in almost any field, so feel free to talk to him, even if you are not sure what to talk about. 
+Besides physics, Zewen was interested in almost any field, and was always happy to talk.

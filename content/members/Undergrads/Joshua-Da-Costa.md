@@ -3,7 +3,7 @@ title: "Joshua Da Costa"
 date: 2019-12-01T22:01:36-04:00
 draft: false
 image: "images/default.png"
-tenure: "undergrad co-op student (Spring and Fall 2019)"
+tenure: "Undergraduate co-op student (Spring and Fall 2019)"
 office:
 extention:
 email: "jvdacost@uwaterloo.ca"

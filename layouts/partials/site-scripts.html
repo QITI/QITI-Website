@@ -117,3 +117,21 @@
   });
 })();
 </script>
+
+<script>
+/* Members page: a link to a collapsed alumni list (e.g. /members/#other-alumni)
+   opens that list and scrolls to it. */
+(function(){
+  function openFromHash(){
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (!id) { return; }
+    var el = document.getElementById(id);
+    if (el && el.tagName === "DETAILS") {
+      el.open = true;
+      el.scrollIntoView();
+    }
+  }
+  openFromHash();
+  window.addEventListener("hashchange", openFromHash);
+})();
+</script>

@@ -7,9 +7,9 @@ googleScholar: https://scholar.google.com/citations?hl=en&user=vxEf0r0AAAAJ
 image: images/people/msabooni.jpg
 office: QNC 4318
 previousInstitution: "UQML lab \u2013 Institute for Quantum Computing, Google R&D"
-currentInstitution: "Institute for Quantum Computing"
+currentInstitution:
 tags: [msabooni, researchAssoc]
-tenure: Research Associate (2024-), Post-Doctoral researcher (2021-22)
+tenure: "Research Associate (2024-), Postdoctoral researcher (2021-22)"
 title: Dr. Mahmood Sabooni
 ---
 

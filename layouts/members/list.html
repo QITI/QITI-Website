@@ -443,7 +443,7 @@
     </h2>
 
     {{/* ---------- Graduate student and postdoc alumni ---------- */}}
-    <details class="mt4">
+    <details class="mt4" id="grad-postdoc-alumni">
       <summary class="f4 fw6 pointer">Graduate student and postdoc alumni</summary>
 
       <section class="flex flex-wrap mt3 items-stretch nl2 nr2">
@@ -472,7 +472,7 @@
                     {{ end }}
 
                     {{ with $page.Params.currentInstitution }}
-                      <div class="qiti-member-meta mt1">{{ . }}</div>
+                      <div class="qiti-member-meta mt1">Next: {{ . }}</div>
                     {{ end }}
 
                     <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
@@ -490,7 +490,7 @@
     </details>
 
     {{/* ---------- Other alumni ---------- */}}
-    <details class="mt4">
+    <details class="mt4" id="other-alumni">
       <summary class="f4 fw6 pointer">Other alumni</summary>
 
       <section class="flex flex-wrap mt3 items-stretch nl2 nr2">
@@ -519,7 +519,7 @@
                     {{ end }}
 
                     {{ with $page.Params.currentInstitution }}
-                      <div class="qiti-member-meta mt1">{{ . }}</div>
+                      <div class="qiti-member-meta mt1">Next: {{ . }}</div>
                     {{ end }}
 
                     <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>

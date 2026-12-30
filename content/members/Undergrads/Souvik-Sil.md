@@ -1,5 +1,5 @@
 ---
-currentInstitution: 2A Mechanical Engineering Undergraduate
+currentInstitution:
 date: 2022-08-01 00:00:00
 draft: false
 email: s2sil@uwaterloo.ca
@@ -8,8 +8,8 @@ image: images/people/s2sil.jpg
 office: null
 previousInstitution: ''
 tags: [s2sil, COOP, alumn]
-tenure: Undergrad co-op student (Spring 2022, Mechanical Eng. 2A)
+tenure: "Undergraduate co-op student (Spring 2022, Mechanical Eng. 2A)"
 title: Souvik Sil
 ---
 
-I am a student at the university of waterloo, very interested in engineering and physics. 
+Souvik was a student at the University of Waterloo, very interested in engineering and physics.

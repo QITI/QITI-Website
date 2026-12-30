@@ -8,7 +8,7 @@ image: images/people/ajcon.jpg
 office: null
 previousInstitution: null
 tags: [COOP, ajcon, alumn]
-tenure: Undergrad co-op student (Winter and Fall 2020)
+tenure: "Undergraduate co-op student (Winter and Fall 2020)"
 title: Austin Con
 ---
 

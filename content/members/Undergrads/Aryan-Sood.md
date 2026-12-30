@@ -1,5 +1,5 @@
 ---
-currentInstitution: 2B Physics and Astronomy Undergraduate, University of Waterloo
+currentInstitution:
 date: 2025-05-09 00:00:00
 draft: false
 email: a39sood@uwaterloo.ca
@@ -8,7 +8,8 @@ image: images/people/a39sood.jpg
 office: null
 previousInstitution: ''
 tags: [a39sood, COOP, alumn]
-tenure: Undergraduate Volunteer (Spring 2025, Physics and Astronomy 2B)
+tenure: "Undergraduate volunteer (Spring 2025, Physics and Astronomy 2B)"
 title: Aryan Sood
 ---
-Hello, I am a Aryan Sood and I'm in 2nd year Physics and Astronomy. I am a aspiring researcher that is hoping to contribute to Quantum Physics research. With my previous experience as an research assistant in ultra-fast laser optics I hope to be an asset to the the team!
+
+Aryan was a 2nd-year Physics and Astronomy student and an aspiring researcher in quantum physics. He joined the team with previous experience as a research assistant in ultra-fast laser optics.

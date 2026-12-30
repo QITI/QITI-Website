@@ -1,0 +1,49 @@
+{{/* layouts/partials/member-prev-next.html
+     Previous / Next links between members of the same section of the Members page.
+     Usage: {{ partial "member-prev-next.html" . }}
+*/}}
+{{ $me := .RelPermalink }}
+{{ $group := "" }}
+{{ $anchor := "" }}
+{{ $pages := slice }}
+{{ $pos := -1 }}
+
+{{ range $g := partial "member-groups.html" . }}
+  {{ if lt $pos 0 }}
+    {{ range $i, $p := $g.pages }}
+      {{ if eq $p.RelPermalink $me }}
+        {{ $pos = $i }}
+        {{ $group = $g.title }}
+        {{ $anchor = $g.anchor }}
+        {{ $pages = $g.pages }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ if and (ge $pos 0) (gt (len $pages) 1) }}
+  {{ $prev := cond (gt $pos 0) (index $pages (sub $pos 1)) false }}
+  {{ $next := cond (lt (add $pos 1) (len $pages)) (index $pages (add $pos 1)) false }}
+  <nav class="qiti-member-nav" aria-label="{{ $group }}: previous and next member">
+    <div class="qiti-member-nav-prev">
+      {{ with $prev }}
+        <a href="{{ .RelPermalink }}" class="link dim" rel="prev">
+          <span class="qiti-member-nav-dir">‹ Previous</span>
+          <span class="qiti-member-nav-name">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+    <div class="qiti-member-nav-where">
+      <a href="{{ printf "%s#%s" ("members/" | relURL) $anchor }}" class="link dim qiti-member-nav-group">{{ $group }}</a>
+      {{ add $pos 1 }} of {{ len $pages }}
+    </div>
+    <div class="qiti-member-nav-next">
+      {{ with $next }}
+        <a href="{{ .RelPermalink }}" class="link dim" rel="next">
+          <span class="qiti-member-nav-dir">Next ›</span>
+          <span class="qiti-member-nav-name">{{ .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </nav>
+{{ end }}

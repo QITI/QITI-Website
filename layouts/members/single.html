@@ -13,6 +13,10 @@
       </a>
     </div>
 
+    {{/* Previous / next member in the same section of the Members page */}}
+    {{ $memberNav := partial "member-prev-next.html" . }}
+    {{ $memberNav }}
+
     {{/* Top identity block */}}
     <section class="pb3">
       <div class="flex flex-column flex-row-ns nl2 nr2 items-stretch">
@@ -75,7 +79,8 @@
                 <div><span class="fw6 near-black">Office:</span> {{ .Params.office }}</div>
               {{ end }}
               {{ if .Params.currentInstitution }}
-                <div><span class="fw6 near-black">Current institution:</span> {{ .Params.currentInstitution }}</div>
+                {{ $isAlum := in (.Params.tags | default (slice)) "alumn" }}
+                <div><span class="fw6 near-black">{{ if $isAlum }}Next:{{ else }}Current institution:{{ end }}</span> {{ .Params.currentInstitution }}</div>
               {{ end }}
               {{ if .Params.previousInstitution }}
                 <div><span class="fw6 near-black">Previous institution:</span> {{ .Params.previousInstitution }}</div>
@@ -160,6 +165,8 @@
 
       </section>
     {{ end }}
+
+    {{ $memberNav }}
 
   </div>
 </article>

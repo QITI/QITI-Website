@@ -1,5 +1,5 @@
 ---
-currentInstitution: University of Waterloo
+currentInstitution:
 date: 2026-04-04 00:00:00
 draft: false
 email: pttrinh@uwaterloo.ca
@@ -8,8 +8,8 @@ image: images/people/pttrinh.webp
 office: null
 previousInstitution: ''
 tags: [pttrinh, COOP, alumn]
-tenure: Undergrad Volunteer (Spring 2026, Winter 2026 3A Mechatronics Engineering)
+tenure: "Undergraduate volunteer (Winter and Spring 2026, Mechatronics Eng. 3A)"
 title: Phong Trinh
 ---
-Hey, I’m Phong! I’m a Mechatronics Engineering student passionate about designing and building cool hardware projects.
 
+Phong was a Mechatronics Engineering student, passionate about designing and building hardware projects.

@@ -14,6 +14,10 @@
       </a>
     </div>
 
+    {{/* Newer / older publication in the same section of the Publications page */}}
+    {{ $pubNav := partial "pub-prev-next.html" . }}
+    {{ $pubNav }}
+
     {{/* Determine whether image exists */}}
     {{ $showImg := false }}
     {{ $imgURL := "" }}
@@ -129,107 +133,8 @@
       </div>
     </section>
 
-{{/* =========================
-   Bottom nav: Newer / Older within same category (by tags)
-   Articles = tag "QITI", Theses = tag "Thesis", Previous work = tag "Previous work"
-   ========================= */}}
-
-<style>
-  /* Equal-height nav cards on desktop (Tachyons -ns breakpoint is 30em) */
-  @media screen and (min-width: 30em) {
-    .qiti-pub-navrow { align-items: stretch; }
-    .qiti-pub-navcol { display: flex; }
-    .qiti-pub-navcard {
-      display: flex;
-      flex-direction: column;
-      flex: 1 1 auto;
-      height: 100%;
-    }
-  }
-</style>
-
-{{ $pubSection := .Site.GetPage "section" "publications" }}
-{{ $allPubs := slice }}
-{{ if $pubSection }}
-  {{ $allPubs = $pubSection.RegularPagesRecursive }}
-{{ end }}
-
-{{/* Detect category from tags */}}
-{{ $tags := .Params.tags | default (slice) }}
-{{ $cat := "articles" }}
-{{ if (in $tags "Thesis") }}
-  {{ $cat = "theses" }}
-{{ else if (in $tags "Previous work") }}
-  {{ $cat = "prevwork" }}
-{{ else if (in $tags "QITI") }}
-  {{ $cat = "articles" }}
-{{ end }}
-
-{{/* Build list for this category */}}
-{{ $pages := slice }}
-{{ if eq $cat "theses" }}
-  {{ $pages = where $allPubs ".Params.tags" "intersect" (slice "Thesis") }}
-{{ else if eq $cat "prevwork" }}
-  {{ $pages = where $allPubs ".Params.tags" "intersect" (slice "Previous work") }}
-{{ else }}
-  {{ $pages = where $allPubs ".Params.tags" "intersect" (slice "QITI") }}
-{{ end }}
-{{ $pages = sort $pages "Date" "desc" }}
-
-{{/* Find current index */}}
-{{ $s := newScratch }}
-{{ $s.Set "idx" -1 }}
-{{ range $i, $p := $pages }}
-  {{ if eq $p.RelPermalink $.RelPermalink }}
-    {{ $s.Set "idx" $i }}
-  {{ end }}
-{{ end }}
-{{ $idx := $s.Get "idx" }}
-
-{{/* Compute neighbors (newest-first ordering) */}}
-{{ $s.Set "newer" false }}
-{{ $s.Set "older" false }}
-
-{{ if ge $idx 0 }}
-  {{ if gt $idx 0 }}
-    {{ $s.Set "newer" (index $pages (sub $idx 1)) }}
-  {{ end }}
-  {{ if lt (add $idx 1) (len $pages) }}
-    {{ $s.Set "older" (index $pages (add $idx 1)) }}
-  {{ end }}
-{{ end }}
-
-{{ $newer := $s.Get "newer" }}
-{{ $older := $s.Get "older" }}
-
-{{ if or $newer $older }}
-  <div class="mt4 pt3 bt b--black-10">
-    <div class="flex flex-column flex-row-ns qiti-pub-navrow">
-
-      <div class="w-100 w-50-ns pr2-ns mb2 mb0-ns qiti-pub-navcol">
-        {{ with $newer }}
-          <a class="link dib w-100 ba b--black-10 bg-white pa3 dim near-black qiti-pub-navcard"
-             href="{{ .Permalink }}">
-            <div class="f6 ttu tracked mid-gray mb1">Newer</div>
-            <div class="f5 fw6 lh-title">← {{ .Title }}</div>
-          </a>
-        {{ end }}
-      </div>
-
-      <div class="w-100 w-50-ns pl2-ns qiti-pub-navcol">
-        {{ with $older }}
-          <a class="link dib w-100 ba b--black-10 bg-white pa3 dim near-black qiti-pub-navcard"
-             href="{{ .Permalink }}">
-            <div class="f6 ttu tracked mid-gray mb1">Older</div>
-            <div class="f5 fw6 lh-title">{{ .Title }} →</div>
-          </a>
-        {{ end }}
-      </div>
-
-    </div>
-  </div>
-{{ end }}
-
+    {{/* Newer / older publication in the same section (same bar as at the top) */}}
+    {{ $pubNav }}
 
   </div>
 </article>

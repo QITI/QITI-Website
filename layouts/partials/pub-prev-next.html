@@ -1,0 +1,56 @@
+{{/* layouts/partials/pub-prev-next.html
+     Newer / Older links between publications of the same section of the
+     Publications page, in the order that page shows them (newest first).
+     Sections (as in layouts/publications/list.html):
+       Articles      = tag "QITI"          -> /publications/#articles
+       Theses        = tag "Thesis"        -> /publications/#theses
+       Previous work = tag "Previous work" -> /publications/#previous-work
+     Usage: {{ partial "pub-prev-next.html" . }}
+*/}}
+{{ $allPubs := slice }}
+{{ with site.GetPage "section" "publications" }}{{ $allPubs = .RegularPagesRecursive }}{{ end }}
+
+{{ $tags := .Params.tags | default (slice) }}
+{{ $tag := "" }}{{ $title := "" }}{{ $anchor := "" }}
+{{ if in $tags "Thesis" }}
+  {{ $tag = "Thesis" }}{{ $title = "Theses" }}{{ $anchor = "theses" }}
+{{ else if in $tags "Previous work" }}
+  {{ $tag = "Previous work" }}{{ $title = "Previous work" }}{{ $anchor = "previous-work" }}
+{{ else if in $tags "QITI" }}
+  {{ $tag = "QITI" }}{{ $title = "Articles" }}{{ $anchor = "articles" }}
+{{ end }}
+
+{{ if $tag }}
+  {{ $pages := sort (where $allPubs ".Params.tags" "intersect" (slice $tag)) "Date" "desc" }}
+  {{ $pos := -1 }}
+  {{ range $i, $p := $pages }}
+    {{ if eq $p.RelPermalink $.RelPermalink }}{{ $pos = $i }}{{ end }}
+  {{ end }}
+
+  {{ if and (ge $pos 0) (gt (len $pages) 1) }}
+    {{ $newer := cond (gt $pos 0) (index $pages (sub $pos 1)) false }}
+    {{ $older := cond (lt (add $pos 1) (len $pages)) (index $pages (add $pos 1)) false }}
+    <nav class="qiti-member-nav" aria-label="{{ $title }}: newer and older publication">
+      <div class="qiti-member-nav-prev">
+        {{ with $newer }}
+          <a href="{{ .RelPermalink }}" class="link dim" rel="prev">
+            <span class="qiti-member-nav-dir">‹ Newer</span>
+            <span class="qiti-member-nav-name" title="{{ .Title }}">{{ .Title }}</span>
+          </a>
+        {{ end }}
+      </div>
+      <div class="qiti-member-nav-where">
+        <a href="{{ printf "%s#%s" ("publications/" | relURL) $anchor }}" class="link dim qiti-member-nav-group">{{ $title }}</a>
+        {{ add $pos 1 }} of {{ len $pages }}
+      </div>
+      <div class="qiti-member-nav-next">
+        {{ with $older }}
+          <a href="{{ .RelPermalink }}" class="link dim" rel="next">
+            <span class="qiti-member-nav-dir">Older ›</span>
+            <span class="qiti-member-nav-name" title="{{ .Title }}">{{ .Title }}</span>
+          </a>
+        {{ end }}
+      </div>
+    </nav>
+  {{ end }}
+{{ end }}

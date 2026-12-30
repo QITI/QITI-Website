@@ -14,6 +14,3 @@ tags:
  - "COOP"
 ---
 
-Natasha Willis
-Email: 
-()

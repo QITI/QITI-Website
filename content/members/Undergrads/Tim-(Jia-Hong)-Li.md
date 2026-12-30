@@ -1,5 +1,5 @@
 ---
-currentInstitution: 4A Mechanical Engineering Undergraduate, University of Waterloo
+currentInstitution:
 date: 2021-12-01 00:00:00
 draft: false
 email: jh22li@uwaterloo.ca
@@ -8,9 +8,8 @@ image: images/people/JH22LI.jpg
 office: null
 previousInstitution: ''
 tags: [JH22LI, COOP, alumn]
-tenure: Undergrad co-op student (Fall 2021, Mechanical Eng. 4A)
+tenure: "Undergraduate co-op student (Fall 2021, Mechanical Eng. 4A)"
 title: Tim (Jia Hong) Li
 ---
 
-
-Tim is a Mechanical Engineering student at the University of Waterloo. He's working on the QuantumION project during the Fall 2021 term, focusing on mechanical design and optical assembly. Tim likes to learn math, physics, and programming outside of class. Tim also enjoys playing the piano, biking, and photography.
+Tim was a Mechanical Engineering student at the University of Waterloo. He worked on the QuantumION project during the Fall 2021 term, focusing on mechanical design and optical assembly. Outside of class, Tim liked to learn math, physics, and programming, and enjoyed playing the piano, biking, and photography.

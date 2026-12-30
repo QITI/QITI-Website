@@ -3,7 +3,7 @@ title: "Dr. Nikhil Kotibhaskar"
 date: 2024-12-25T00:00:00-00:00
 draft: false
 image: "images/people/nkotibhaskar.jpg"
-tenure: "PhD (2019 - 2024), MSc (2017-19)"
+tenure: "PhD (2019-24), MSc (2017-19)"
 office: "QNC B213"
 extention: "x30172"
 email: "nkotibhaskar@uwaterloo.ca"

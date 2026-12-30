@@ -1,5 +1,5 @@
 ---
-currentInstitution: 3B Mechanical Engineering Undergraduate, University of Waterloo
+currentInstitution:
 date: 2022-04-01 00:00:00
 draft: false
 email: mewallac@uwaterloo.ca
@@ -8,10 +8,10 @@ image: images/people/mewallac.jpg
 office: null
 previousInstitution: 3A Mechanical Engineering Undergraduate, University of Waterloo
 tags: [mewallac, COOP, alumn]
-tenure: Undergrad co-op student ( Winter 2022, Spring 2021, Mechanical Eng. 3B)
+tenure: "Undergraduate co-op student (Spring 2021 and Winter 2022, Mechanical Eng. 3B)"
 title: Mark Wallace
 ---
 
-After working with the QITI research group in the spring of 2021 I have nothing but positive things to say about my experience. Returning after my 3B Mechanical Engineering school term was one of the easiest choices of my University career! I am looking forward to working on the optics further with more hands on experience and seeing the things designed in terms past come to life.
+Mark first worked with the QITI research group in Spring 2021, and returned after his 3B Mechanical Engineering school term to continue working on the optics, with more hands-on experience and the chance to see designs from earlier terms come to life.
 
-I love digital art and creation as well as film and photography. Material science, coding and mechanical design have been highlights from my coursework and I look forward to applying my existing knowledge while learning as much as possible!
+He loved digital art and creation, as well as film and photography. Material science, coding and mechanical design were highlights of his coursework.

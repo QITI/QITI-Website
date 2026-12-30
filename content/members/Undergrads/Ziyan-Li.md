@@ -1,5 +1,5 @@
 ---
-currentInstitution: 2B Mechanical Engineering Undergraduate, University of Waterloo
+currentInstitution:
 date: 2021-12-01 00:00:00
 draft: false
 email: zy36li@uwaterloo.ca
@@ -8,9 +8,8 @@ image: images/people/zy36li.jpg
 office: null
 previousInstitution: ''
 tags: [zy36li, COOP, alumn]
-tenure: Undergrad co-op student (Fall 2021, Mechanical Eng. 2B)
+tenure: "Undergraduate co-op student (Fall 2021, Mechanical Eng. 2B)"
 title: Ziyan Li
 ---
 
-
-My name is Jerry and I like food
+Ziyan (Jerry) was a Mechanical Engineering co-op student at the University of Waterloo. He liked food.

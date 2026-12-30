@@ -73,10 +73,10 @@ h1, h2, h3, h4, h5, h6{
   h1, h2, h3, h4, h5, h6{ scroll-margin-top: var(--qiti-nav-h-mobile); }
 }
 
-section[id]{ scroll-margin-top: var(--qiti-nav-h); }
+section[id], details[id]{ scroll-margin-top: var(--qiti-nav-h); }
 
 @media (max-width: 30em){
-  section[id]{ scroll-margin-top: var(--qiti-nav-h-mobile); }
+  section[id], details[id]{ scroll-margin-top: var(--qiti-nav-h-mobile); }
 }
 
 
@@ -705,4 +705,46 @@ a.qiti-author-highlight{
 /* Make the hero title card match the body reading width */
 .qiti-hero-card {
   max-width: 75ch;
+}
+
+
+/* ==========================================================================
+   Member profile: previous / next member in the same section
+   ========================================================================== */
+
+.qiti-member-nav{
+  display: grid;
+  grid-template-columns: minmax(0,1fr) auto minmax(0,1fr);
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0.5rem 0 1rem;
+  padding: 0.6rem 0.9rem;
+  border: 1px solid rgba(0,0,0,0.10);
+  background: #fff;
+}
+.qiti-member-nav a{ color: #111; display: block; min-height: 44px; }
+.qiti-member-nav-next{ text-align: right; }
+.qiti-member-nav-dir{ display: block; font-size: 13px; color: #666; }
+.qiti-member-nav-name{ display: block; font-weight: 600; font-size: 15px; overflow-wrap: anywhere; }
+.qiti-member-nav-where{ text-align: center; font-size: 12px; color: #777; line-height: 1.3; }
+
+@media (max-width: 30em){
+  .qiti-member-nav{ grid-template-columns: minmax(0,1fr) minmax(0,1fr); }
+  .qiti-member-nav-where{ grid-column: 1 / -1; grid-row: 1; }
+}
+.qiti-member-nav-where a.qiti-member-nav-group{
+  display: block;
+  min-height: 0;
+  color: #444;
+  font-size: 13px;
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 2px;
+}
+/* long publication titles: at most two lines in the bar (full title on hover) */
+.qiti-member-nav-name{
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  overflow: hidden;
 }

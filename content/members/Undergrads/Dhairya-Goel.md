@@ -1,5 +1,5 @@
 ---
-currentInstitution: 3A Mechanical Engineering Undergraduate, University of Waterloo
+currentInstitution:
 date: 2025-09-01 00:00:00
 draft: false
 email: dgoel@uwaterloo.ca
@@ -8,9 +8,8 @@ image: images/people/dgoel.png
 office: null
 previousInstitution: ''
 tags: [dgoel, COOP, alumn]
-tenure: Undergrad co-op student (Fall 2025, Mechatronics Eng. 3A)
+tenure: "Undergraduate co-op student (Fall 2025, Mechatronics Eng. 3A)"
 title: Dhairya Goel
 ---
 
-
-I am Dhairya Goel, 3A Mech Eng undergrad student at Univeristy of Waterloo. I will be joining the Mechanical design team to continue progress on the project being carried out in the bloodstone lab. This will be my 5th co-op under my program.
+Dhairya was a 3A Mechanical Engineering undergraduate student at the University of Waterloo. He joined the mechanical design team to continue progress on the Bloodstone lab project, as the fifth co-op term of his program.

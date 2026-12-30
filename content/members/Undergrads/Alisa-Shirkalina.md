@@ -1,5 +1,5 @@
 ---
-currentInstitution: 2A Mechanical Engineering Undergraduate, University of Waterloo
+currentInstitution:
 date: 2022-04-01 00:00:00
 draft: false
 email: alisa.shirkalina@uwaterloo.ca
@@ -8,9 +8,8 @@ image: images/people/ashikal.jpg
 office: null
 previousInstitution: ''
 tags: [ashikal, COOP, alumn]
-tenure: Undergrad co-op student (Winter 2022, Mechanical Eng. 2A)
+tenure: "Undergraduate co-op student (Winter 2022, Mechanical Eng. 2A)"
 title: Alisa Shirkalina
 ---
 
-
-Alisa is a mechanical engineering student at the University of Waterloo. She is working with the Quantum Simulation team during the winter 2022 term, focusing on mechanical and optical design. Alisa also enjoys rock climbing, skiing, and hiking.
+Alisa was a mechanical engineering student at the University of Waterloo. She worked with the Quantum Simulation team during the Winter 2022 term, focusing on mechanical and optical design. Alisa also enjoyed rock climbing, skiing, and hiking.

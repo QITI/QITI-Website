@@ -3,7 +3,7 @@ title: "Michele Roche"
 date: 2020-05-02T21:16:17-04:00
 draft: false
 image: "images/people/m2roche.jpg"
-tenure: 
+tenure: "Group administrative assistant (IQC Research Finance Coordinator)"
 office: "QNC 4123"
 extention: "x37379"
 email: "m2roche@uwaterloo.ca"
@@ -11,8 +11,10 @@ previousInstitution:
 currentInstitution: 
 tags:
   - "m2roche"
+  - "adminAssistant"
+  - "alumn"
 ---
 
-In her role as IQC Research Finance Coordinator, Michele is the administrative assistant for the group.
+In her role as IQC Research Finance Coordinator, Michele was the administrative assistant for the group.
 
 https://services.iqc.uwaterloo.ca/people/profile/m2roche/

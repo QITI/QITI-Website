@@ -1,5 +1,5 @@
 ---
-currentInstitution: 2B Physics Undergraduate, University of Waterloo
+currentInstitution:
 date: 2025-09-01 00:00:00
 draft: false
 email: bmcneil@uwaterloo.ca
@@ -8,9 +8,8 @@ image: images/people/bmcneil.jpg
 office: null
 previousInstitution: ''
 tags: [bmcneil, COOP,alumn]
-tenure: Undergrad co-op student (Fall 2025, Math Phys 2B)
+tenure: "Undergraduate co-op student (Fall 2025, Mathematical Physics 2B)"
 title: Bryan McNeil
 ---
 
-
-Second year Mathematical Physics student, interested in quantum physics / computing research
+Bryan was a second-year Mathematical Physics student, interested in quantum physics and computing research.

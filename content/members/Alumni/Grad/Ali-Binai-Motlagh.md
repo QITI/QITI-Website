@@ -6,9 +6,9 @@ extention: null
 image: images/people/AliBinai-Motlagh.jpg
 office: null
 previousInstitution: Dalhousie University (BSc, Physics)
-currentInstitution: Columbia University (PhD)
+currentInstitution: "PhD student, Columbia University"
 tags: [grad, ali.binai-motlagh, alumn]
-tenure: MSc (2020-22)
+tenure: "MSc (2020-22)"
 title: Ali Binai-Motlagh
 ---
 

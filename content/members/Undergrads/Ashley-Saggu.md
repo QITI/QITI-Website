@@ -1,5 +1,5 @@
 ---
-currentInstitution: '2A Mechanical Engineer Undergraduate '
+currentInstitution:
 date: 2022-08-01 00:00:00
 draft: false
 email: a2saggu@uwaterloo.ca
@@ -8,8 +8,8 @@ image: images/people/a2saggu.jpg
 office: null
 previousInstitution: Undergraduate, University of Waterloo
 tags: [a2saggu, COOP, alumn]
-tenure: Undergrad co-op student (Spring 2022, Mechanical Eng. 2A)
+tenure: "Undergraduate co-op student (Spring 2022, Mechanical Eng. 2A)"
 title: Ashley Saggu
 ---
 
-Ashley is a second year mechanical engineering student at the University of Waterloo. This term she is working with the QITI group and is interested in using CAD software's and mechanical drawings in a lab environment. She enjoys drawing in her free time and learning new languages. 
+Ashley was a second-year mechanical engineering student at the University of Waterloo. During her term with the QITI group, she was interested in using CAD software and mechanical drawings in a lab environment. She enjoyed drawing and learning new languages.

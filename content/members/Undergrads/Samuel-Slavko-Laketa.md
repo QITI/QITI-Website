@@ -8,9 +8,8 @@ image: images/people/Samuel-Laketa.jpg
 office: null
 previousInstitution: ''
 tags: [COOP, sslaketa, alumn]
-tenure: Undergraduate Researcher, Physics 437 project
+tenure: "PHYS 437 project student"
 title: Samuel Slavko Laketa
 ---
 
-
-For his PHYS 437 BSc Physics project, Samuel is numerically investigating laser frequency stabilization for trapped-ion quantum information processing. In particular, his interest is in understanding the stabilization of beat-notes in the context of two-photon Raman transitions with mode-locked lasers.
+For his PHYS 437 BSc Physics project, Samuel numerically investigated laser frequency stabilization for trapped-ion quantum information processing. In particular, he studied the stabilization of beat notes in the context of two-photon Raman transitions with mode-locked lasers.
