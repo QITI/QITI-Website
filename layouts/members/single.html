@@ -115,6 +115,7 @@
                   {{ with $kind }}<span class="qiti-prof-tag">{{ . }}</span>{{ end }}
                   <div class="qiti-prof-authors">{{ partial "authorList.html" (dict "pub" . "highlightTags" $authorTag) }}</div>
                   <div class="qiti-prof-venue">{{ partial "journal-link-bar.html" . }}</div>
+                  {{ if .Params.equalContribution }}<div class="qiti-equal-note">* Equal contribution</div>{{ end }}
                 </li>
               {{ end }}
             </ol>

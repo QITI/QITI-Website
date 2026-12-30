@@ -30,7 +30,7 @@ Alternatively, a quantum simulator can be exploited to directly engineer
 prescribed frustrated interactions between controlled quantum systems, and
 several small-scale experiments have moved in this direction. In this article,
 we perform a quantum simulation of a long-range antiferromagnetic quantum Ising
-model with a transverse field, on a crystal of up to N = 16 trapped Yb+ atoms.
+model with a transverse field, on a crystal of up to N = 16 trapped Yb<sup>+</sup> atoms.
 We directly control the amount of frustration by continuously tuning the range
 of interaction and directly measure spin correlation functions and their
 dynamics through spatially-resolved spin detection. We find a pronounced

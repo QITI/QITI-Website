@@ -1182,3 +1182,94 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 }
 /* "Previously at ..." on grad student and postdoc cards */
 .qiti-member-prev{ margin-top: 0.3rem; font-size: 13.5px; color: rgba(0,0,0,0.5); }
+
+/* ==========================================================================
+   Publications page (same look as the Members page)
+   ========================================================================== */
+.qiti-pubs-page [id]{ scroll-margin-top: calc(var(--qiti-nav-h) + 64px); }
+@media (max-width: 30em){ .qiti-pubs-page [id]{ scroll-margin-top: calc(var(--qiti-nav-h-mobile) + 58px); } }
+.qiti-pub-section{ padding-top: 1.6rem; }
+.qiti-pubs-page .qiti-jumpbar + .qiti-find-status + .qiti-pub-section,
+.qiti-pubs-page .qiti-jumpbar + .qiti-pub-section{ padding-top: 1rem; }
+.qiti-pubs-page .qiti-find-status{ margin-top: 0.6rem; }
+.qiti-sec-title, .qiti-pubs-page h2.qiti-sec-title{
+  font-size: 22px; font-weight: 650; letter-spacing: -0.01em; color: rgb(52,46,52);
+  margin: 0 0 0.35rem; line-height: 1.25;
+}
+.qiti-pubs-page h3.qiti-sub-title{ font-size: 18px; font-weight: 650; color: rgb(52,46,52); margin: 0.9rem 0 0.55rem; }
+.qiti-pubs-page .qiti-sec-intro + .qiti-pub-year h3.qiti-sub-title{ margin-top: 0.4rem; }
+.qiti-pubs-page .qiti-sec-intro + .flex{ margin-top: 0.25rem; }
+
+/* cards: fit their content; whole card opens the publication */
+.qiti-pub-card{
+  position: relative;
+  background: #fff;
+  border: 1px solid rgba(0,0,0,0.1);
+  border-radius: 6px;
+  padding: 0.95rem 1rem 1rem;
+  transition: box-shadow .15s, border-color .15s, transform .15s;
+}
+.qiti-pub-card:hover{ border-color: rgba(52,46,52,0.35); box-shadow: 0 6px 18px rgba(0,0,0,0.07); transform: translateY(-1px); }
+.qiti-pub-card:hover .qiti-card-go{ color: #fff; background: rgb(52,46,52); border-color: rgb(52,46,52); }
+.qiti-pub-card .qiti-pub-title{ font-size: 17px; line-height: 1.3; font-weight: 600; padding-right: 2rem; }
+.qiti-pub-card .qiti-pub-title a{ color: rgba(0,0,0,0.86); text-decoration: none; }
+.qiti-pub-num{ color: rgba(0,0,0,0.45); font-weight: 600; margin-right: 0.15rem; }
+.qiti-pub-card .qiti-prof-tag{ vertical-align: 2px; margin-left: 0.3rem; }
+.qiti-pub-card .qiti-pub-authors{ font-size: 14.5px; line-height: 1.42; margin-top: 0.4rem; color: rgba(0,0,0,0.68); }
+.qiti-pub-card .qiti-pub-journal{ font-size: 14.5px; line-height: 1.4; margin-top: 0.2rem; color: rgba(0,0,0,0.55); }
+/* author and journal links sit above the card-wide link, so they still work */
+.qiti-pub-card .qiti-pub-authors a, .qiti-pub-card .qiti-pub-journal a{ position: relative; z-index: 2; }
+.qiti-pub-journal a, .qiti-prof-venue a{ color: inherit; }
+.qiti-venue-sep{ color: rgba(0,0,0,0.35); }
+.qiti-pubs-page mark{ background: #fff1a8; color: inherit; padding: 0 1px; border-radius: 2px; }
+@media (prefers-reduced-motion: reduce){ .qiti-pub-card{ transition: none; } .qiti-pub-card:hover{ transform: none; } }
+
+/* --- a publication's own page --- */
+.qiti-pub-hero{ display: grid; grid-template-columns: minmax(0,1fr); gap: 1.75rem; padding: 1.25rem 0 1.25rem; align-items: start; }
+.qiti-pub-hero.has-figure{ grid-template-columns: minmax(0,1.65fr) minmax(0,1fr); }
+.qiti-pub-kicker{ font-size: 14px; color: rgba(0,0,0,0.55); margin: 0 0 0.35rem; }
+.qiti-pub-name{ font-size: 30px; line-height: 1.2; font-weight: 650; letter-spacing: -0.015em; color: rgb(30,26,30); margin: 0 0 0.7rem; }
+.qiti-pub-byline{ font-size: 16px; line-height: 1.5; color: rgba(0,0,0,0.75); }
+.qiti-pub-byline a{
+  color: rgba(0,0,0,0.82); text-decoration: underline; text-decoration-thickness: 1px;
+  text-decoration-color: rgba(0,0,0,0.2); text-underline-offset: 2px;
+}
+.qiti-pub-byline a:hover{ text-decoration-color: currentColor; }
+.qiti-pub-venue{ font-size: 15px; line-height: 1.45; color: rgba(0,0,0,0.58); margin-top: 0.3rem; }
+.qiti-pub-venue a{ color: inherit; }
+.qiti-pub-links{ margin-top: 0.9rem; }
+.qiti-pub-links .qiti-prof-link svg{ margin-left: 0.1rem; }
+.qiti-pub-figure{
+  display: block; width: 100%; padding: 0.6rem; margin: 0; cursor: zoom-in;
+  background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 8px;
+}
+.qiti-pub-figure img{ display: block; width: 100%; height: auto; border-radius: 4px; }
+.qiti-pub-figure:hover{ border-color: rgba(52,46,52,0.35); }
+.qiti-pub-body{ border-top: 1px solid rgba(0,0,0,0.08); font-size: 16px; line-height: 1.6; color: rgba(0,0,0,0.8); }
+.qiti-pub-block{ max-width: 75ch; }
+.qiti-pub-block{ padding-top: 1.25rem; }
+.qiti-pub-block h2{ font-size: 22px; font-weight: 650; color: rgb(52,46,52); margin: 0 0 0.4rem; line-height: 1.25; }
+.qiti-pub-block p{ margin: 0 0 0.6rem; }
+.qiti-pub-block a{ color: rgb(52,46,52); text-decoration-color: rgba(52,46,52,0.35); text-underline-offset: 2px; }
+.qiti-pub-block sup, .qiti-pub-block sub{ line-height: 0; }
+.qiti-pub-body + .qiti-member-nav--plain{ margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.08); }
+@media (max-width: 30em){
+  .qiti-pub-hero, .qiti-pub-hero.has-figure{ grid-template-columns: minmax(0,1fr); gap: 1.1rem; }
+  .qiti-pub-name{ font-size: 24px; }
+  .qiti-pub-byline{ font-size: 15.5px; }
+  .qiti-pub-body{ font-size: 15.5px; }
+}
+/* equal contribution: * after the name, and a short note under the authors */
+.qiti-equal{ font-size: 0.75em; margin-left: 0.05em; color: rgba(0,0,0,0.6); }
+.qiti-equal-note{ font-size: 13px; color: rgba(0,0,0,0.5); margin-top: 0.2rem; }
+.qiti-pub-byline + .qiti-equal-note{ margin-top: 0.15rem; }
+
+/* --- line drawings on the Publications page (inline SVG, no download) --- */
+.qiti-art{ display: block; }
+.qiti-title-row{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem; }
+.qiti-art--header{ width: 265px; height: auto; flex: 0 0 auto; margin: 0 0.25rem 0.45rem 0; }
+.qiti-sec-title--art{ display: flex; align-items: center; gap: 0.55rem; }
+.qiti-sec-title--art .qiti-sec-count{ margin-left: 0; }
+.qiti-art--mark{ width: 36px; height: 36px; flex: 0 0 auto; margin: -5px 0 -5px -3px; }
+@media (max-width: 48em){ .qiti-art--header{ display: none; } }   /* not on phones and small tablets */
+@media (max-width: 30em){ .qiti-art--mark{ width: 30px; height: 30px; } }

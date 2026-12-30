@@ -23,7 +23,7 @@ system to efficiently simulate the behavior of a model Hamiltonian. Recent
 experiments using trapped ions and neutral atoms have realized quantum
 simulation of Ising model in presence of external magnetic fields, and showed
 almost arbitrary control in generating non-trivial Ising coupling patterns.
-Here we use laser-cooled trapped 171-Yb+ ions to simulate the emergence of
+Here we use laser-cooled trapped <sup>171</sup>Yb<sup>+</sup> ions to simulate the emergence of
 magnetism in a system of interacting spins by implementing a fully-connected
 non-uniform ferromagnetic Ising model in a transverse magnetic field. To link
 this quantum simulation to condensed matter physics, we measure scalable

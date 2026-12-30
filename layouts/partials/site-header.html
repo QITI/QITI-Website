@@ -40,7 +40,7 @@
 
   {{/* MEMBERS PAGES: no title bar. Profiles show the name; the Members page draws
        its own compact title (layouts/members/list.html) */}}
-  {{ if eq .Section "members" }}
+  {{ if or (eq .Section "members") (and (eq .Section "publications") .IsSection) }}
 
     {{/* Intentionally blank */}}
 

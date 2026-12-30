@@ -49,6 +49,7 @@ Notes:
         <div class="f6 mid-gray mt1 mb1">
           {{ partial "journal-link-bar.html" $p }}
         </div>
+        {{ if $p.Params.equalContribution }}<div class="qiti-equal-note">* Equal contribution</div>{{ end }}
 
         <div class="qiti-card-cta mt3">
           <a href="{{ $p.RelPermalink }}" class="link dib ph3 pv2 white bg-dark-gray dim">

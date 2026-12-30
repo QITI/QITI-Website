@@ -73,6 +73,7 @@
         <span class="mr2">[{{ .Date.Format "2006" }}]</span>
         <div class="mv1">{{ partial "authorList.html" . }}</div>
         <div class="mv1">{{ partial "journal-link-bar.html" . }}</div>
+        {{ if .Params.equalContribution }}<div class="qiti-equal-note">* Equal contribution</div>{{ end }}
       {{ else }}
         {{ .Date.Format "Jan 2, 2006" }}
       {{ end }}

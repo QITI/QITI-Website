@@ -26,6 +26,7 @@
               <div class="mv2"> {{ partial "authorList.html" . }} </div>
 	      <!-- <div class="mv2"> {{ dateFormat "01/2006" .Date }} </div> *}} -->
               <div class="mv2"> {{ partial "journal-link-bar.html" . }} </div>
+              {{ if .Params.equalContribution }}<div class="qiti-equal-note">* Equal contribution</div>{{ end }}
             </div>
             {{ if eq .Section "publications" }}
               <div class="lh-title nested-copy-line-height nested-links">

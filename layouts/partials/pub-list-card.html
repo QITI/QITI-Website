@@ -1,0 +1,51 @@
+{{/* layouts/partials/pub-list-card.html
+     One card of the Publications page: number, title (+ Preprint tag), authors and venue.
+     Theses show "Name · MSc thesis · 2025" in place of the author list.
+     The whole card opens the publication; author and journal links stay clickable.
+     Usage: {{ partial "pub-list-card.html" (dict "page" . "n" 12) }}
+*/}}
+{{ $p := .page }}
+{{ $kind := partial "pub-kind.html" $p }}
+
+{{/* text the "Find a publication" box searches: title, authors, venue, summary, abstract */}}
+{{ $blurb := "" }}{{ with $p.Params.blurb }}{{ $blurb = . | plainify | htmlUnescape }}{{ end }}
+{{ $authorsText := partial "authorList.html" $p | plainify | htmlUnescape }}
+{{ $journalText := partial "journal-link-bar.html" $p | plainify | htmlUnescape }}
+{{ $searchText := printf "%s %s %s %s %s %s %s" $p.Title $authorsText $journalText ($p.Date.Format "2006") $kind $blurb ($p.Plain | htmlUnescape)
+    | lower | replaceRE `\s+` " " | truncate 4000 }}
+
+<div class="w-100 w-50-l ph2 mb3 qiti-pub-item" data-text="{{ $searchText }}">
+  <div class="qiti-pub-card h-100">
+    <div class="qiti-pub-title">
+      <span class="qiti-pub-num">{{ .n }}.</span>
+      <a href="{{ $p.RelPermalink }}" class="qiti-hl">{{ $p.Title }}</a>
+      {{ if eq $kind "Preprint" }}<span class="qiti-prof-tag">Preprint</span>{{ end }}
+    </div>
+
+    {{ if eq $kind "Thesis" }}
+      {{/* "Shilpa Mahato, MSc thesis" -> name (linked to the profile) · MSc thesis · year */}}
+      {{ $a := index ($p.Params.authors | default (slice (slice ""))) 0 }}
+      {{ $full := index $a 0 }}
+      {{ $name := $full }}{{ $degree := "Thesis" }}
+      {{ with findRESubmatch `^(.*?),\s*((?:MSc|PhD|MMath|BSc|Undergraduate)[^,]*)$` $full 1 }}
+        {{ $name = index (index . 0) 1 }}{{ $degree = index (index . 0) 2 | strings.TrimSuffix "." }}
+      {{ end }}
+      {{ $link := "" }}
+      {{ if ge (len $a) 2 }}
+        {{ range where site.RegularPages "Section" "members" }}{{ if in .Params.tags (index $a 1) }}{{ $link = .RelPermalink }}{{ end }}{{ end }}
+      {{ end }}
+      <div class="qiti-pub-authors qiti-hl">
+        {{- if $link }}<a href="{{ $link }}" class="qiti-author-link link dim">{{ $name }}</a>{{ else }}{{ $name }}{{ end -}}
+        <span class="qiti-venue-sep" aria-hidden="true"> · </span>{{ $degree }}<span class="qiti-venue-sep" aria-hidden="true"> · </span>{{ $p.Date.Format "2006" -}}
+      </div>
+    {{ else }}
+      <div class="qiti-pub-authors qiti-hl">{{ partial "authorList.html" $p }}</div>
+    {{ end }}
+
+    <div class="qiti-pub-journal qiti-hl">{{ partial "journal-link-bar.html" $p }}</div>
+    {{ if $p.Params.equalContribution }}<div class="qiti-equal-note">* Equal contribution</div>{{ end }}
+
+    <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
+    <a class="qiti-stretched-link" href="{{ $p.RelPermalink }}" aria-label="Open {{ $p.Title }}" tabindex="-1"></a>
+  </div>
+</div>

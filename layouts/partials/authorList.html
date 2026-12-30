@@ -13,6 +13,8 @@
 {{ end }}
 
 {{ $members := where $pub.Site.Pages "Section" "members" }}
+{{/* authors who contributed equally (front matter equalContribution: tags or names) get a * */}}
+{{ $equal := $pub.Params.equalContribution | default slice }}
 {{ $pun_count := 0 }}
 
 {{ if $pub.Params.authors }}
@@ -23,6 +25,9 @@
     {{ if eq $index (sub $pun_count 1) }}{{ $separator = "" }}{{ end }}
     {{ if eq $pun_count 1 }}{{ $separator = "." }}{{ end }}
 
+    {{ $star := "" }}
+    {{ if or (in $equal (index $author 0)) (and (ge (len $author) 2) (in $equal (index $author 1))) }}{{ $star = `<sup class="qiti-equal" title="Equal contribution">*</sup>` }}{{ end }}
+
     {{ if (ge (len $author) 2) }}
       {{ $found := false }}
       {{ $tag := index $author 1 }}
@@ -32,24 +37,22 @@
       {{ range $members }}
         {{ if in .Params.tags $tag }}
           {{ $found = true }}
-          <a href="{{ .Permalink }}"
-             class="qiti-author-link link dim{{ if $isHighlight }} qiti-author-highlight{{ end }}">
-            {{ $name }}
-          </a>{{ $separator }}
+          {{/* no spaces inside the link, or a space shows before the comma */}}
+          <a href="{{ .Permalink }}" class="qiti-author-link link dim{{ if $isHighlight }} qiti-author-highlight{{ end }}">{{ $name }}</a>{{ $star | safeHTML }}{{ $separator }}
         {{ end }}
       {{ end }}
 
       {{ if not $found }}
         {{ if $isHighlight }}
-          <span class="qiti-author-highlight">{{ $name }}</span>{{ $separator }}
+          <span class="qiti-author-highlight">{{ $name }}</span>{{ $star | safeHTML }}{{ $separator }}
         {{ else }}
-          {{ printf "%s%s" $name $separator }}
+          {{ $name }}{{ $star | safeHTML }}{{ $separator }}
         {{ end }}
       {{ end }}
 
     {{ else }}
       {{ $name := index $author 0 }}
-      {{ printf "%s%s" $name $separator }}
+      {{ $name }}{{ $star | safeHTML }}{{ $separator }}
     {{ end }}
   {{ end }}
 {{ end }}

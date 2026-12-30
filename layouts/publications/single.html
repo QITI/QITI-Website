@@ -4,139 +4,125 @@
 {{ define "main" }}
 {{ partial "mathjax.html" }}
 
-<article class="qiti-flat dark-gray pv3 ph0 mh2 center" style="background-color: rgb(250,248,250)">
+{{ $tags := .Params.tags | default (slice) }}
+{{ $section := cond (in $tags "Thesis") "theses" (cond (in $tags "Previous work") "previous-work" "articles") }}
+{{ $kind := partial "pub-kind.html" . }}
+
+{{/* "Journal article · 2026", "Preprint · 2025", "MSc thesis · 2025" */}}
+{{ $label := "Journal article" }}
+{{ if eq $kind "Preprint" }}{{ $label = "Preprint" }}{{ end }}
+{{ if eq $kind "Thesis" }}
+  {{ $label = "Thesis" }}
+  {{ with .Params.authors }}{{ with findRESubmatch `,\s*((?:MSc|PhD|MMath|BSc|Undergraduate)[^,]*?)\.?$` (index (index . 0) 0) 1 }}{{ $label = index (index . 0) 1 }}{{ end }}{{ end }}
+{{ end }}
+
+{{/* figure, if the file exists */}}
+{{ $img := "" }}
+{{ with .Params.image }}{{ if fileExists (printf "static/%s" .) }}{{ $img = . | relURL }}{{ end }}{{ end }}
+
+{{/* links shown as small buttons under the authors */}}
+{{ $links := slice }}
+{{ $l := printf "%v" (.Params.link | default "") }}
+{{ if $l }}
+  {{ if eq $kind "Thesis" }}{{ $links = $links | append (dict "label" (cond (in (lower $l) "uwspace") "Read on UWSpace" "Read the thesis") "url" $l) }}
+  {{ else if in (lower $l) "arxiv.org" }}{{ $links = $links | append (dict "label" "arXiv" "url" $l) }}
+  {{ else }}{{ $links = $links | append (dict "label" "Journal" "url" $l) }}{{ end }}
+{{ end }}
+{{ with .Params.arxiv }}{{ if not (in (lower $l) "arxiv.org") }}{{ $links = $links | append (dict "label" "arXiv" "url" (printf "https://arxiv.org/abs/%v" .)) }}{{ end }}{{ end }}
+{{ with .Params.doi }}{{ if not (in (lower $l) (lower (printf "%v" .))) }}{{ $links = $links | append (dict "label" "DOI" "url" (printf "https://doi.org/%v" .)) }}{{ end }}{{ end }}
+{{ with .Params.pdf }}{{ $links = $links | append (dict "label" "PDF" "url" (. | relURL)) }}{{ end }}
+{{ with .Params.code }}{{ $links = $links | append (dict "label" "Code" "url" .) }}{{ end }}
+
+{{/* the abstract usually starts with a bold "Abstract:"; the page gives it a heading instead */}}
+{{ $body := .Content | replaceRE `^\s*<p>\s*<strong>\s*Abstract\s*:?\s*</strong>\s*:?\s*` "<p>" }}
+
+<article class="qiti-flat dark-gray pv3 ph0 mh2 center qiti-pubpage" style="background-color: rgb(250,248,250)">
   <div class="center mw8 ph3 ph4-ns">
 
-    {{/* Back link */}}
-    <div class="pt2 pb2">
-      <a href="{{ "/publications/" | relURL }}" class="link dim dark-gray f6">
-        ← Back to Publications
-      </a>
-    </div>
+    {{/* Publications page tabs, this publication's section highlighted */}}
+    <div class="qiti-prof-tabs">{{ partial "pub-jumpbar.html" (dict "current" $section) }}</div>
 
-    {{/* Newer / older publication in the same section of the Publications page */}}
+    {{/* Newer / older publication in the same section */}}
     {{ $pubNav := partial "pub-prev-next.html" . }}
     {{ $pubNav }}
 
-    {{/* Determine whether image exists */}}
-    {{ $showImg := false }}
-    {{ $imgURL := "" }}
-    {{ if .Params.image }}
-      {{ if (fileExists (printf "%s%s" "static/" .Params.image)) }}
-        {{ $showImg = true }}
-        {{ $imgURL = .Params.image | relURL }}
-      {{ end }}
-    {{ end }}
-
-    {{/* =========================
-        Row 1: Image | Metadata
-       ========================= */}}
-    <section class="pb3">
-      <div class="flex flex-column flex-row-ns nl2 nr2 items-stretch">
-
-        {{ if $showImg }}
-          <div class="w-100 w-third-ns ph2 mb3">
-            <div class="ba b--black-10 bg-white pa3 h-100">
-              <img src="{{ $imgURL }}" alt="Figure for {{ .Title }}"
-                loading="lazy" decoding="async"
-                style="display:block; width:100%; height:auto;">
-              </div>
-          </div>
+    <header class="qiti-pub-hero{{ if $img }} has-figure{{ end }}">
+      <div class="qiti-pub-id">
+        <p class="qiti-pub-kicker">{{ $label }}<span class="qiti-venue-sep" aria-hidden="true"> · </span>{{ .Date.Format "2006" }}</p>
+        <h1 class="qiti-pub-name">{{ .Title }}</h1>
+        {{ if eq $kind "Thesis" }}
+          {{ $a := index .Params.authors 0 }}
+          {{ $name := replaceRE `,\s*(?:MSc|PhD|MMath|BSc|Undergraduate)[^,]*$` "" (index $a 0) }}
+          {{ $link := "" }}
+          {{ if ge (len $a) 2 }}{{ range where site.RegularPages "Section" "members" }}{{ if in .Params.tags (index $a 1) }}{{ $link = .RelPermalink }}{{ end }}{{ end }}{{ end }}
+          <div class="qiti-pub-byline">{{ if $link }}<a href="{{ $link }}" class="qiti-author-link link dim">{{ $name }}</a>{{ else }}{{ $name }}{{ end }}</div>
+        {{ else }}
+          <div class="qiti-pub-byline">{{ partial "authorList.html" . }}</div>
+          {{ if .Params.equalContribution }}<div class="qiti-equal-note">* These authors contributed equally.</div>{{ end }}
         {{ end }}
-
-        <div class="w-100 {{ if $showImg }}w-two-thirds-ns{{ end }} ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100">
-
-            <div class="f6 mid-gray">
-              {{ .Date.Format "2006" }}
-            </div>
-
-            <h1 class="f4 f3-l fw7 near-black mt2 mb2 lh-title">
-              {{ .Title }}
-            </h1>
-
-            <div class="f6 f5-ns dark-gray mt2">
-              {{ partial "authorList.html" . }}
-            </div>
-
-            <div class="f6 mid-gray mt2">
-              {{ partial "journal-link-bar.html" . }}
-            </div>
-
-            {{/* Optional CTA buttons if params exist */}}
-            <div class="mt3 flex flex-wrap items-start">
-              {{ with .Params.pdf }}
-                <a href="{{ . | relURL }}" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-                  PDF
-                </a>
-              {{ end }}
-              {{ with .Params.doi }}
-                <a href="https://doi.org/{{ . }}" target="_blank" rel="noopener" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-                  DOI
-                </a>
-              {{ end }}
-              {{ with .Params.code }}
-                <a href="{{ . }}" target="_blank" rel="noopener" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-                  Code
-                </a>
-              {{ end }}
-            </div>
-
-          </div>
-        </div>
-
+        {{/* theses: the institution only (the UWSpace link is the button below) */}}
+        {{ if eq $kind "Thesis" }}
+          {{ with strings.TrimSpace (replaceRE `\s*\[[^\]]*\]` "" (printf "%v" (.Params.journal | default ""))) }}<div class="qiti-pub-venue">{{ . }}</div>{{ end }}
+        {{ else }}
+          <div class="qiti-pub-venue">{{ partial "journal-link-bar.html" . }}</div>
+        {{ end }}
+        {{ with $links }}
+          <ul class="qiti-prof-links qiti-pub-links">
+            {{ range . }}<li><a class="qiti-prof-link" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }}<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></a></li>{{ end }}
+          </ul>
+        {{ end }}
       </div>
-    </section>
+      {{ with $img }}
+        <button type="button" class="qiti-pub-figure" aria-label="Enlarge the figure">
+          <img src="{{ . }}" alt="Figure for {{ $.Title }}" decoding="async">
+        </button>
+      {{ end }}
+    </header>
 
-    {{/* =========================
-        Row 2: High-level summary (blurb) + Description/abstract + CTA
-       ========================= */}}
-    <section class="pb4">
-
-      {{/* High-level summary (only if blurb exists) */}}
+    <div class="qiti-pub-body">
       {{ with .Params.blurb }}
-        <div class="ba b--black-10 bg-white pa3 mb3">
-          <div class="f6 ttu tracked mid-gray mb2">
-            High-level summary
-          </div>
-          <div class="lh-copy f5 dark-gray">
-            {{ . | markdownify }}
-          </div>
-        </div>
+        <section class="qiti-pub-block">
+          <h2>Summary</h2>
+          <div>{{ . | markdownify }}</div>
+        </section>
       {{ end }}
+      {{ if strings.TrimSpace (plainify $body) }}
+        <section class="qiti-pub-block">
+          <h2>Abstract</h2>
+          <div>{{ $body | safeHTML }}</div>
+        </section>
+      {{ end }}
+    </div>
 
-      {{/* Main content (abstract etc.) */}}
-      <div class="ba b--black-10 bg-white pa3">
-        <div class="lh-copy f5 dark-gray">
-          {{ .Content }}
-        </div>
-
-        {{/* CTA at the end: prefer link, then doi, then arxiv */}}
-        {{ $ctaURL := "" }}
-        {{ if .Params.link }}
-          {{ $ctaURL = .Params.link }}
-        {{ else if .Params.doi }}
-          {{ $ctaURL = (printf "https://doi.org/%s" .Params.doi) }}
-        {{ else if .Params.arxiv }}
-          {{ $ctaURL = (printf "https://arxiv.org/abs/%s" .Params.arxiv) }}
-        {{ end }}
-
-        {{ if $ctaURL }}
-          <div class="mt3">
-            <a href="{{ $ctaURL }}" target="_blank" rel="noopener"
-               class="link dib ph3 pv2 white bg-dark-gray dim">
-              View on journal
-            </a>
-          </div>
-        {{ end }}
-
-      </div>
-    </section>
-
-    {{/* Newer / older publication in the same section (same bar as at the top) */}}
     {{ $pubNav }}
+
+    {{ with $img }}
+      <div class="qiti-lightbox" id="qiti-fig-lightbox" aria-hidden="true">
+        <div class="qiti-lightbox-backdrop" data-close="1"></div>
+        <div class="qiti-lightbox-panel" role="dialog" aria-modal="true" aria-label="Figure">
+          <button class="qiti-lightbox-close" type="button" aria-label="Close" data-close="1">×</button>
+          <div class="qiti-lightbox-imgwrap"><img class="qiti-lightbox-img" src="{{ . }}" alt="Figure for {{ $.Title }}"></div>
+        </div>
+      </div>
+    {{ end }}
 
   </div>
 </article>
+{{ end }}
 
+{{ define "scripts" }}
+  {{ partialCached "site-scripts.html" . }}
+  <script>
+  /* Publication pages: click the figure to see it larger; click outside, x or Esc closes it. */
+  (function(){
+    var btn = document.querySelector(".qiti-pub-figure");
+    var box = document.getElementById("qiti-fig-lightbox");
+    if (!btn || !box) { return; }
+    function open(){ box.classList.add("is-open"); box.setAttribute("aria-hidden", "false"); box.querySelector(".qiti-lightbox-close").focus(); }
+    function close(){ box.classList.remove("is-open"); box.setAttribute("aria-hidden", "true"); btn.focus(); }
+    btn.addEventListener("click", open);
+    box.addEventListener("click", function(e){ if (e.target.getAttribute("data-close")) { close(); } });
+    document.addEventListener("keydown", function(e){ if (e.key === "Escape" && box.classList.contains("is-open")) { close(); } });
+  })();
+  </script>
 {{ end }}

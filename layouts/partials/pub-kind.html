@@ -1,0 +1,14 @@
+{{/* layouts/partials/pub-kind.html
+     What kind of publication a page is: "Thesis", "Preprint" (on arXiv, not yet in a
+     journal: no volume, and the journal or link is arXiv) or "" (a journal article).
+     Usage: {{ $kind := partial "pub-kind.html" . }}
+*/}}
+{{ $kind := "" }}
+{{ $j := lower (printf "%v" (.Params.journal | default "")) }}
+{{ $l := lower (printf "%v" (.Params.link | default "")) }}
+{{ if in (.Params.tags | default slice) "Thesis" }}
+  {{ $kind = "Thesis" }}
+{{ else if and (not .Params.volume) (or (in $j "arxiv") (in $l "arxiv.org")) }}
+  {{ $kind = "Preprint" }}
+{{ end }}
+{{ return $kind }}

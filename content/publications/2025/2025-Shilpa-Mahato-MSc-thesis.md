@@ -1,6 +1,6 @@
 ---
 title: "Mitigating Optical Crosstalk for In-Situ Mid-Circuit Measurement and Reset in a Trapped-Ion Quantum Simulator"
-authors: [[ "Shilpa Mahato, MSc thesis", "Shilpa Mahato",'s4mahato']]
+authors: [[ "Shilpa Mahato, MSc thesis", "s4mahato"]]
 link: "https://uwspace.uwaterloo.ca/items/41854e19-7a2b-408f-bdb0-104c7b6a1081"
 journal: "University of Waterloo [Thesis link]"
 volume: 

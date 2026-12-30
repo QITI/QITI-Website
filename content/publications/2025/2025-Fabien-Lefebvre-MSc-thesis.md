@@ -1,6 +1,6 @@
 ---
 title: "Probing Micromotion in a Multi-Segmented Blade-Style Ion Trap"
-authors: [[ "Fabien Lefebvre, MSc thesis", "Fabien Lefebvre"]]
+authors: [[ "Fabien Lefebvre, MSc thesis", "flefebvr"]]
 link: "https://uwspace.uwaterloo.ca/items/4cb1700e-2e71-4a0c-8a0a-0ab61a606969"
 journal: "University of Waterloo [Thesis link]"
 volume: 
@@ -14,7 +14,7 @@ tags:
 
 Trapped ions are a leading candidate in quantum computing platforms. Their all-to-all
 connectivity and high-fidelity multi-qubit interactions serve as an essential pillar for scaling
-up quantum computing. Trapping linear chains of 171Yb+ ions has applications ranging
+up quantum computing. Trapping linear chains of <sup>171</sup>Yb<sup>+</sup> ions has applications ranging
 from digital quantum computation to analog quantum simulation of physically relevant
 models. Whilst these applications seem attractive, many experimental challenges prevent
 trapped ions from easily scaling up. The quadrupole multi-segmented blade-style trap
@@ -27,7 +27,7 @@ leading to increased levels of micromotion. This limitation causes many adverse
 effects, all negatively contributing to the quality of the quantum simulations performable
 with the blade-style trap.
 In this thesis, I will describe my work in building the electronic infrastructure to confine
-long chains of 171Yb+ ions in a multi-segmented blade-style trap. The bulk of my work
+long chains of <sup>171</sup>Yb<sup>+</sup> ions in a multi-segmented blade-style trap. The bulk of my work
 will focus on probing micromotion in the trap by using a repump transition with a narrow
 enough linewidth. I will first present some background on ion dynamics, micromotion and
 fundamentals of ion trapping. Afterwards, I will discuss the multi-segmented blade-style

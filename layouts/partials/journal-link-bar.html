@@ -1,26 +1,34 @@
-  {{ $needTab := 0 }}
-  {{ $journal := .Params.journal }}
-  {{ if .Params.volume }}
-    {{ $journal = printf "%s %s" $journal .Params.volume }}
-    {{ if .Params.issue }}
-      {{ $journal = printf "%s, %s" $journal .Params.issue }}
-    {{ end }}
-	{{ if not .Date.IsZero }}
-      {{ $journal = printf "%s (%s)" $journal (.Date.Format "2006") }}
-	{{ end }}
-  {{ end }}
-
-  {{ with .Params.link }}
-    {{ $needTab = 1 }}
-    <a href="{{ . }}" target="_blank" class="link dark-gray dim">
-      {{ $journal }}
-    </a>
-  {{ end }}
-  {{ with .Params.arxiv }}
-    {{ if $needTab }} 
-      &nbsp &nbsp &nbsp &nbsp
-    {{ end }}
-    <a href="{{ printf "%s%s" "https://arxiv.org/abs/" . }}" target="_blank" class="link dark-gray dim">
-      {{printf "%s%s" "arXiv:" .}}
-    </a>
-  {{ end }}
+{{/* layouts/partials/journal-link-bar.html
+     The venue line of a publication, e.g.
+       Quantum Science and Technology 11, 0450i1 (2026) · arXiv:2512.11794
+       University of Waterloo · UWSpace                       (theses)
+     The journal name links to .Params.link; arXiv to arxiv.org. Parts are joined with " · ".
+     Usage: {{ partial "journal-link-bar.html" . }}
+*/}}
+{{- $j := strings.TrimSpace (printf "%v" (.Params.journal | default "")) -}}
+{{- $isThesis := in $j "[Thesis link]" -}}
+{{- $j = strings.TrimSpace (replaceRE `\s*\[[^\]]*\]` "" $j) -}}   {{/* drop "[Thesis link]", "[Link]", "[Download]" */}}
+{{- if .Params.volume -}}
+  {{- $j = printf "%s %v" $j .Params.volume -}}
+  {{- with .Params.issue }}{{ $j = printf "%s, %v" $j . }}{{ end -}}
+  {{- if not .Date.IsZero }}{{ $j = printf "%s (%s)" $j (.Date.Format "2006") }}{{ end -}}
+{{- end -}}
+{{- $parts := slice -}}
+{{- if $isThesis -}}
+  {{- with $j }}{{ $parts = $parts | append (. | htmlEscape) }}{{ end -}}
+  {{- with .Params.link -}}
+    {{- $label := cond (in (lower .) "uwspace") "UWSpace" "Thesis" -}}
+    {{- $parts = $parts | append (printf `<a href="%s" target="_blank" rel="noopener" class="link dark-gray dim">%s</a>` . $label) -}}
+  {{- end -}}
+{{- else if and .Params.link $j -}}
+  {{- $parts = $parts | append (printf `<a href="%s" target="_blank" rel="noopener" class="link dark-gray dim">%s</a>` .Params.link ($j | htmlEscape)) -}}
+{{- else if $j -}}
+  {{- $parts = $parts | append ($j | htmlEscape) -}}
+{{- end -}}
+{{- with .Params.arxiv -}}
+  {{- $ax := printf "arXiv:%v" . -}}
+  {{- if not (in $j $ax) -}}
+    {{- $parts = $parts | append (printf `<a href="https://arxiv.org/abs/%v" target="_blank" rel="noopener" class="link dark-gray dim">%s</a>` . $ax) -}}
+  {{- end -}}
+{{- end -}}
+{{- delimit $parts `<span class="qiti-venue-sep" aria-hidden="true"> · </span>` | safeHTML -}}

@@ -1,0 +1,44 @@
+{{/* layouts/partials/pub-jumpbar.html
+     The row of section tabs of the Publications page (Articles, Theses, Previous work),
+     with the same look as the Members page tabs.
+     On the Publications page the tabs jump within the page (the section being viewed is
+     highlighted while scrolling) and the bar holds "Find a publication".
+     On a publication's own page the tabs go to that section of the Publications page,
+     with the publication's own section highlighted.
+
+     Usage:
+       {{ partial "pub-jumpbar.html" (dict "onList" true) }}
+       {{ partial "pub-jumpbar.html" (dict "current" "theses") }}
+*/}}
+{{ $onList := .onList | default false }}
+{{ $current := .current | default "" }}
+{{ $prefix := cond $onList "" ("publications/" | relURL) }}
+{{ $tabs := slice (slice "articles" "Articles") (slice "theses" "Theses") (slice "previous-work" "Previous work") }}
+
+<nav class="qiti-jumpbar{{ if not $onList }} qiti-jumpbar--profile{{ end }}" aria-label="Publications page sections">
+  {{ if $onList }}
+    {{/* phones: a magnifier at the end of the tabs opens the search box */}}
+    <button type="button" class="qiti-find-toggle" aria-label="Find a publication" aria-controls="qiti-pub-find" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.4 10.4 3.4 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  {{ end }}
+  <div class="qiti-jumpbar-row">
+    {{ range $t := $tabs }}
+      {{ $anchor := index $t 0 }}
+      {{ $isCur := eq $current $anchor }}
+      <a href="{{ $prefix }}#{{ $anchor }}" class="qiti-jump{{ if $isCur }} is-current{{ end }}"{{ if $isCur }} aria-current="true"{{ end }}>{{ index $t 1 }}</a>
+    {{ end }}
+  </div>
+  {{ if $onList }}
+    <div class="qiti-find" role="search">
+      <svg class="qiti-find-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+      <input type="search" id="qiti-pub-find" placeholder="Find a publication" aria-label="Find a publication by title, author, journal or topic" autocomplete="off" spellcheck="false">
+      <button type="button" class="qiti-find-close" aria-label="Close search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+  {{ end }}
+</nav>
+{{ if $onList }}
+  <p id="qiti-pub-find-status" class="qiti-find-status" role="status" aria-live="polite"></p>
+{{ end }}

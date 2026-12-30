@@ -1,6 +1,7 @@
 ---
 title: "A Room-Temperature Extreme High Vacuum System for Trapped-Ion Quantum Information Processing"
 authors: [['Lewis Hahn','rlhahn'], ['Nikhil Kotibhaskar','nkotibha'],['Fabien Lefebvre','flefebvr'],['Sakshee Patil','sspatil'], ['Sainath Motlakunta','smotlaku'],['Mahmood Sabooni','msabooni'], ['Rajibul Islam', 'krislam']]
+equalContribution: ["rlhahn", "nkotibha"]   # authors (tag or name) who contributed equally: marked with *
 link: "https://doi.org/10.1088/2058-9565/aec62a"
 journal: "Quantum Science and Technology"
 volume: "11"
@@ -25,11 +26,11 @@ some cases, ejecting ions from the trap. Using molecular-flow simulations, we op
 geometry, conductance pathways, and pumping configuration to maximize the effective pumping
 speed at the ion location. We perform high-temperature heat treatment of stainless steel vacuum
 components to achieve the desired outgassing rate, guided by quantitative relations of bulk diffusive
-processes, allowing us to reduce the H2 outgassing load to the 10−15 mbar l s−1 cm−2 level. The
-final pressure in our chamber, measured by a hot cathode gauge, is 1.5 ×10−12 mbar, corresponding
+processes, allowing us to reduce the H<sub>2</sub> outgassing load to the 10<sup>−15</sup> mbar l s<sup>−1</sup> cm<sup>−2</sup> level. The
+final pressure in our chamber, measured by a hot cathode gauge, is 1.5 × 10<sup>−12</sup> mbar, corresponding
 to the gauge’s measurement limit. We measure the local pressure at the ion location by observing
-collision-induced reordering events in a long ion chain of mixed-isotope Yb+. From the observed
+collision-induced reordering events in a long ion chain of mixed-isotope Yb<sup>+</sup>. From the observed
 reordering frequency, we extract the average interval between collisions to be (1.9 ± 0.1) hrs/ion.
-This corresponds to a local pressure of (3.9 ± 0.3) × 10−12 mbar at the ion location, assuming that
-all collisions arise from background H2 molecules at room temperature. Our demonstration extends
-the continuous operation time of a quantum processor while maintaining the simplicity of a roomtemperature system that does not require cryogenic apparatus.
+This corresponds to a local pressure of (3.9 ± 0.3) × 10<sup>−12</sup> mbar at the ion location, assuming that
+all collisions arise from background H<sub>2</sub> molecules at room temperature. Our demonstration extends
+the continuous operation time of a quantum processor while maintaining the simplicity of a room-temperature system that does not require cryogenic apparatus.
