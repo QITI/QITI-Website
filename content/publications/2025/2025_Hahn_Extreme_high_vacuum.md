@@ -1,14 +1,14 @@
 ---
 title: "A Room-Temperature Extreme High Vacuum System for Trapped-Ion Quantum Information Processing"
 authors: [['Lewis Hahn','rlhahn'], ['Nikhil Kotibhaskar','nkotibha'],['Fabien Lefebvre','flefebvr'],['Sakshee Patil','sspatil'], ['Sainath Motlakunta','smotlaku'],['Mahmood Sabooni','msabooni'], ['Rajibul Islam', 'krislam']]
-link: "https://arxiv.org/abs/2512.11794"
-journal: "arXiv:2512.11794"
-volume: ""
-issue: ""
-date: 2025-12-12T00:00:00-00:00
+link: "https://doi.org/10.1088/2058-9565/aec62a"
+journal: "Quantum Science and Technology"
+volume: "11"
+issue: "0450i1"
+date: 2026-12-21T00:00:00-00:00
 DOI: 
 draft: false
-arXiv: 
+arXiv: "2512.11794"
 tags:
  - "QITI" 
 image: "images/publications/Hahn2025_XHV.jpg"

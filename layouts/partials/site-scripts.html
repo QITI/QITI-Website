@@ -19,11 +19,13 @@
     lightboxImg.alt = t.getAttribute("alt") || "";
     lightboxCaption.textContent = t.getAttribute("data-caption") || "";
     lightbox.setAttribute("aria-hidden", "false");
+    lightbox.classList.add("is-open");   /* the CSS shows the lightbox only with this class */
     document.body.style.overflow = "hidden";
   }
 
   function closeLightbox(){
     lightbox.setAttribute("aria-hidden", "true");
+    lightbox.classList.remove("is-open");
     lightboxImg.src = "";
     document.body.style.overflow = "";
   }
@@ -38,7 +40,8 @@
   });
 
   lightbox.addEventListener("click", function(e){
-    if (e.target && e.target.getAttribute("data-close") === "1") {
+    /* close on the × button, or on a click in the dark area around the photo */
+    if (e.target === lightbox || (e.target && e.target.getAttribute("data-close") === "1")) {
       closeLightbox();
     }
   });

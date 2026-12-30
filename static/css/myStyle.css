@@ -576,13 +576,40 @@ a.qiti-author-highlight{
   overflow: auto;
 }
 
-.qiti-lightbox-img{
+/* ".qiti-lightbox .qiti-lightbox-img" (not just ".qiti-lightbox-img") so this wins over
+   the base stylesheet's ".nested-img img { width: 100% }", which stretched the photo.
+   The photo shrinks to fit both the width and the height of the screen, keeping its shape. */
+.qiti-lightbox .qiti-lightbox-img{
   max-width: 100%;
-  max-height: 70vh;
+  max-height: calc(92vh - 8rem);   /* panel height minus room for the close button and caption */
   width: auto;
   height: auto;
+  object-fit: contain;             /* safety net: never distort, even if a size is forced */
   display: block;
+  margin: 0 auto;
 }
+
+/* previous / next arrows, overlaid on the left and right edges of the photo */
+.qiti-lightbox-imgwrap{ position: relative; }
+
+.qiti-lightbox-nav{
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 1;
+  border: 1px solid rgba(0,0,0,0.18);
+  background: rgba(255,255,255,0.9);
+  color: #111;
+  width: 44px;
+  height: 44px;
+  border-radius: 9999px;
+  font-size: 26px;
+  line-height: 40px;
+  cursor: pointer;
+}
+.qiti-lightbox-nav:hover{ background: #fff; }
+.qiti-lightbox-prev{ left: 8px; }
+.qiti-lightbox-next{ right: 8px; }
 
 .qiti-lightbox-caption{
   margin-top: 0.75rem;
@@ -619,7 +646,11 @@ a.qiti-author-highlight{
     border: none;
   }
 
-  .qiti-lightbox-img{ max-height: 60vh; }
+  .qiti-lightbox .qiti-lightbox-img{ max-height: 60vh; }
+
+  /* keep the photo and its caption together in the middle of the screen */
+  .qiti-lightbox-panel{ justify-content: center; }
+  .qiti-lightbox-imgwrap{ flex: 0 0 auto; }
 }
 
 
