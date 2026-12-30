@@ -7,6 +7,7 @@ image: images/people/AliBinai-Motlagh.jpg
 office: null
 previousInstitution: "BSc in Physics, Dalhousie University"
 currentInstitution: "PhD student, Columbia University"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags: [grad, ali.binai-motlagh, alumn]
 tenure: "MSc (2020-22)"
 title: Ali Binai-Motlagh

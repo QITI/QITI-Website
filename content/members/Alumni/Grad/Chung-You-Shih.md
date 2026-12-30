@@ -10,6 +10,7 @@ extention: "x30172"
 email: "c5shih@uwaterloo.ca"
 previousInstitution: "BSc, National Taiwan University"
 currentInstitution: "Software developer, Robinhood"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "alumn"
  - "grad"

@@ -1,0 +1,22 @@
+{{/* layouts/partials/member-prev-place.html
+     The institution part of the most recent "previousInstitution" entry, for the
+     "Previously at ..." line on grad student and postdoc cards.
+       "BSc, University of Toronto (2016-21)"                   -> "University of Toronto"
+       "Master's, University of Washington; Undergraduate, ..." -> "University of Washington"
+       "University of California, Berkeley"                     -> "University of California, Berkeley"
+       "Undergraduate researcher, QITI group (...)"             -> "University of Waterloo"
+     The role/degree before the first comma is dropped only when it looks like one
+     (Undergraduate, BSc, Master's, PhD, Postdoc, ... or a "... lab").
+     Usage: {{ with partial "member-prev-place.html" $page }}Previously at {{ . }}{{ end }}
+*/}}
+{{ $v := strings.TrimSpace (printf "%v" (.Params.previousInstitution | default "")) }}
+{{ $place := "" }}
+{{ if $v }}
+  {{ $first := strings.TrimSpace (index (split $v ";") 0) }}
+  {{ $first = strings.TrimSpace (replaceRE `\s*\([^()]*\)\s*$` "" $first) }}
+  {{ $place = $first }}
+  {{ $m := findRESubmatch `^((?:Undergraduate|Graduate|BSc|B\.Sc|BA|B\.Tech|BEng|MSc|M\.Sc|MEng|MA|Master's|Masters|PhD|Ph\.D\.|Postdoc|Postdoctoral|Research|Visiting|Ion trapping lab|[A-Z]+ lab)[^,]*),\s*(.+)$` $first 1 }}
+  {{ with $m }}{{ $place = index (index . 0) 2 }}{{ end }}
+  {{ if in $place "QITI group" }}{{ $place = "University of Waterloo" }}{{ end }}
+{{ end }}
+{{ return $place }}

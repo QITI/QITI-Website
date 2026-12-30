@@ -7,6 +7,7 @@ tenure: "Postdoctoral fellow (2017-21)"
 email: "fereshte.rajabi@gmail.com"
 previousInstitution: "Western University, Ontario"
 currentInstitution: "Faculty, McMaster University"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "alumn"
  - "f3rajabi"

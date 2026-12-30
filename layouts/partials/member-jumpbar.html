@@ -28,6 +28,12 @@
 }}
 
 <nav class="qiti-jumpbar{{ if not $onList }} qiti-jumpbar--profile{{ end }}" aria-label="Members page sections">
+  {{ if $onList }}
+    {{/* phones: a magnifier at the start of the tabs opens the search box */}}
+    <button type="button" class="qiti-find-toggle" aria-label="Find a member" aria-controls="qiti-find" aria-expanded="false">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="m10.4 10.4 3.4 3.4" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+    </button>
+  {{ end }}
   <div class="qiti-jumpbar-row">
     {{ range $t := $tabs }}
       {{ $anchor := index $t 0 }}
@@ -45,6 +51,9 @@
     <div class="qiti-find" role="search">
       <svg class="qiti-find-icon" viewBox="0 0 16 16" width="15" height="15" aria-hidden="true"><circle cx="7" cy="7" r="4.6" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="m10.4 10.4 3.4 3.4" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
       <input type="search" id="qiti-find" placeholder="Find a member" aria-label="Find a member by name or role" autocomplete="off" spellcheck="false">
+      <button type="button" class="qiti-find-close" aria-label="Close search">
+        <svg viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="m4 4 8 8M12 4l-8 8" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+      </button>
     </div>
   {{ end }}
 </nav>

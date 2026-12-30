@@ -14,7 +14,7 @@
         {{ range $g.pages }}{{ if eq .RelPermalink $.RelPermalink }}{{ $mySection = $g.anchor }}{{ end }}{{ end }}
       {{ end }}
     {{ end }}
-    <div class="pt2">
+    <div class="qiti-prof-tabs">
       {{ partial "member-jumpbar.html" (dict "page" . "current" $mySection) }}
     </div>
 
@@ -31,14 +31,15 @@
       <img class="qiti-prof-photo" src="{{ $ph.url }}" alt="Photo of {{ .Title }}" width="{{ $ph.w }}" height="{{ $ph.h }}">
 
       <div class="qiti-prof-id">
-        <div class="qiti-prof-kicker">{{ partial "position.html" . }}</div>
         <h1 class="qiti-prof-name">{{ .Title }}</h1>
         {{ with .Params.tenure }}<p class="qiti-prof-role">{{ . }}</p>{{ end }}
 
-        {{ if or .Params.previousInstitution (and $isAlumPage .Params.currentInstitution) }}
+        {{ if or .Params.previousInstitution (and $isAlumPage (or .Params.currentInstitution .Params.now)) }}
           <dl class="qiti-prof-facts">
-            {{ if and $isAlumPage .Params.currentInstitution }}
-              <div><dt>Now</dt><dd>{{ .Params.currentInstitution }}</dd></div>
+            {{/* alumni: "Now" (optional, where they are today) and "Next" (the position they left for) */}}
+            {{ if $isAlumPage }}
+              {{ with .Params.now }}<div><dt>Now</dt><dd>{{ . }}</dd></div>{{ end }}
+              {{ with .Params.currentInstitution }}<div><dt>Next</dt><dd>{{ . }}</dd></div>{{ end }}
             {{ end }}
             {{ with .Params.previousInstitution }}
               <div><dt>Previously</dt><dd>{{ . }}</dd></div>

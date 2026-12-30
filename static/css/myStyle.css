@@ -802,17 +802,21 @@ a.qiti-author-highlight{
 /* --- even spacing and clearer section headings --- */
 .qiti-members-page .pt4{ padding-top: 1.75rem; }
 .qiti-members-page h2{
-  font-size: 1.4rem !important;
+  font-size: 22px !important;      /* section heading (type scale: 40/32 title, 22 section, 17 name, 16 body, 14 small) */
   font-weight: 650;
   letter-spacing: -0.01em;
   color: rgb(52,46,52);
-  margin-bottom: 0.9rem !important;
+  margin: 0 0 0.35rem !important;
+  line-height: 1.25;
 }
 .qiti-members-page section.flex{ margin-top: 0 !important; }
 .qiti-members-page details > summary{
-  font-size: 1.15rem;
-  padding: 0.35rem 0;
-  margin-bottom: 0.9rem;
+  font-size: 18px;
+  font-weight: 650;
+  color: rgb(52,46,52);
+  cursor: pointer;
+  padding: 0.25rem 0;
+  margin-bottom: 0.2rem;
 }
 
 /* --- cards: whole card clickable, gentle lift on hover, small corner cue --- */
@@ -1025,3 +1029,156 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 }
 .qiti-prof-showall:hover, .qiti-prof-showall:focus-visible{ border-color: rgb(52,46,52); color: #111; }
 @media (max-width: 30em){ .qiti-prof-showall{ margin-left: 0; } }
+
+
+/* ==========================================================================
+   Members page + profiles: compact top, one type scale
+   page title 40px (32px phones) · section 22px · sub-section 18px · name 17px
+   body 16px · small 14px
+   ========================================================================== */
+
+/* --- site title in the menu bar: full name, smaller on phones so it fits one line --- */
+@media (max-width: 30em){
+  .qiti-site-title{ font-size: 11.5px; letter-spacing: 0.03em !important; }   /* one line from 375px wide */
+}
+@media (max-width: 370px){
+  .qiti-site-title{ font-size: 11px; letter-spacing: 0.02em !important; }
+}
+
+/* --- Members page title (replaces the shared title bar on this page) --- */
+.qiti-page-title{
+  font-size: 40px;
+  line-height: 1.1;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  color: rgb(52,46,52);
+  margin: 1.25rem 0 1rem;          /* at least the 14px the pinned bar paints above itself */
+}
+@media (max-width: 30em){ .qiti-page-title{ font-size: 32px; margin: 0.9rem 0 1rem; } }
+
+/* --- tighter tab bar --- */
+.qiti-jumpbar{ padding: 0.5rem 0; margin-bottom: 0; }
+.qiti-jumpbar-row{ gap: 0.4rem; }
+.qiti-jump{ font-size: 15px; padding: 0.3rem 0.85rem; line-height: 1.35; }
+.qiti-find input{ min-height: 34px; padding-top: 0.3rem; padding-bottom: 0.3rem; font-size: 15px; }
+
+/* close (x) button inside the search box: phones only */
+.qiti-find-close{
+  display: none;
+  position: absolute; right: 0.35rem; top: 50%; transform: translateY(-50%);
+  width: 32px; height: 32px; border: 0; background: transparent;
+  color: rgba(0,0,0,0.55); border-radius: 9999px; cursor: pointer;
+  place-items: center;
+}
+.qiti-find-toggle{
+  display: none;
+  flex: 0 0 auto;
+  width: 36px; height: 36px;
+  border: 1px solid rgba(0,0,0,0.18); border-radius: 9999px;
+  background: #fff; color: rgba(0,0,0,0.7); cursor: pointer;
+  place-items: center;
+}
+.qiti-find-toggle:focus-visible, .qiti-find-close:focus-visible{ outline: 2px solid rgba(52,46,52,0.6); outline-offset: 1px; }
+
+@media (max-width: 30em){
+  /* phones: magnifier + one swipeable row of tabs; the search box opens in place of the tabs */
+  .qiti-jumpbar:not(.qiti-jumpbar--profile){ flex-direction: row; align-items: center; gap: 0.4rem; }
+  .qiti-find-toggle{ display: grid; }
+  .qiti-find{ display: none; order: 0; flex: 1 1 auto; }
+  .qiti-jumpbar.is-searching .qiti-find{ display: block; }
+  .qiti-jumpbar.is-searching .qiti-jumpbar-row,
+  .qiti-jumpbar.is-searching .qiti-find-toggle{ display: none; }
+  .qiti-find-close{ display: grid; }
+  .qiti-find input{ padding-right: 2.4rem; font-size: 16px; }   /* 16px keeps phones from zooming in */
+  .qiti-jump{ font-size: 14.5px; padding: 0.3rem 0.75rem; }
+}
+
+/* --- section headings: count + one or two lines of context --- */
+.qiti-sec-count{ font-size: 15px; font-weight: 500; color: rgba(0,0,0,0.45); margin-left: 0.25rem; letter-spacing: 0; }
+.qiti-sec-intro{
+  font-size: 15.5px; line-height: 1.5; color: rgba(0,0,0,0.62);
+  max-width: 72ch; margin: 0 0 0.9rem;
+}
+.qiti-members-page .pt4{ padding-top: 1.6rem; }
+.qiti-members-page .qiti-jumpbar + * .pt4:first-child,
+.qiti-members-page .qiti-find-status + *{ padding-top: 1rem; }
+.qiti-members-page section.flex{ margin-top: 0.5rem !important; }
+.qiti-members-page .qiti-sec-title--top{ margin-bottom: 0.75rem !important; }
+
+/* --- cards: names 17px, details 14.5px --- */
+.qiti-members-page .qiti-member-name{ font-size: 17px; line-height: 1.22; color: rgba(0,0,0,0.85); }
+.qiti-members-page .qiti-member-meta{ font-size: 14.5px; line-height: 1.38; }
+
+/* ==========================================================================
+   Profile pages
+   ========================================================================== */
+.qiti-prof-tabs{ padding: 0 0 0.25rem; margin-top: -0.5rem; } /* offsets the page's own top padding: ~16px above and below the tabs */
+.qiti-prof-tabs .qiti-jumpbar--profile{ padding: 0; margin: 0; }
+
+/* Previous / Next: plain links on the page background, no box */
+.qiti-member-nav--plain{
+  display: flex; justify-content: space-between; align-items: flex-start; gap: 1rem;
+  border: 0; background: transparent; padding: 0.75rem 0 0; margin: 0;
+}
+.qiti-member-nav--plain > div{ min-width: 0; max-width: 48%; }
+.qiti-member-nav--plain .qiti-member-nav-dir{ font-size: 13px; }
+.qiti-member-nav--plain .qiti-member-nav-name{ font-size: 15px; }
+.qiti-member-nav--plain a{ min-height: 0; }
+@media (max-width: 30em){
+  .qiti-member-nav--plain{ grid-template-columns: none; }
+  .qiti-member-nav--plain .qiti-member-nav-dir{ font-size: 12.5px; }
+  .qiti-member-nav--plain .qiti-member-nav-name{ font-size: 14px; }
+}
+/* the bar at the bottom of the page: a little space above it */
+.qiti-prof-pubs + .qiti-member-nav--plain,
+.qiti-prof-about + .qiti-member-nav--plain,
+.qiti-prof-hero + .qiti-member-nav--plain{ margin-top: 1.25rem; padding-top: 1rem; border-top: 1px solid rgba(0,0,0,0.08); }
+
+/* header */
+.qiti-prof-hero{ padding: 1.25rem 0 1.25rem; gap: 1.75rem; }
+.qiti-prof-name{ font-size: 36px; margin: 0 0 0.35rem; }
+.qiti-prof-role{ font-size: 17px; line-height: 1.45; margin: 0 0 0.75rem; }
+.qiti-prof-facts{ margin-bottom: 0.9rem; gap: 0.25rem; }
+.qiti-prof-facts > div{ grid-template-columns: 5.25rem minmax(0,1fr); gap: 0.5rem; }
+.qiti-prof-facts dt{ font-size: 14px; }
+.qiti-prof-facts dd{ font-size: 15.5px; line-height: 1.45; }
+.qiti-prof-link{ font-size: 14.5px; padding: 0.3rem 0.75rem; }
+@media (max-width: 30em){
+  .qiti-prof-name{ font-size: 30px; }
+  .qiti-prof-role{ font-size: 16px; }
+  .qiti-prof-facts > div{ grid-template-columns: minmax(0,1fr); gap: 0; }
+}
+
+/* bio: body size, same look as the rest of the page */
+.qiti-prof-about{ font-size: 16px; line-height: 1.6; padding: 1.25rem 0 0.25rem; color: rgba(0,0,0,0.8); }
+.qiti-prof-about p{ margin: 0 0 0.6rem; }
+.qiti-prof-about h1, .qiti-prof-about h2, .qiti-prof-about h3{ font-size: 22px; font-weight: 650; margin: 1.4rem 0 0.4rem; line-height: 1.25; }
+.qiti-prof-about a{
+  color: inherit;
+  text-decoration: underline;
+  text-decoration-color: rgba(0,0,0,0.3);
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+}
+.qiti-prof-about a:hover{ text-decoration-color: currentColor; }
+.qiti-prof-about ul{ margin: 0 0 0.6rem; }
+.qiti-prof-about hr{ margin: 1.1rem 0; }
+.qiti-prof-about > hr:last-child{ display: none; }            /* a divider that ends the bio: the next section has its own */
+.qiti-prof-about > :last-child{ margin-bottom: 0; }
+.qiti-prof-pubs{ padding-top: 1.25rem; margin-top: 1rem; }
+.qiti-prof-pubs h2{ font-size: 22px; font-weight: 650; }
+@media (max-width: 30em){ .qiti-prof-about{ font-size: 15.5px; } }
+@media (max-width: 30em){ .qiti-prof-tabs{ margin-top: -0.1rem; } }
+/* the search box has its own clear button; hide the browser's built-in one */
+.qiti-find input[type="search"]::-webkit-search-cancel-button{ -webkit-appearance: none; appearance: none; display: none; }
+/* phones: magnifier at the right end of the tab row; the tabs fade out just before it */
+@media (max-width: 30em){
+  .qiti-find-toggle{ order: 2; }
+  .qiti-jumpbar:not(.qiti-jumpbar--profile) .qiti-jumpbar-row{
+    order: 1;
+    -webkit-mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+            mask-image: linear-gradient(to right, #000 calc(100% - 18px), transparent);
+  }
+}
+/* "Previously at ..." on grad student and postdoc cards */
+.qiti-member-prev{ margin-top: 0.3rem; font-size: 13.5px; color: rgba(0,0,0,0.5); }

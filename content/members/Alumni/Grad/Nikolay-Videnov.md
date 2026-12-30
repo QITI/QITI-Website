@@ -9,6 +9,7 @@ extention: "x36471"
 email: "nnvideno@uwaterloo.ca"
 previousInstitution: "Undergraduate researcher, QITI group (2017-19)"
 currentInstitution: "PhD student, University of Waterloo"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "grad"
  - "alumn"

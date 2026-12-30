@@ -1,5 +1,6 @@
 ---
 currentInstitution:
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 date: 2025-01-01 00:00:00
 draft: false
 email: lysistrata.chinkanellakis@uwaterloo.ca

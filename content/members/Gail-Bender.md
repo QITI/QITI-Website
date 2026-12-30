@@ -9,6 +9,7 @@ extention: "x37379"
 email: "g3bender@uwaterloo.ca"
 previousInstitution:
 currentInstitution: 
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
   - "g3bender"
   - "adminAssistant"

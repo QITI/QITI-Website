@@ -9,6 +9,7 @@ extention:
 email:
 previousInstitution: "Wellesley College, Massachusetts"
 currentInstitution: 
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags: 
  - "alumn"
  - "COOP"

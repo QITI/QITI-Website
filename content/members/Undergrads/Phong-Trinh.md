@@ -1,5 +1,6 @@
 ---
 currentInstitution:
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 date: 2026-04-04 00:00:00
 draft: false
 email: pttrinh@uwaterloo.ca

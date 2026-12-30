@@ -8,6 +8,7 @@ extention:
 email: 
 previousInstitution: 
 currentInstitution: 
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "COOP"
  - "ajcon"

@@ -1,0 +1,43 @@
+{{/* layouts/partials/member-coop-stats.html
+     Counts co-op students among the given alumni pages and the departments they came from.
+     A co-op student is one whose "tenure" mentions "co-op". The department is read from
+     the tenure text, or else from the bio (first match in the order below).
+     Returns: { "count": number, "departments": "Mechanical Engineering (11), Mechatronics
+     Engineering (10) and Physics and Astronomy (6)" }  (the top three; ties keep this order)
+     Usage: {{ $s := partial "member-coop-stats.html" $pages }}
+*/}}
+{{ $rules := slice
+  (slice "mechatronics" "Mechatronics Engineering")
+  (slice "mechanical" "Mechanical Engineering")
+  (slice "nanotechnology" "Nanotechnology Engineering")
+  (slice "mathematical physics" "Mathematical Physics")
+  (slice "physics" "Physics and Astronomy")
+  (slice "astronomy" "Physics and Astronomy")
+}}
+{{ $count := 0 }}
+{{ $by := dict }}
+{{ range . }}
+  {{ $ten := lower (printf "%v" (.Params.tenure | default "")) }}
+  {{ if in $ten "co-op" }}
+    {{ $count = add $count 1 }}
+    {{ $dept := "" }}
+    {{ range $src := slice $ten (lower .Plain) }}
+      {{ if not $dept }}
+        {{ range $rules }}{{ if and (not $dept) (in $src (index . 0)) }}{{ $dept = index . 1 }}{{ end }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ with $dept }}{{ $by = merge $by (dict . (add (index $by . | default 0) 1)) }}{{ end }}
+  {{ end }}
+{{ end }}
+
+{{/* top three departments, most students first */}}
+{{ $rows := slice }}
+{{ range $name, $n := $by }}{{ $rows = $rows | append (dict "name" $name "n" $n "k" (printf "%04d|%s" (sub 9999 $n) $name)) }}{{ end }}
+{{ $top := first 3 (sort $rows "k" "asc") }}
+{{ $parts := slice }}
+{{ range $top }}{{ $parts = $parts | append (printf "%s (%d)" .name .n) }}{{ end }}
+{{ $text := "" }}
+{{ if eq (len $parts) 1 }}{{ $text = index $parts 0 }}
+{{ else if gt (len $parts) 1 }}{{ $text = printf "%s and %s" (delimit (first (sub (len $parts) 1) $parts) ", ") (index $parts (sub (len $parts) 1)) }}{{ end }}
+
+{{ return (dict "count" $count "departments" $text) }}

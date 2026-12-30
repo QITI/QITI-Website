@@ -7,6 +7,7 @@ image: images/people/z253sun.jpg
 office: QNC B206
 previousInstitution: "BSc in Physics, Tianjin Normal University and Trent University (2019)"
 currentInstitution: "PhD student, Max Planck Institute"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags: [grad, z253sun, alumn]
 tenure: "MSc (2019-21)"
 title: Zewen Sun

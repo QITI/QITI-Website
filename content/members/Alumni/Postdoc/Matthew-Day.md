@@ -9,6 +9,7 @@ extention: "x39045"
 email: "m9day@uwaterloo.ca"
 previousInstitution: "PhD in Quantum Engineering, University of Bristol (2014-18)"
 currentInstitution: "Scientist, Photonic Inc."
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 googleScholar: "https://scholar.google.com/citations?user=h35ZdKcAAAAJ&hl=en"
 tags:
  - "postDoc"

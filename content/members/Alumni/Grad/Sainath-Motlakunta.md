@@ -10,6 +10,7 @@ extention: "x39025"
 email: "smotlakunta@uwaterloo.ca"
 previousInstitutions: "U Waterloo (PhD (2023), MSc (2018)), Indian Institute of Science Education and Research, Pune (BSc-MSc)"
 currentInstitution: "IonQ"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "alumn"
  - "postDoc"

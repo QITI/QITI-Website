@@ -6,7 +6,7 @@ email: c23graha@uwaterloo.ca
 extention: null
 image: images/people/c23graha.png
 office: null
-previousInstitution: ''
+previousInstitution: "University of Waterloo"
 tags: [c23graha, grad]
 tenure: "MSc student (2025-)"
 title: Chris Graham

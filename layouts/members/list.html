@@ -32,6 +32,11 @@
       {{ if eq .anchor "other-alumni" }}{{ $restalumn = .pages }}{{ end }}
     {{ end }}
 
+    {{/* Section intros come from content/members/_index.md ("intros:") */}}
+    {{ $intros := .Params.intros | default dict }}
+
+    <h1 class="qiti-page-title">{{ .Title }}</h1>
+
     {{/* ========= Top jump buttons (shared with profile pages) ========= */}}
     {{ partial "member-jumpbar.html" (dict "page" . "onMembersPage" true) }}
 
@@ -61,7 +66,7 @@
       {{ if ge (len $piList) 1 }}
         <div class="w-100 w-50-m w-third-l ph2 mb3 flex flex-column">
           <a id="pi"></a>
-          <h2 class="f4 mt0 mb1 fw6" style="color:rgb(52,46,52)">Principal Investigator</h2>
+          <h2 class="qiti-sec-title qiti-sec-title--top">Principal Investigator</h2>
 
           <section class="flex flex-column" style="flex:1 1 auto;">
             {{ range $page := $piList }}
@@ -119,7 +124,7 @@
       {{ if ge (len $adminList) 1 }}
         <div class="w-100 w-50-m w-third-l ph2 mb3 flex flex-column">
           <a id="adminassistant"></a>
-          <h2 class="f4 mt0 mb1 fw6" style="color:rgb(52,46,52)">Administrative Assistant</h2>
+          <h2 class="qiti-sec-title qiti-sec-title--top">Administrative Assistant</h2>
 
           <section class="flex flex-column" style="flex:1 1 auto;">
             {{ range $page := $adminList }}
@@ -175,7 +180,7 @@
       {{ if ge (len $raList) 1 }}
         <div class="w-100 w-50-m w-third-l ph2 mb3 flex flex-column">
           <a id="researchassoc"></a>
-          <h2 class="f4 mt0 mb1 fw6" style="color:rgb(52,46,52)">Research Associate</h2>
+          <h2 class="qiti-sec-title qiti-sec-title--top">Research Associate</h2>
 
           <section class="flex flex-column" style="flex:1 1 auto;">
             {{ range $page := $raList }}
@@ -241,9 +246,10 @@
   {{ if ge (len $list) 1 }}
 
     <div class="pt4">
-      <h2 id="{{ anchorize $pos }}" class="f4 mt0 mb3 fw6" style="color:rgb(52,46,52)">
-        {{ index $titleCards $i }}
+      <h2 id="{{ anchorize $pos }}" class="qiti-sec-title">
+        {{ index $titleCards $i }}{{ if ge (len $list) 2 }} <span class="qiti-sec-count">{{ len $list }}</span>{{ end }}
       </h2>
+      {{ with index $intros (anchorize $pos) }}<p class="qiti-sec-intro">{{ . }}</p>{{ end }}
     </div>
 
     <section class="flex flex-wrap mt3 items-stretch nl2 nr2">
@@ -283,6 +289,13 @@
                     </div>
                   {{ end }}
 
+                  {{/* grad students and postdocs: where they came from */}}
+                  {{ if in (slice "grad" "postDoc") $pos }}
+                    {{ with partial "member-prev-place.html" $page }}
+                      <div class="qiti-member-meta qiti-member-prev">Previously at {{ . }}</div>
+                    {{ end }}
+                  {{ end }}
+
                 <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
               </div>
@@ -302,9 +315,8 @@
 
     {{/* ========= GROUP PHOTOS ========= */}}
     <div class="pt4">
-      <h2 id="group-photos" class="f4 mt0 mb3 fw6" style="color:rgb(52,46,52)">
-        Group photos
-      </h2>
+      <h2 id="group-photos" class="qiti-sec-title">Group photos</h2>
+      {{ with index $intros "group-photos" }}<p class="qiti-sec-intro">{{ . }}</p>{{ end }}
 
       {{/* Define slides here (only these entries need editing later) */}}
       {{ $photos := slice
@@ -372,9 +384,7 @@
               href="{{ $albumURL }}"
               target="_blank"
               rel="noopener"
-            >
-              this link
-            </a>.
+            >this link</a>.
           </p>
         {{ end }}
 
@@ -401,13 +411,14 @@
    {{/* ========= ALUMNI (COLLAPSIBLE) ========= */}}
 {{ if ge (len $alumn) 1 }}
   <div class="pt4">
-    <h2 id="ex-members" class="f4 mt0 mb3 fw6" style="color:rgb(52,46,52)">
-      Alumni
+    <h2 id="ex-members" class="qiti-sec-title">
+      Alumni{{ if ge (len $alumn) 2 }} <span class="qiti-sec-count">{{ len $alumn }}</span>{{ end }}
     </h2>
 
     {{/* ---------- Graduate student and postdoc alumni ---------- */}}
-    <details class="mt4" id="grad-postdoc-alumni" open>
-      <summary class="f4 fw6 pointer">Graduate student and postdoc alumni</summary>
+    <details class="mt2" id="grad-postdoc-alumni" open>
+      <summary class="qiti-sub-title">Graduate student and postdoc alumni{{ if ge (len $gradpdfalumn) 2 }} <span class="qiti-sec-count">{{ len $gradpdfalumn }}</span>{{ end }}</summary>
+      {{ with index $intros "grad-postdoc-alumni" }}<p class="qiti-sec-intro">{{ . }}</p>{{ end }}
 
       <section class="flex flex-wrap mt3 items-stretch nl2 nr2">
         {{ range $gradpdfalumn }}
@@ -440,6 +451,9 @@
                     {{ with $page.Params.currentInstitution }}
                       <div class="qiti-member-meta mt1">Next: {{ . }}</div>
                     {{ end }}
+                    {{ with $page.Params.now }}
+                      <div class="qiti-member-meta">Now: {{ . }}</div>
+                    {{ end }}
 
                     <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   </div>
@@ -456,8 +470,12 @@
     </details>
 
     {{/* ---------- Other alumni ---------- */}}
-    <details class="mt4" id="other-alumni" open>
-      <summary class="f4 fw6 pointer">Other alumni</summary>
+    <details class="mt2" id="other-alumni" open>
+      <summary class="qiti-sub-title">Other alumni{{ if ge (len $restalumn) 2 }} <span class="qiti-sec-count">{{ len $restalumn }}</span>{{ end }}</summary>
+      {{ with index $intros "other-alumni" }}
+        {{ $st := partial "member-coop-stats.html" $restalumn }}
+        <p class="qiti-sec-intro">{{ replace (replace . "{coop}" (string $st.count)) "{departments}" $st.departments }}</p>
+      {{ end }}
 
       {{/* Compact list: name, role, then term and program (from the "tenure" field).
            "Undergraduate co-op student (Fall 2025, Mechatronics Eng. 3A)" is shown as
@@ -478,6 +496,7 @@
             {{ with $role }}<div class="qiti-alum-role">{{ . }}</div>{{ end }}
             {{ with $details }}<div class="qiti-alum-details">{{ . }}</div>{{ end }}
             {{ with $page.Params.currentInstitution }}<div class="qiti-alum-details">Next: {{ . }}</div>{{ end }}
+            {{ with $page.Params.now }}<div class="qiti-alum-details">Now: {{ . }}</div>{{ end }}
           </li>
         {{ end }}
       </ul>

@@ -9,6 +9,7 @@ extention:
 email: "shubele@ualberta.ca"
 previousInstitution:
 currentInstitution: "LMU Munich"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "alumn"
  - "COOP"

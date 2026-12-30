@@ -9,6 +9,7 @@ extention: "x30172"
 email: "m2sajjan@uwaterloo.ca"
 previousInstitution: "PhD in Theoretical Chemistry / Chemical Physics, University of Chicago (2018)"
 currentInstitution: "Postdoc, Purdue University"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "alumn"
  - "m2sajjan"

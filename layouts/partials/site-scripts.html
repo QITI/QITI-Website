@@ -148,9 +148,12 @@
     if (i === current) { return; }
     current = i;
     tabs.forEach(function(a, j){ a.classList.toggle("is-current", j === i); });
-    var t = tabs[i];
-    if (t && t.scrollIntoView && bar.scrollWidth > bar.clientWidth) {
-      t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    /* on phones the tabs scroll sideways: slide the highlighted one into view
+       (the row is the scrolling element, not the bar) */
+    var t = tabs[i], row = bar.querySelector(".qiti-jumpbar-row");
+    if (t && row && row.scrollWidth > row.clientWidth) {
+      var left = t.offsetLeft - row.offsetLeft - (row.clientWidth - t.offsetWidth) / 2;
+      if (row.scrollTo) { row.scrollTo({ left: left, behavior: "smooth" }); } else { row.scrollLeft = left; }
     }
   }
   function update(){
@@ -250,6 +253,14 @@
       headBlock(h).classList.toggle("qiti-find-hidden", searching && n === 0);
       if (h.tagName === "DETAILS" && n > 0) { anyAlum = true; if (searching) { h.open = true; } }
     });
+    /* rows and card grids left with no visible member collapse too, so results sit together */
+    page.querySelectorAll(".flex").forEach(function(box){
+      if (box.closest(".qiti-jumpbar")) { return; }
+      var cards = box.querySelectorAll(".qiti-member-card");
+      if (!cards.length) { return; }
+      var anyVisible = Array.prototype.some.call(cards, function(c){ return !c.parentElement.classList.contains("qiti-find-hidden"); });
+      box.classList.toggle("qiti-find-hidden", searching && !anyVisible);
+    });
     if (photosBlock) { photosBlock.classList.toggle("qiti-find-hidden", searching); }
     if (alumniHead) { alumniHead.classList.toggle("qiti-find-hidden", searching && !anyAlum); }
     if (status) {
@@ -269,8 +280,28 @@
       if (input.value && window.pageYOffset > top + 40) { window.scrollTo(0, top); }
     }, 80);
   });
+  /* phones: the magnifier opens the search box in place of the tabs; x or Esc closes it */
+  var bar = input.closest(".qiti-jumpbar");
+  var toggle = bar && bar.querySelector(".qiti-find-toggle");
+  var closeBtn = bar && bar.querySelector(".qiti-find-close");
+  function openSearch(){
+    if (!bar) { return; }
+    bar.classList.add("is-searching");
+    if (toggle) { toggle.setAttribute("aria-expanded", "true"); }
+    input.focus();
+  }
+  function closeSearch(){
+    input.value = ""; apply();
+    if (!bar) { return; }
+    var wasOpen = bar.classList.contains("is-searching");
+    bar.classList.remove("is-searching");
+    if (toggle) { toggle.setAttribute("aria-expanded", "false"); if (wasOpen) { toggle.focus(); } }
+  }
+  if (toggle) { toggle.addEventListener("click", openSearch); }
+  if (closeBtn) { closeBtn.addEventListener("click", closeSearch); }
+
   input.addEventListener("keydown", function(e){
-    if (e.key === "Escape") { input.value = ""; apply(); }
+    if (e.key === "Escape") { closeSearch(); }
   });
   /* clicking a section tab clears the search, so the section is there to jump to */
   document.querySelectorAll(".qiti-jumpbar a.qiti-jump").forEach(function(a){

@@ -38,8 +38,9 @@
 
 {{ else }}
 
-  {{/* MEMBERS SINGLE PAGES: do not render a title bar (avoids duplicate name) */}}
-  {{ if and (eq .Section "members") (eq .Kind "page") }}
+  {{/* MEMBERS PAGES: no title bar. Profiles show the name; the Members page draws
+       its own compact title (layouts/members/list.html) */}}
+  {{ if eq .Section "members" }}
 
     {{/* Intentionally blank */}}
 

@@ -1,5 +1,6 @@
 ---
 currentInstitution: 'NIST'
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 date: 2025-07-31T00:00:00
 draft: false
 email: yu-ting.chen1@uwaterloo.ca

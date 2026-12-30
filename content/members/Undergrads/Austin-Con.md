@@ -1,5 +1,6 @@
 ---
 currentInstitution: null
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 date: 2020-12-02 01:42:32
 draft: false
 email: ajcon@edu.uwaterloo.ca

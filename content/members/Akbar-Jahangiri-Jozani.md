@@ -6,7 +6,7 @@ email: a2jahang@uwaterloo.ca
 extention: null
 image: images/people/a2jahang.webp
 office: null
-previousInstitution: ''
+previousInstitution: "University of Oklahoma"
 tags: [a2jahang, postDoc]
 tenure: "Postdoctoral fellow (2022-)"
 title: Dr. Akbar Jahangiri Jozani

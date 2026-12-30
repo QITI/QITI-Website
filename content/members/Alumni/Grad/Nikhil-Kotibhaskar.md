@@ -9,6 +9,7 @@ extention: "x30172"
 email: "nkotibhaskar@uwaterloo.ca"
 previousInstitution: "Ion trapping lab, Indian Institute of Science, Bangalore (2016-17); Undergraduate in Mechatronics, SASTRA University"
 currentInstitution: "Quantinuum"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "grad"
  - "alumn"

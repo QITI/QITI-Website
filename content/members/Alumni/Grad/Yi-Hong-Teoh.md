@@ -9,6 +9,7 @@ extention: "x36471"
 email: "yhteoh@uwaterloo.ca"
 previousInstitution: "PHYS 437 project and Undergraduate Research Award, QITI group (2018-19)"
 currentInstitution: "Postdoc, University of Waterloo (Open Quantum Design)"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 tags:
  - "grad"
  - "yhteoh"

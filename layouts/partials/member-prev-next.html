@@ -24,7 +24,7 @@
 {{ if and (ge $pos 0) (gt (len $pages) 1) }}
   {{ $prev := cond (gt $pos 0) (index $pages (sub $pos 1)) false }}
   {{ $next := cond (lt (add $pos 1) (len $pages)) (index $pages (add $pos 1)) false }}
-  <nav class="qiti-member-nav" aria-label="{{ $group }}: previous and next member">
+  <nav class="qiti-member-nav qiti-member-nav--plain" aria-label="{{ $group }}: previous and next member">
     <div class="qiti-member-nav-prev">
       {{ with $prev }}
         <a href="{{ .RelPermalink }}" class="link dim" rel="prev">
@@ -32,10 +32,6 @@
           <span class="qiti-member-nav-name">{{ .Title }}</span>
         </a>
       {{ end }}
-    </div>
-    <div class="qiti-member-nav-where">
-      <a href="{{ printf "%s#%s" ("members/" | relURL) $anchor }}" class="link dim qiti-member-nav-group">{{ $group }}</a>
-      {{ add $pos 1 }} of {{ len $pages }}
     </div>
     <div class="qiti-member-nav-next">
       {{ with $next }}

@@ -9,6 +9,7 @@ extention: "x39045"
 email: "rhabluet@uwaterloo.ca"
 previousInstitution: "PhD, Centre for Quantum Technologies, National University of Singapore"
 currentInstitution: "Staff scientist, National Quantum Computing Centre, UK"
+now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 googleScholar: "https://scholar.google.com/citations?user=FaZB1WAAAAAJ&hl=en&oi=ao"
 tags:
  - "alumn"
