@@ -5,7 +5,7 @@
 
 {{/* ===== Determine processor term for filtering publications (use slug) ===== */}}
 {{ $term := "" }}
-{{ with .Params.slug }}
+{{ with .Slug }}
   {{ $term = . }}
 {{ else }}
   {{ if .File }}{{ $term = .File.TranslationBaseName }}{{ end }}
@@ -99,7 +99,7 @@
               {{ .Title }}
             </h1>
 
-            {{ with .Params.summary }}
+            {{ with .RawSummary }}
               <p class="f5 mid-gray mt0 mb0">
                 {{ . }}
               </p>

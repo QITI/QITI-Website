@@ -77,7 +77,7 @@
                   <a href="{{ .RelPermalink }}" class="link near-black dim">{{ .Title }}</a>
                 </h3>
 
-                {{ with .Params.summary }}
+                {{ with .RawSummary }}
                   <p class="f6 mid-gray mt0 mb3">{{ . }}</p>
                 {{ end }}
 

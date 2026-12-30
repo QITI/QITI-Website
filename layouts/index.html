@@ -172,7 +172,7 @@
 
 {{ if $featuredNews }}
   {{ $img := $featuredNews.Params.image | default $featuredNews.Params.hero_image | default $featuredNews.Params.featured_image }}
-  {{ $sum := $featuredNews.Params.summary | default $featuredNews.Summary }}
+  {{ $sum := $featuredNews.RawSummary | default $featuredNews.Summary }}
 
   <section class="pb2">
     <h2 class="f2 mt3 mb2">

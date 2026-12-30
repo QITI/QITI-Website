@@ -5,8 +5,8 @@
     {{ if .Params.issue }}
       {{ $journal = printf "%s, %s" $journal .Params.issue }}
     {{ end }}
-	{{ if .Params.date }}
-      {{ $journal = printf "%s (%s)" $journal (dateFormat "2006" .Params.date) }}
+	{{ if not .Date.IsZero }}
+      {{ $journal = printf "%s (%s)" $journal (.Date.Format "2006") }}
 	{{ end }}
   {{ end }}
 

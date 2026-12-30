@@ -1,8 +1,5 @@
-{{/* Site scripts */}}
-{{ $script := .Site.Data.webpack_assets.app }}
-{{ with $script.js }}
-  <script src="{{ relURL (printf "%s%s" "dist/" .) }}"></script>
-{{ end }}
+{{/* Site scripts. The theme's base script (formerly from the Ananke theme) now lives in static/dist/. */}}
+<script src="{{ relURL "dist/js/app.3fc0f988d21662902933.js" }}"></script>
 
 <script>
 (function(){
@@ -68,11 +65,6 @@
   if (cNext) { cNext.addEventListener("click", function(){ scrollByAmount(1); }); }
 })();
 </script>
-{{/* Site scripts */}}
-{{ $script := .Site.Data.webpack_assets.app }}
-{{ with $script.js }}
-  <script src="{{ relURL (printf "%s%s" "dist/" .) }}"></script>
-{{ end }}
 
 <script>
 (function () {

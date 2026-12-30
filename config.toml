@@ -1,8 +1,8 @@
 baseURL = "https://qiti.iqc.uwaterloo.ca/"
-languageCode = "en-us"
+locale = "en-us"
 title = "QUANTUM INFORMATION WITH TRAPPED IONS"
 subtitle = "University of Waterloo"
-theme = "ananke"
+# theme: none (Ananke files that were still used now live in layouts/, i18n/ and static/dist/)
 #SectionPagesMenu = "mainmenu" #comment
 [pagination]
   pagerSize = 15 # this is set low for demonstrating with dummy content. Set to a higher number. How many news items shown in one page.

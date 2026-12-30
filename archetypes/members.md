@@ -8,6 +8,6 @@ extention:
 email:
 previousInstitution:
 currentInstitution:
-draft: true
+draft: false
 tags:
 ---

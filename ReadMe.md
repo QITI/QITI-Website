@@ -3,14 +3,15 @@ New Hugo website for QITI lab.
 [![github pages](https://github.com/QITI/QITI-Website/actions/workflows/gh-pages.yml/badge.svg)](https://github.com/QITI/QITI-Website/actions/workflows/gh-pages.yml)
 
 To run a local copy:
-* Install hugo:
-* Next clone this repo into any directory
-* Navigate to themes/ananke
-* run $ git submodule init
-* run $ git submodule update
-* navigate back to the root of the repo
-* run $ hugo server -D
+* Install Hugo, the same version as in .github/workflows/gh-pages.yml (currently 0.173.2): https://github.com/gohugoio/hugo/releases
+* Clone this repo into any directory (no theme or submodule needed; everything is in this repo)
+* From the root of the repo, run $ hugo server -D
 * Open any browser and navigate to the address in the output from hugo
+
+Publishing:
+* Every push to master rebuilds the site and publishes it to the gh-pages branch, which GitHub Pages serves.
+* Pages with "draft: true" in their front matter are shown locally (hugo server -D) but are NOT published.
+  New pages created with "hugo new" start as "draft: false"; set "draft: true" to keep a page off the live site.
 
 
 
