@@ -1,0 +1,44 @@
+{{/* layouts/partials/member-jumpbar.html
+     The row of section tabs (PI / Admin / RA, Postdocs, Grad Students, ...).
+     Used on the Members page (tabs jump within the page; the current section is
+     highlighted by a script while scrolling) and on every profile page (tabs go to
+     that section of the Members page; the person's own section is highlighted).
+
+     Usage:
+       {{ partial "member-jumpbar.html" (dict "page" . "onMembersPage" true) }}
+       {{ partial "member-jumpbar.html" (dict "page" . "current" "grad") }}
+*/}}
+{{ $onList := .onMembersPage | default false }}
+{{ $current := .current | default "" }}
+{{ $prefix := cond $onList "" ("members/" | relURL) }}
+
+{{ $groups := partial "member-groups.html" .page }}
+{{ $count := dict }}
+{{ range $groups }}{{ $count = merge $count (dict .anchor (add (index $count .anchor | default 0) (len .pages))) }}{{ end }}
+
+{{/* tab = (anchor on the Members page, label, which group anchors it stands for) */}}
+{{ $tabs := slice
+  (slice "pi-admin-ra" "PI / Admin / RA" (slice "pi" "pi-admin-ra"))
+  (slice "postdoc" "Postdocs" (slice "postdoc"))
+  (slice "grad" "Grad Students" (slice "grad"))
+  (slice "ra" "Research Assistants" (slice "ra"))
+  (slice "coop" "Undergrads" (slice "coop"))
+  (slice "group-photos" "Group photos" (slice))
+  (slice "ex-members" "Alumni" (slice "grad-postdoc-alumni" "other-alumni"))
+}}
+
+<nav class="qiti-jumpbar{{ if not $onList }} qiti-jumpbar--profile{{ end }}" aria-label="Members page sections">
+  <div class="qiti-jumpbar-row">
+    {{ range $t := $tabs }}
+      {{ $anchor := index $t 0 }}
+      {{ $n := 0 }}
+      {{ range index $t 2 }}{{ $n = add $n (index $count . | default 0) }}{{ end }}
+      {{ if or (gt $n 0) (eq $anchor "group-photos") }}
+        {{ $isCur := and $current (or (eq $current $anchor) (in (index $t 2) $current)) }}
+        <a href="{{ $prefix }}#{{ $anchor }}" class="qiti-jump{{ if $isCur }} is-current{{ end }}"{{ if $isCur }} aria-current="true"{{ end }}>
+          {{ index $t 1 }}
+        </a>
+      {{ end }}
+    {{ end }}
+  </div>
+</nav>

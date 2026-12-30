@@ -1,5 +1,5 @@
 {{ define "main" }}
-<article class="pv2 ph0 nested-copy-line-height nested-img" style="background-color: rgb(250,248,250);">
+<article class="pv2 ph0 nested-copy-line-height nested-img qiti-members-page" style="background-color: rgb(250,248,250);">
   <div class="center mw8 ph3 ph4-ns">
 
     {{ if .Content }}
@@ -25,51 +25,8 @@
     {{ $gradpdfalumn := union $gradalumn $pdfalumn }}
     {{ $restalumn := symdiff $alumn $gradpdfalumn }}
 
-    {{/* ========= Top jump buttons ========= */}}
-    <div class="pv3" style="border-bottom:1px solid rgba(0,0,0,0.08);">
-      <div class="flex flex-wrap items-start">
-
-        {{/* Single CTA for the top row */}}
-        {{ $piList := where $membersPages ".Params.tags" "intersect" (slice "PI") }}
-        {{ $piList = symdiff $piList (intersect $piList $alumn) }}
-
-        {{ $adminList := where $membersPages ".Params.tags" "intersect" (slice "adminAssistant") }}
-        {{ $adminList = symdiff $adminList (intersect $adminList $alumn) }}
-
-        {{ $raList := where $membersPages ".Params.tags" "intersect" (slice "researchAssoc") }}
-        {{ $raList = symdiff $raList (intersect $raList $alumn) }}
-
-        {{ if or (ge (len $piList) 1) (or (ge (len $adminList) 1) (ge (len $raList) 1)) }}
-          <a href="#pi-admin-ra" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-            PI / Admin / RA
-          </a>
-        {{ end }}
-
-        {{/* Other sections driven by $positions/$titleCards */}}
-        {{ range $i := seq 0 (sub (len $positions) 1) }}
-          {{ $pos := index $positions $i }}
-          {{ $list := where $membersPages ".Params.tags" "intersect" (slice $pos) }}
-          {{ $list = symdiff $list (intersect $list $alumn) }}
-
-          {{ if ge (len $list) 1 }}
-            <a href="#{{ anchorize $pos }}" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-              {{ index $titleCards $i }}
-            </a>
-          {{ end }}
-        {{ end }}
-
-        <a href="#group-photos" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-          Group photos
-        </a>
-
-        {{ if ge (len $alumn) 1 }}
-          <a href="#ex-members" class="link dib ph3 pv2 mr3 mb2 white bg-dark-gray dim">
-            Alumni
-          </a>
-        {{ end }}
-
-      </div>
-    </div>
+    {{/* ========= Top jump buttons (shared with profile pages) ========= */}}
+    {{ partial "member-jumpbar.html" (dict "page" . "onMembersPage" true) }}
 
     <a id="pi-admin-ra"></a>
 
@@ -103,10 +60,7 @@
             {{ range $page := $piList }}
 
               {{/* Image with fallback */}}
-              {{ $img := "images/default.png" | absURL }}
-              {{ if and $page.Params.image (fileExists (printf "%s%s" "static/" $page.Params.image)) }}
-                {{ $img = $page.Params.image | absURL }}
-              {{ end }}
+              {{ $img := partial "member-photo.html" (dict "page" $page "size" 200) }}
 
               {{/* card_line preferred, fallback to tenure */}}
               {{ $line := $page.Params.card_line }}
@@ -139,7 +93,7 @@
                           </div>
                         {{ end }}
 
-                        <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
+                        <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                       </div>
                     </div>
 
@@ -163,10 +117,7 @@
           <section class="flex flex-column" style="flex:1 1 auto;">
             {{ range $page := $adminList }}
 
-              {{ $img := "images/default.png" | absURL }}
-              {{ if and $page.Params.image (fileExists (printf "%s%s" "static/" $page.Params.image)) }}
-                {{ $img = $page.Params.image | absURL }}
-              {{ end }}
+              {{ $img := partial "member-photo.html" (dict "page" $page "size" 200) }}
 
               {{ $line := $page.Params.card_line }}
               {{ if not $line }}{{ $line = $page.Params.tenure }}{{ end }}
@@ -198,7 +149,7 @@
                           </div>
                         {{ end }}
 
-                        <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
+                        <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                       </div>
                     </div>
 
@@ -222,10 +173,7 @@
           <section class="flex flex-column" style="flex:1 1 auto;">
             {{ range $page := $raList }}
 
-              {{ $img := "images/default.png" | absURL }}
-              {{ if and $page.Params.image (fileExists (printf "%s%s" "static/" $page.Params.image)) }}
-                {{ $img = $page.Params.image | absURL }}
-              {{ end }}
+              {{ $img := partial "member-photo.html" (dict "page" $page "size" 200) }}
 
               {{ $line := $page.Params.card_line }}
               {{ if not $line }}{{ $line = $page.Params.tenure }}{{ end }}
@@ -257,7 +205,7 @@
                           </div>
                         {{ end }}
 
-                        <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
+                        <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                       </div>
                     </div>
 
@@ -296,10 +244,7 @@
         {{ $page := . }}
 
         {{/* Image with fallback */}}
-        {{ $img := "images/default.png" | absURL }}
-        {{ if and $page.Params.image (fileExists (printf "%s%s" "static/" $page.Params.image)) }}
-          {{ $img = $page.Params.image | absURL }}
-        {{ end }}
+        {{ $img := partial "member-photo.html" (dict "page" $page "size" 200) }}
 
         {{/* card_line preferred, fallback to tenure */}}
         {{ $line := $page.Params.card_line }}
@@ -331,7 +276,7 @@
                     </div>
                   {{ end }}
 
-                <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
+                <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                 </div>
               </div>
 
@@ -384,9 +329,20 @@
 
           <div class="qiti-carousel-track" id="qiti-group-track">
             {{ range $s := $slides }}
+              {{/* web-sized copies: a small one for the strip, a larger one for the viewer */}}
+              {{ $thumb := $s.src }}{{ $full := $s.src }}
+              {{ with resources.Get (strings.TrimPrefix "/" $s.src) }}
+                {{ $o := . }}
+                {{ if eq .MediaType.SubType "jpeg" }}
+                  {{ with try (images.Filter images.AutoOrient $o) }}{{ if not .Err }}{{ $o = .Value }}{{ end }}{{ end }}
+                {{ end }}
+                {{ with try ($o.Fit "960x960 webp q80") }}{{ if not .Err }}{{ $thumb = .Value.RelPermalink }}{{ end }}{{ end }}
+                {{ with try ($o.Fit "2000x2000 webp q82") }}{{ if not .Err }}{{ $full = .Value.RelPermalink }}{{ end }}{{ end }}
+              {{ end }}
               <figure class="qiti-carousel-item ma0">
                 <img
-                  src="{{ $s.src }}"
+                  src="{{ $thumb }}"
+                  data-full="{{ $full }}"
                   data-caption="{{ $s.cap }}"
                   alt="{{ $s.cap }}"
                   class="qiti-carousel-thumb"
@@ -443,7 +399,7 @@
     </h2>
 
     {{/* ---------- Graduate student and postdoc alumni ---------- */}}
-    <details class="mt4" id="grad-postdoc-alumni">
+    <details class="mt4" id="grad-postdoc-alumni" open>
       <summary class="f4 fw6 pointer">Graduate student and postdoc alumni</summary>
 
       <section class="flex flex-wrap mt3 items-stretch nl2 nr2">
@@ -452,13 +408,16 @@
 
           {{ $line := $page.Params.card_line }}
           {{ if not $line }}{{ $line = $page.Params.tenure }}{{ end }}
+          {{ $img := partial "member-photo.html" (dict "page" $page "size" 128) }}
 
-          <div class="w-100 w-50-m w-25-l ph2 mb3">
+          <div class="w-100 w-50-m w-third-l ph2 mb3">
             <div class="ba b--black-10 bg-white qiti-member-card" style="height:100%;">
               <div class="pa3 qiti-card" style="height:100%;">
 
                 <div class="flex items-start">
-                  <div style="min-width:0;">
+                  <img class="qiti-alum-photo" src="{{ $img }}" alt="Photo of {{ $page.Title }}"
+                       loading="lazy" decoding="async" width="64" height="64">
+                  <div class="pl3" style="min-width:0;">
                     <h3 class="mt0 mb1 qiti-member-name" style="color:#111;">
                       <a href="{{ $page.RelPermalink }}" class="link color-inherit dim">
                         {{ $page.Title }}
@@ -475,7 +434,7 @@
                       <div class="qiti-member-meta mt1">Next: {{ . }}</div>
                     {{ end }}
 
-                    <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
+                    <span class="qiti-card-go" aria-hidden="true"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M5 11 11 5M6 5h5v5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg></span>
                   </div>
                 </div>
 
@@ -490,50 +449,31 @@
     </details>
 
     {{/* ---------- Other alumni ---------- */}}
-    <details class="mt4" id="other-alumni">
+    <details class="mt4" id="other-alumni" open>
       <summary class="f4 fw6 pointer">Other alumni</summary>
 
-      <section class="flex flex-wrap mt3 items-stretch nl2 nr2">
+      {{/* Compact list: name, role, then term and program (from the "tenure" field).
+           "Undergraduate co-op student (Fall 2025, Mechatronics Eng. 3A)" is shown as
+           role = "Undergraduate co-op student", details = "Fall 2025 · Mechatronics Eng. 3A".
+           Anything that doesn't follow that pattern is shown as written. */}}
+      <ul class="qiti-alum-list">
         {{ range $restalumn }}
           {{ $page := . }}
-
-          {{ $line := $page.Params.card_line }}
-          {{ if not $line }}{{ $line = $page.Params.tenure }}{{ end }}
-
-          <div class="w-100 w-50-m w-25-l ph2 mb3">
-            <div class="ba b--black-10 bg-white qiti-member-card" style="height:100%;">
-              <div class="pa3 qiti-card" style="height:100%;">
-
-                <div class="flex items-start">
-                  <div style="min-width:0;">
-                    <h3 class="mt0 mb1 qiti-member-name" style="color:#111;">
-                      <a href="{{ $page.RelPermalink }}" class="link color-inherit dim">
-                        {{ $page.Title }}
-                      </a>
-                    </h3>
-
-                    {{ if $line }}
-                      <div class="qiti-member-meta">
-                        {{ $line }}
-                      </div>
-                    {{ end }}
-
-                    {{ with $page.Params.currentInstitution }}
-                      <div class="qiti-member-meta mt1">Next: {{ . }}</div>
-                    {{ end }}
-
-                    <a href="{{ $page.RelPermalink }}" class="qiti-card-hint link dim">Profile</a>
-                  </div>
-                </div>
-
-              </div>
-
-              <a class="qiti-stretched-link" href="{{ $page.RelPermalink }}"
-                 aria-label="Open profile for {{ $page.Title }}"></a>
-            </div>
-          </div>
+          {{ $line := $page.Params.card_line | default $page.Params.tenure | default "" }}
+          {{ $role := $line }}{{ $details := "" }}
+          {{ $m := findRESubmatch `^([^()]+?)\s*\(([^()]*)\)$` $line 1 }}
+          {{ with $m }}
+            {{ $role = index (index . 0) 1 }}
+            {{ $details = replace (index (index . 0) 2) ", " " · " }}
+          {{ end }}
+          <li class="qiti-alum-item">
+            <a href="{{ $page.RelPermalink }}" class="qiti-alum-name">{{ $page.Title }}</a>
+            {{ with $role }}<div class="qiti-alum-role">{{ . }}</div>{{ end }}
+            {{ with $details }}<div class="qiti-alum-details">{{ . }}</div>{{ end }}
+            {{ with $page.Params.currentInstitution }}<div class="qiti-alum-details">Next: {{ . }}</div>{{ end }}
+          </li>
         {{ end }}
-      </section>
+      </ul>
     </details>
 
   </div>

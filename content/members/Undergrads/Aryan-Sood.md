@@ -4,7 +4,7 @@ date: 2025-05-09 00:00:00
 draft: false
 email: a39sood@uwaterloo.ca
 extention: null
-image: images/people/a39sood.jpg
+image: images/people/a39sood.jpeg
 office: null
 previousInstitution: ''
 tags: [a39sood, COOP, alumn]

@@ -1,0 +1,44 @@
+{{/* layouts/partials/member-photo.html
+     Returns the URL of a small, web-sized copy of a member's photo.
+     Hugo makes the copy at build time from the original in static/images/
+     (mounted as assets in config.toml); the original file is never changed.
+
+     Usage:
+       {{ $src := partial "member-photo.html" (dict "page" $page "size" 200) }}          square crop, 200x200
+       {{ $src := partial "member-photo.html" (dict "page" $page "size" 600 "fit" true) }} whole photo, max 600px
+
+     Falls back to the original file (e.g. SVG or an unreadable image), and to
+     images/default.png when the page has no usable photo.
+*/}}
+{{ $page := .page }}
+{{ $size := .size | default 200 }}
+{{ $fit := .fit | default false }}
+
+{{ $path := strings.TrimPrefix "/" (strings.TrimSpace ($page.Params.image | default "")) }}
+{{ if or (eq $path "") (not (fileExists (printf "static/%s" $path))) }}
+  {{ $path = "images/default.png" }}
+{{ end }}
+
+{{ $url := $path | relURL }}
+{{ with resources.Get $path }}
+  {{ if and (eq .MediaType.MainType "image") (ne .MediaType.SubType "svg") }}
+    {{ $img := . }}
+    {{/* phone photos are often stored sideways with a rotation tag (JPEG only) */}}
+    {{ if eq .MediaType.SubType "jpeg" }}
+      {{ with try (images.Filter images.AutoOrient $img) }}
+        {{ if not .Err }}{{ $img = .Value }}{{ end }}
+      {{ end }}
+    {{ end }}
+    {{ if $fit }}
+      {{ with try ($img.Fit (printf "%dx%d webp q80" $size $size)) }}
+        {{ if not .Err }}{{ $url = .Value.RelPermalink }}{{ end }}
+      {{ end }}
+    {{ else }}
+      {{ with try ($img.Fill (printf "%dx%d webp q78 Smart" $size $size)) }}
+        {{ if not .Err }}{{ $url = .Value.RelPermalink }}{{ end }}
+      {{ end }}
+    {{ end }}
+  {{ end }}
+{{ end }}
+
+{{ return $url }}

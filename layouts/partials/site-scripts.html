@@ -15,7 +15,7 @@
   function openLightbox(i){
     index = i;
     var t = thumbs[index];
-    lightboxImg.src = t.getAttribute("src");
+    lightboxImg.src = t.getAttribute("data-full") || t.getAttribute("src");
     lightboxImg.alt = t.getAttribute("alt") || "";
     lightboxCaption.textContent = t.getAttribute("data-caption") || "";
     lightbox.setAttribute("aria-hidden", "false");
@@ -133,5 +133,46 @@
   }
   openFromHash();
   window.addEventListener("hashchange", openFromHash);
+})();
+</script>
+
+<script>
+/* Members page: highlight the jump-bar tab of the section being viewed. */
+(function(){
+  var bar = document.querySelector(".qiti-jumpbar:not(.qiti-jumpbar--profile)");
+  if (!bar || !("IntersectionObserver" in window)) { return; }
+  var tabs = Array.prototype.slice.call(bar.querySelectorAll("a.qiti-jump"));
+  var targets = tabs.map(function(a){ return document.getElementById(a.getAttribute("href").slice(1)); });
+  var current = null;
+  function mark(i){
+    if (i === current) { return; }
+    current = i;
+    tabs.forEach(function(a, j){ a.classList.toggle("is-current", j === i); });
+    var t = tabs[i];
+    if (t && t.scrollIntoView && bar.scrollWidth > bar.clientWidth) {
+      t.scrollIntoView({ block: "nearest", inline: "nearest" });
+    }
+  }
+  function update(){
+    var line = bar.getBoundingClientRect().bottom + 24, best = 0;
+    targets.forEach(function(el, i){ if (el && el.getBoundingClientRect().top <= line) { best = i; } });
+    mark(best);
+  }
+  var queued = false;
+  window.addEventListener("scroll", function(){
+    if (queued) { return; } queued = true;
+    requestAnimationFrame(function(){ queued = false; update(); });
+  }, { passive: true });
+  update();
+})();
+</script>
+
+<script>
+/* Profile pages: on narrow screens, scroll the section tabs so the highlighted one is visible. */
+(function(){
+  var row = document.querySelector(".qiti-jumpbar--profile .qiti-jumpbar-row");
+  var cur = row && row.querySelector(".is-current");
+  if (!cur || row.scrollWidth <= row.clientWidth) { return; }
+  row.scrollLeft = cur.offsetLeft - (row.clientWidth - cur.offsetWidth) / 2;
 })();
 </script>

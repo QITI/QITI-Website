@@ -4,7 +4,7 @@ date: 2025-01-01 00:00:00
 draft: false
 email: lysistrata.chinkanellakis@uwaterloo.ca
 extention: null
-image: images/people/lysistrata.jpg
+image: images/people/lysistrata.JPG
 office: null
 previousInstitution: ''
 tags: [lysistrata, COOP, alumn]

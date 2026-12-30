@@ -87,3 +87,11 @@ featured_news_id = "lightflow"
   research_area = "research-areas"
 
 
+
+# Make static/images also available to Hugo's image processing (resources.Get),
+# so member photos can be resized at build time. The files stay in static/ and
+# are still published as before.
+[module]
+  [[module.mounts]]
+    source = "static/images"
+    target = "assets/images"

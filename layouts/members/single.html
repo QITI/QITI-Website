@@ -6,11 +6,16 @@
 <article class="qiti-flat dark-gray pv3 ph0 mh2 center" style="background-color: rgb(250,248,250)">
   <div class="center mw8 ph3 ph4-ns">
 
-    {{/* Back link */}}
-    <div class="pt2 pb2">
-      <a href="{{ .Section | relURL }}" class="link dim dark-gray f6">
-        ← Back to {{ humanize .Section }}
-      </a>
+    {{/* Section tabs of the Members page, with this person's section highlighted
+         (replaces the old "Back to Members" link) */}}
+    {{ $mySection := "" }}
+    {{ range $g := partial "member-groups.html" . }}
+      {{ if not $mySection }}
+        {{ range $g.pages }}{{ if eq .RelPermalink $.RelPermalink }}{{ $mySection = $g.anchor }}{{ end }}{{ end }}
+      {{ end }}
+    {{ end }}
+    <div class="pt2">
+      {{ partial "member-jumpbar.html" (dict "page" . "current" $mySection) }}
     </div>
 
     {{/* Previous / next member in the same section of the Members page */}}
@@ -24,10 +29,7 @@
         {{/* Photo card */}}
         <div class="w-100 w-third-ns ph2 mb3">
           <div class="ba b--black-10 bg-white pa3 h-100">
-            {{ $img := .Params.image | absURL }}
-            {{ if not (fileExists (printf "%s%s" "static/" .Params.image)) }}
-              {{ $img = "images/default.png" | absURL }}
-            {{ end }}
+            {{ $img := partial "member-photo.html" (dict "page" . "size" 600 "fit" true) }}
 
             <img
               src="{{ $img }}"

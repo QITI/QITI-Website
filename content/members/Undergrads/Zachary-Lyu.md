@@ -4,7 +4,7 @@ date: 2025-04-01 00:00:00
 draft: false
 email: zachary.lyu@uwaterloo.ca
 extention: null
-image: images/people/ZacharyLyu.jpg
+image: images/people/zacharyLyu.jpg
 office: null
 previousInstitution: ''
 tags: [ZacharyLyu, COOP, alumn]
