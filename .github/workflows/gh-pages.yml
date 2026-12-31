@@ -17,6 +17,9 @@ concurrency:           # if two pushes land close together, only the newest depl
 
 jobs:
   deploy:
+    # only ever deploy master: a manual "Run workflow" on another branch (e.g. homepage-beta)
+    # must not replace the live site
+    if: github.ref == 'refs/heads/master'
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
