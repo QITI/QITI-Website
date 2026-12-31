@@ -1310,3 +1310,57 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
   .qiti-members-page .qiti-member-next{ font-size: 15px; }
   .qiti-members-page .qiti-alum-details{ font-size: 15px; }
 }
+
+/* ==========================================================================
+   Publications pages: readability (same principles as the Members page)
+   List, desktop | phones (<= 30em): intros 16, card titles 17|18, authors 15|16 in #555,
+   journal line 14.5|15 in #666. A paper's page: authors and body 16, venue 15 in #666.
+   ========================================================================== */
+.qiti-pubs-page .qiti-sec-intro{ font-size: 16px; line-height: 1.5; }
+.qiti-pubs-page .qiti-pub-card .qiti-pub-title{ font-size: 17px; line-height: 1.3; overflow-wrap: anywhere; }
+.qiti-pubs-page .qiti-pub-num{ color: #777; }
+.qiti-pubs-page .qiti-pub-card .qiti-pub-authors{ font-size: 15px; line-height: 1.45; color: #555; overflow-wrap: break-word; }
+.qiti-pubs-page .qiti-pub-card .qiti-pub-journal{ font-size: 14.5px; line-height: 1.45; color: #666; overflow-wrap: break-word; }
+.qiti-pubs-page .qiti-equal-note{ font-size: 14px; color: #666; }
+.qiti-pubs-page .qiti-find-status{ font-size: 15px; color: #555; }
+@media (max-width: 30em){
+  .qiti-pubs-page .qiti-pub-card .qiti-pub-title{ font-size: 18px; }
+  .qiti-pubs-page .qiti-pub-card .qiti-pub-authors{ font-size: 16px; }
+  .qiti-pubs-page .qiti-pub-card .qiti-pub-journal{ font-size: 15px; }
+  .qiti-pubs-page .qiti-equal-note{ font-size: 14.5px; }
+}
+/* a paper's own page */
+.qiti-pubpage .qiti-pub-kicker{ color: #666; }
+.qiti-pubpage .qiti-pub-name{ overflow-wrap: anywhere; }
+.qiti-pubpage .qiti-pub-byline{ color: #555; line-height: 1.5; }
+.qiti-pubpage .qiti-pub-venue{ color: #666; line-height: 1.45; }
+.qiti-pubpage .qiti-equal-note{ font-size: 14px; color: #666; }
+.qiti-pubpage .qiti-pub-body{ line-height: 1.55; color: #333; }
+@media (max-width: 30em){
+  .qiti-pubpage .qiti-pub-byline{ font-size: 16px; }
+  .qiti-pubpage .qiti-pub-body{ font-size: 16px; }
+  .qiti-pubpage .qiti-equal-note{ font-size: 14.5px; }
+}
+
+/* ==========================================================================
+   Member profile pages: readability (same principles as the Members and Publications pages)
+   Desktop | phones (<= 30em): role 17|16 in #555; Now/Previously labels 14 in #666, values 15.5|16;
+   bio 16; publications: titles 16|17, authors 15|16 in #555, journal line 14.5|15 in #666
+   ========================================================================== */
+.qiti-prof-role{ color: #555; }
+.qiti-prof-facts dt{ color: #666; }
+.qiti-prof-facts dd{ color: #333; line-height: 1.45; overflow-wrap: break-word; }
+.qiti-prof-about{ color: #333; }
+.qiti-prof-about p, .qiti-prof-about li{ font-size: 16px; line-height: 1.55; }
+.qiti-prof-pubtitle{ font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.qiti-prof-authors{ font-size: 15px; line-height: 1.45; color: #555; overflow-wrap: break-word; }
+.qiti-prof-venue{ font-size: 14.5px; line-height: 1.45; color: #666; overflow-wrap: break-word; }
+.qiti-prof-publist .qiti-equal-note{ font-size: 14px; color: #666; }
+@media (max-width: 30em){
+  .qiti-prof-facts dd{ font-size: 16px; }
+  .qiti-prof-about{ font-size: 16px; }
+  .qiti-prof-pubtitle{ font-size: 17px; }
+  .qiti-prof-authors{ font-size: 16px; }
+  .qiti-prof-venue{ font-size: 15px; }
+  .qiti-prof-publist .qiti-equal-note{ font-size: 14.5px; }
+}
