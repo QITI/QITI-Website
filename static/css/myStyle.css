@@ -1283,3 +1283,30 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 }
 /* Publications: room for the whole "Find a publication" placeholder */
 .qiti-pubs-page .qiti-find{ flex-basis: 12.25rem; }
+
+/* ==========================================================================
+   Members page: readability (type sizes, contrast, line spacing)
+   Desktop | phones (<= 30em): title 40|32, sections 22, intros 16, names 17|18,
+   roles 15|16, previous institution 14.5|15, other alumni 16 / 15 / 14|15
+   ========================================================================== */
+.qiti-members-page .qiti-sec-intro{ font-size: 16px; line-height: 1.5; }
+/* names wrap in full: no clipping after 2-3 lines */
+.qiti-members-page .qiti-member-name{
+  font-size: 17px; line-height: 1.25;
+  display: block; -webkit-line-clamp: unset; line-clamp: none; overflow: visible;
+  overflow-wrap: anywhere; hyphens: manual;
+}
+.qiti-members-page .qiti-member-meta{ font-size: 15px; line-height: 1.45; color: #555; overflow-wrap: break-word; }
+.qiti-members-page .qiti-member-prev,
+.qiti-members-page .qiti-member-next{ font-size: 14.5px; line-height: 1.45; color: #666; }
+.qiti-members-page .qiti-alum-item{ line-height: 1.45; }
+.qiti-members-page .qiti-alum-name{ font-size: 16px; line-height: 1.35; overflow-wrap: anywhere; }
+.qiti-members-page .qiti-alum-role{ font-size: 15px; color: #555; }
+.qiti-members-page .qiti-alum-details{ font-size: 14px; color: #666; overflow-wrap: break-word; }
+@media (max-width: 30em){
+  .qiti-members-page .qiti-member-name{ font-size: 18px; }
+  .qiti-members-page .qiti-member-meta{ font-size: 16px; }
+  .qiti-members-page .qiti-member-prev,
+  .qiti-members-page .qiti-member-next{ font-size: 15px; }
+  .qiti-members-page .qiti-alum-details{ font-size: 15px; }
+}
