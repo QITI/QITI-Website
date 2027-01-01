@@ -1,0 +1,19 @@
+{{/* layouts/partials/impact-links.html: the links under an impact story.
+     Its own page (only once it has one), then its "links" (internal pages), then its "external" site,
+     which is marked as leaving this website. */}}
+{{ $p := .page }}{{ $arrow := .arrow }}
+{{ $items := slice }}
+{{ with $p.RelPermalink }}{{ $items = $items | append (dict "label" "Read more" "url" . "ext" false) }}{{ end }}
+{{ range $p.Params.links }}{{ $items = $items | append (dict "label" .label "url" (.url | relURL) "ext" false) }}{{ end }}
+{{ with $p.Params.external }}{{ $items = $items | append (dict "label" .label "url" .url "ext" true) }}{{ end }}
+{{ with $items }}
+<ul class="qiti-impact-links">
+  {{ range . }}
+    {{ if .ext }}
+      <li><a class="qiti-home-link qiti-impact-ext" href="{{ .url }}" target="_blank" rel="noopener">{{ .label }} <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site, opens in a new tab)</span></a></li>
+    {{ else }}
+      <li><a class="qiti-home-link" href="{{ .url }}">{{ .label }} {{ $arrow }}</a></li>
+    {{ end }}
+  {{ end }}
+</ul>
+{{ end }}

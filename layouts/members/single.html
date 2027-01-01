@@ -84,6 +84,22 @@
       </section>
     {{ end }}
 
+    {{/* ===== In the news: stories about this member (their "members" field names them, or the story
+         links to this profile), newest first, as a row of cards that scrolls sideways ===== */}}
+    {{ $key := lower .File.ContentBaseName }}{{/* the file name, lower case (the address may be percent-encoded) */}}
+    {{ with partial "news-query.html" (dict "member" $key "featured" false) }}
+      <section class="qiti-prof-pubs qiti-prof-news" id="news" aria-labelledby="prof-news-title">
+        <div class="qiti-prof-news-head">
+          <h2 id="prof-news-title">In the news <span class="qiti-prof-count">{{ len . }}</span></h2>
+          <div class="qiti-scroller-btns" hidden>
+            <button type="button" class="qiti-scroller-btn" data-dir="-1" aria-label="Scroll the stories back" aria-controls="prof-news-list"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+            <button type="button" class="qiti-scroller-btn" data-dir="1" aria-label="Scroll the stories forward" aria-controls="prof-news-list"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          </div>
+        </div>
+        {{ partial "news-cards.html" (dict "pages" . "class" "is-scroller" "id" "prof-news-list" "noPortraits" true) }}
+      </section>
+    {{ end }}
+
     {{/* ===== Publications by this member (matched on the member's tags) ===== */}}
     {{ $authorTag := $tags }}
     {{ $matched := slice }}

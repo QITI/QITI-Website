@@ -1,0 +1,12 @@
+{{/* layouts/topics/taxonomy.html: /news/topics/, the list of all news topics. */}}
+{{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
+{{ define "main" }}
+<div class="qiti-home qiti-topic-page">
+  <section class="qiti-pagehead">
+    <div class="qiti-home-wrap">
+      <h1 class="qiti-home-h1 qiti-pagehead-h1">News by topic</h1>
+    </div>
+  </section>
+  <section class="qiti-topic-list-sec"><div class="qiti-home-wrap">{{ partial "news-topic-nav.html" (dict "current" "" "big" true) }}</div></section>
+</div>
+{{ end }}

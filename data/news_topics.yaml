@@ -1,0 +1,34 @@
+# News topics: the controlled vocabulary for the "topics" field of news entries (content/news/...).
+# An entry can have several, e.g.   topics: ["student-achievement", "outreach"]
+# Each topic gets an archive page at /news/topic/<key>/ and can be shown anywhere on the site
+# with the news-query and news-cards partials (see layouts/partials/).
+# key: used in "topics: [...]" and in the address    label: shown on cards    plural: the archive page title
+# intro: one line at the top of the archive.          The order here is the order of the topic links.
+- key: "student-achievement"
+  label: "Student achievement"
+  plural: "Student achievements"
+  intro: "Conference awards, presentation prizes, scholarships and fellowships won by students in the group."
+- key: "alumni-achievement"
+  label: "Alumni achievement"
+  plural: "Alumni achievements"
+  intro: "Career milestones, appointments and recognition of former group members."
+- key: "research-milestone"
+  label: "Research milestone"
+  plural: "Research milestones"
+  intro: "Significant scientific and technical achievements in the laboratory."
+- key: "publication"
+  label: "Publication"
+  plural: "Publications"
+  intro: "Announcements of notable new papers. The full list is on the Publications page."
+- key: "outreach"
+  label: "Outreach"
+  plural: "Outreach"
+  intro: "Public lectures, media, educational activities and demonstrations."
+- key: "collaboration"
+  label: "Collaboration"
+  plural: "Collaborations"
+  intro: "Research partnerships and collaborative initiatives."
+- key: "group-life"
+  label: "Group life"
+  plural: "Group life"
+  intro: "Group activities, celebrations and retreats."

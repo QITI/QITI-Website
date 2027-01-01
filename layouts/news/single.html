@@ -1,94 +1,55 @@
-{{/* News single: match publications single style (no extra hero title bar) */}}
+{{/* layouts/news/single.html: one news story, built from the member profile page's own parts
+     (same wrapper, tab row, previous/next bar, header grid, name and biography styles):
+     topic tabs; newer/older story in the same topic; header with date, headline, topics (and a person's
+     photo, as on a profile); then the picture and the story. */}}
 {{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
 
 {{ define "main" }}
-<article class="qiti-flat dark-gray pv3 ph0 mh2 center" style="background-color: rgb(250,248,250)">
+{{ $key := index (.Params.topics | default slice) 0 | default "" }}
+{{ $img := strings.TrimPrefix "/" (.Params.image | default "") }}
+{{ $r := "" }}{{ with $img }}{{ with resources.Get . }}{{ $r = . }}{{ end }}{{ end }}
+{{/* a person's photo (images/people/) sits in the header like a profile photo; any other picture goes
+     below the header at its own shape. image_style: "portrait" | "photo" | "figure" overrides. */}}
+{{ $portrait := false }}
+{{ with $r }}{{ if hasPrefix $img "images/people/" }}{{ $portrait = true }}{{ end }}{{ end }}
+{{ with .Params.image_style }}{{ $portrait = eq . "portrait" }}{{ end }}
+{{ $photo := "" }}
+{{ if and $r $portrait }}{{ with try ($r.Resize "400x webp q85") }}{{ if not .Err }}{{ $photo = .Value }}{{ end }}{{ end }}{{ end }}
+
+<article class="qiti-flat dark-gray pv3 ph0 mh2 center qiti-newsitem" style="background-color: rgb(250,248,250)">
   <div class="center mw8 ph3 ph4-ns">
 
-    {{/* Back link */}}
-    <div class="pt2 pb2">
-      <a href="{{ "/news/" | relURL }}" class="link dim dark-gray f6">
-        ← Back to News
-      </a>
+    <div class="qiti-prof-tabs">
+      {{ partial "news-topic-tabs.html" (dict "current" $key) }}
     </div>
 
-    {{/* Determine whether image exists */}}
-    {{ $showImg := false }}
-    {{ $imgURL := "" }}
-    {{ if .Params.image }}
-      {{ if (fileExists (printf "%s%s" "static/" .Params.image)) }}
-        {{ $showImg = true }}
-        {{ $imgURL = .Params.image | relURL }}
-      {{ end }}
+    {{ partial "news-prev-next.html" . }}
+
+    <header class="qiti-prof-hero{{ if not $photo }} qiti-prof-hero--text{{ end }}">
+      {{ with $photo }}<img class="qiti-prof-photo" src="{{ .RelPermalink }}" alt="" width="{{ .Width }}" height="{{ .Height }}">{{ end }}
+      <div class="qiti-prof-id">
+        <p class="qiti-newsitem-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+        <h1 class="qiti-prof-name">{{ partial "news-headline.html" .Title }}</h1>
+        {{ partial "news-topic-labels.html" . }}
+        {{ with (cond (isset .Params "topics") slice .Params.tags) }}{{/* the older free tags, only where no topic is set */}}
+          <ul class="qiti-topiclabels qiti-topiclabels--plain">{{ range first 6 . }}<li><span>{{ . }}</span></li>{{ end }}</ul>
+        {{ end }}
+      </div>
+    </header>
+
+    {{ if and $r (not $portrait) }}
+      <figure class="qiti-newsitem-figure">
+        {{ partial "home-image.html" (dict "src" $img "alt" (.Params.image_alt | default "") "w" 16 "h" 10 "widths" (slice 600 900 1300) "sizes" "(min-width: 48em) 704px, 100vw" "eager" true "fit" true) }}
+        {{ with .Params.image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
     {{ end }}
 
-    {{/* =========================
-        Row 1: Image | Metadata
-       ========================= */}}
-    <section class="pb3">
-      <div class="flex flex-column flex-row-ns nl2 nr2 items-stretch">
-
-        {{ if $showImg }}
-          <div class="w-100 w-third-ns ph2 mb3">
-            <div class="ba b--black-10 bg-white pa3 h-100">
-              <img src="{{ $imgURL }}" alt="Image for {{ .Title }}" style="display:block; width:100%; height:auto;">
-            </div>
-          </div>
-        {{ end }}
-
-        <div class="w-100 {{ if $showImg }}w-two-thirds-ns{{ end }} ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100">
-
-            <div class="f6 mid-gray">
-              {{ .Date.Format "2006-01-02" }}
-            </div>
-
-            <h1 class="f4 f3-l fw7 near-black mt2 mb2 lh-title">
-              {{ .Title }}
-            </h1>
-
-            {{ with .Params.tags }}
-              {{ if gt (len .) 0 }}
-                <div class="mt2">
-                  {{ range $i, $t := . }}
-                    {{ if lt $i 6 }}
-                      <span class="ba b--black-10 pa1 mr1"
-                            style="font-size:12px; background:rgb(250,248,250);">
-                        {{ $t }}
-                      </span>
-                    {{ end }}
-                  {{ end }}
-                </div>
-              {{ end }}
-            {{ end }}
-
-            {{/* Optional external link button, if you have it in front matter */}}
-            {{ $extURL := .Params.external_url | default .Params.link }}
-            {{ if $extURL }}
-              <div class="mt3">
-                <a href="{{ $extURL }}" target="_blank" rel="noopener"
-                   class="link dib ph3 pv2 white bg-dark-gray dim">
-                  External link
-                </a>
-              </div>
-            {{ end }}
-
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-    {{/* =========================
-        Row 2: Body
-       ========================= */}}
-    <section class="pb4">
-      <div class="ba b--black-10 bg-white pa3">
-        <div class="lh-copy f5 dark-gray">
-          {{ .Content }}
-        </div>
-      </div>
-    </section>
+    <div class="qiti-prof-about qiti-newsitem-body">
+      {{ .Content }}
+      {{ with .Params.external_url | default .Params.link }}
+        <p><a class="qiti-home-link qiti-impact-ext" href="{{ . }}" target="_blank" rel="noopener">More about this story <span aria-hidden="true">↗</span><span class="visually-hidden"> (external site, opens in a new tab)</span></a></p>
+      {{ end }}
+    </div>
 
   </div>
 </article>

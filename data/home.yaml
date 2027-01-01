@@ -81,6 +81,7 @@ highlights:
 
 impact:
   title: "Beyond the laboratory"
+  more: { label: "Our wider impact", url: "/impact/" }
   text: "Building new scientific instruments often requires solving technical problems that are shared by many research laboratories. Through open-source collaboration and entrepreneurship, we seek to make the resulting technologies available to a broader community, enabling others to build upon and further develop them."
   items:
     - title: "Open Quantum Design"

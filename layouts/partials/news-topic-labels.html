@@ -1,0 +1,8 @@
+{{/* layouts/partials/news-topic-labels.html: a news entry's topics as small labels linking to their archives. */}}
+{{ with .Params.topics }}
+<ul class="qiti-topiclabels">
+  {{ range . }}{{ $t := partial "news-topic.html" . }}
+    <li><a href="{{ printf "/news/topic/%s/" (. | urlize) | relURL }}">{{ with $t }}{{ .label }}{{ else }}{{ . | humanize }}{{ end }}</a></li>
+  {{ end }}
+</ul>
+{{ end }}

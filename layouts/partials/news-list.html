@@ -1,0 +1,36 @@
+{{/* layouts/partials/news-list.html: news entries as open rows (no boxes), newest first as given.
+     Used by the News page (one list per year) and by the topic archives.
+     dict "pages", optional "level" (heading level of the titles, default 3) and "hide" (a topic key whose label is left out).
+     Each row: date | headline, a short summary (two lines at most) and topic labels | small picture, if any.
+     Each row carries its searchable text for the News page's "Find a story". */}}
+{{ $lvl := .level | default 3 }}
+<ol class="qiti-newslist">
+  {{ range .pages }}
+    {{ $p := . }}
+    {{ $head := partial "news-headline.html" .Title }}
+    {{ $sum := .Params.blurb | default .Summary | plainify | htmlUnescape | strings.TrimSpace }}
+    {{ $sum = replaceRE `\s+` " " $sum }}
+    {{ $labels := slice }}{{ range (.Params.topics | default slice) }}{{ if ne . $.hide }}{{ with partial "news-topic.html" . }}{{ $labels = $labels | append .label }}{{ end }}{{ end }}{{ end }}
+    {{ $find := printf "%s %s %s %s" $head (delimit $labels " ") (delimit (.Params.tags | default slice) " ") (.Plain | plainify | htmlUnescape | truncate 800) | lower }}
+    {{ $img := strings.TrimPrefix "/" (.Params.image | default "") }}
+    {{ $r := "" }}{{ with $img }}{{ with resources.Get . }}{{ $r = . }}{{ end }}{{ end }}
+    {{ $face := and $r (or (hasPrefix $img "images/people/") (eq .Params.image_style "portrait")) }}
+    {{ $fig := and $r (not $face) (or (hasPrefix $img "images/publications/") (eq .Params.image_style "figure") (lt (div (float $r.Width) $r.Height) 1.2)) }}
+    <li class="qiti-newsrow" data-find="{{ $find }}">
+      <time class="qiti-newsrow-date" datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time>
+      <div class="qiti-newsrow-main">
+        {{ printf "<h%d class=\"qiti-newsrow-title\">" $lvl | safeHTML }}<a href="{{ .RelPermalink }}">{{ $head }}</a>{{ printf "</h%d>" $lvl | safeHTML }}
+        {{ with $sum }}<p class="qiti-newsrow-sum">{{ . | truncate 190 }}</p>{{ end }}
+        {{ with $labels }}<p class="qiti-newsrow-topics">{{ range $i, $l := . }}{{ if $i }} · {{ end }}{{ $l }}{{ end }}</p>{{ end }}
+      </div>
+      {{ with $r }}
+        {{ $spec := cond $face "112x112 Top webp q80" "176x132 Center webp q80" }}
+        {{ $res := "" }}{{ $src := . }}
+        {{ if $fig }}{{ with try ($src.Fit "176x132 webp q85") }}{{ $res = . }}{{ end }}{{ else }}{{ with try ($src.Fill $spec) }}{{ $res = . }}{{ end }}{{ end }}
+        {{ with $res }}{{ if not .Err }}{{ with .Value }}
+          <img class="qiti-newsrow-pic{{ if $face }} is-face{{ else if $fig }} is-fig{{ end }}" src="{{ .RelPermalink }}" width="{{ cond $face 56 88 }}" height="{{ cond $face 56 66 }}" alt="" loading="lazy" decoding="async">
+        {{ end }}{{ end }}{{ end }}
+      {{ end }}
+    </li>
+  {{ end }}
+</ol>

@@ -1,0 +1,79 @@
+{{/* layouts/impact/list.html: the Impact page ("Beyond the laboratory").
+     All words, images and links are in content/impact/: _index.md for the introduction,
+     one file per story (impact_kind: "technology" or "feature"). See the comments in _index.md. */}}
+{{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
+
+{{ define "main" }}
+{{ $arrow := `<svg class="qiti-home-arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` | safeHTML }}
+{{ $all := .RegularPages }}
+{{ $tech := (where $all "Params.impact_kind" "technology").ByWeight }}
+{{ $features := (where $all "Params.impact_kind" "feature").ByWeight }}
+
+<div class="qiti-home qiti-impact-page">
+
+  {{/* ===== Introduction (as on the Research page) ===== */}}
+  <section class="qiti-pagehead" aria-labelledby="impact-title">
+    <div class="qiti-home-wrap">
+      <h1 id="impact-title" class="qiti-home-h1 qiti-pagehead-h1">{{ .Title }}</h1>
+      {{ with .Params.lede }}<p class="qiti-home-lede qiti-pagehead-lede">{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="qiti-research-body">{{ . }}</div>{{ end }}
+    </div>
+  </section>
+
+  {{/* ===== Technology beyond the laboratory: two equal cards ===== */}}
+  {{ with $tech }}
+  <section class="qiti-home-sec qiti-home-sec--warm" id="technology" aria-labelledby="technology-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead">
+        <h2 id="technology-title" class="qiti-home-h2">{{ $.Params.technology_title | default "Technology beyond the laboratory" }}</h2>
+        {{ with $.Params.technology_note }}<p class="qiti-impact-note">{{ . }}</p>{{ end }}
+      </header>
+      <div class="qiti-impact-tech">
+        {{ range . }}
+          <article class="qiti-home-card qiti-impact-card" id="{{ .File.ContentBaseName }}">
+            {{ partial "home-image.html" (dict "src" (.Params.image | default "") "alt" (.Params.image_alt | default "") "w" 16 "h" 9 "widths" (slice 500 800 1100) "sizes" "(min-width: 48em) 580px, 100vw" "placeholder" (.Params.placeholder | default "Image to come")) }}
+            <div class="qiti-home-card-body qiti-impact-card-body">
+              <h3 class="qiti-home-h3 qiti-impact-card-title">{{ .Title }}</h3>
+              {{ with .Params.subtitle }}<p class="qiti-impact-sub">{{ . }}</p>{{ end }}
+              <p class="qiti-impact-text">{{ .RawSummary }}</p>
+              {{ partial "impact-links.html" (dict "page" . "arrow" $arrow) }}
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ===== Editorial features: photograph beside text, sides set in each file ===== */}}
+  {{ range $i, $f := $features }}
+  <section class="qiti-home-sec{{ if modBool $i 2 }}{{ else }} qiti-home-sec--warm{{ end }} qiti-impact-feature-sec" id="{{ $f.File.ContentBaseName }}" aria-labelledby="{{ $f.File.ContentBaseName }}-title">
+    <div class="qiti-home-wrap">
+      <div class="qiti-impact-feature{{ if eq ($f.Params.image_side | default "left") "right" }} is-right{{ end }}">
+        <div class="qiti-impact-feature-media">
+          {{ partial "home-image.html" (dict "src" ($f.Params.image | default "") "alt" ($f.Params.image_alt | default "") "w" 3 "h" 2 "widths" (slice 500 800 1100) "sizes" "(min-width: 48em) 580px, 100vw" "placeholder" ($f.Params.placeholder | default "Photograph to come")) }}
+        </div>
+        <div class="qiti-impact-feature-text">
+          <h2 id="{{ $f.File.ContentBaseName }}-title" class="qiti-home-h2">{{ $f.Title }}</h2>
+          <p class="qiti-impact-text">{{ $f.RawSummary }}</p>
+          {{ partial "impact-links.html" (dict "page" $f "arrow" $arrow) }}
+        </div>
+      </div>
+      {{/* news chosen by topic (the "news" block of the story file); left out when nothing matches */}}
+      {{ with $f.Params.news }}{{ $n := . }}
+        {{ $items := partial "news-query.html" (dict "topic" $n.topic "count" ($n.count | default 3)) }}
+        {{ with $items }}
+        <div class="qiti-impact-news">
+          <h3 class="qiti-home-h3 qiti-impact-news-title">{{ $n.title | default "In the news" }}</h3>
+          {{ partial "news-cards.html" (dict "pages" . "level" 4) }}
+          {{ $key := cond (reflect.IsSlice $n.topic) (index $n.topic 0) $n.topic }}
+          <a class="qiti-home-link" href="{{ printf "/news/topic/%s/" ($key | urlize) | relURL }}">{{ $n.all_label | default "View all" }} {{ $arrow }}</a>
+        </div>
+        {{ end }}
+      {{ end }}
+    </div>
+  </section>
+  {{ end }}
+
+</div>
+{{ end }}

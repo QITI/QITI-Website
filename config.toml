@@ -42,34 +42,24 @@ featured_news_id = "lightflow"
   [[menu.mainmenu]]
     name = "Research"
     url = "/research/"
-    weight = 10
+    weight = 20
   [[menu.mainmenu]]
     name = "Processors"
     url = "/processors/"
     weight = 30
   [[menu.mainmenu]]
     name = "Publications"
-    identifier = "publications"
     url = "/publications/"
     weight = 40
-    [[menu.mainmenu]]
-      name = "All publications"
-      parent = "publications"
-      url = "/publications/"
-      weight = 41
-    [[menu.mainmenu]]
-      name = "Research highlights"
-      parent = "publications"
-      url = "/#results"
-      weight = 42
-    [[menu.mainmenu]]
-      name = "News"
-      parent = "publications"
-      url = "/news/"
-      weight = 43
+
+  [[menu.mainmenu]]
+    name = "News"
+    url = "/news/"
+    weight = 70
+
   [[menu.mainmenu]]
     name = "Impact"
-    url = "/#impact"
+    url = "/impact/"
     weight = 50
   [[menu.mainmenu]]
     name = "Learn"
@@ -78,21 +68,44 @@ featured_news_id = "lightflow"
   [[menu.mainmenu]]
     name = "People"
     url = "/members/"
-    weight = 70
+    weight = 10
   [[menu.mainmenu]]
     name = "Join us"
     url = "/join/"
     weight = 80
 
 
+# Links in the footer (News and its archives stay easy to find here)
+[[menu.footer]]
+  name = "News"
+  url = "/news/"
+  weight = 10
+[[menu.footer]]
+  name = "Student achievements"
+  url = "/news/topic/student-achievement/"
+  weight = 20
+[[menu.footer]]
+  name = "Publications"
+  url = "/publications/"
+  weight = 30
+[[menu.footer]]
+  name = "Join us"
+  url = "/join/"
+  weight = 40
+
 [permalinks]
   news = "/news/:contentbasename/"
   publications = "/publications/:contentbasename/"
   members = "/members/:contentbasename/"
+  [permalinks.term]
+    topics = "/news/topic/:slug/"       # one archive per news topic, e.g. /news/topic/student-achievement/
+  [permalinks.taxonomy]
+    topics = "/news/topics/"            # the list of all topics
 
 [taxonomies]
   tag = "tags"
   research_area = "research-areas"
+  topic = "topics"                      # news topics (vocabulary and labels: data/news_topics.yaml)
 
 
 

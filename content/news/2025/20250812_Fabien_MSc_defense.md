@@ -5,4 +5,4 @@ draft: false
 image: "images/news/Fabien_defends.JPG"
 ---
 
-Congratulations to [Fabien Lefebvre](/../members/Fabien-Lefebvre/) for successfully defending his MSc thesis titled "Probing Micromotion in a Multi-Segmented Blade-Style Ion Trap"!  Check it out on UWSpace.
+Congratulations to [Fabien Lefebvre](/members/fabien-lefebvre/) for successfully defending his MSc thesis titled "Probing Micromotion in a Multi-Segmented Blade-Style Ion Trap"!  Check it out on UWSpace.

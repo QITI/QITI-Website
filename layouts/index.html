@@ -225,6 +225,7 @@
       <header class="qiti-home-impact-head">
         <h2 id="impact-title" class="qiti-home-h2">{{ .title }}</h2>
         <p class="qiti-home-intro">{{ .text }}</p>
+        {{ with .more }}<a class="qiti-home-link qiti-impact-more" href="{{ .url | relURL }}">{{ .label }} {{ $arrow }}</a>{{ end }}
       </header>
         {{ range .items }}
           {{ $ext := hasPrefix .link.url "http" }}
@@ -297,7 +298,7 @@
       </div>
       <ul>
         {{ range $news }}
-          <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> <a href="{{ .RelPermalink }}">{{ replaceRE `^\d{1,2}\s+\w{3,9}\s+\d{4}\s*[-–]\s*` "" .Title | strings.FirstUpper }}</a></li>
+          <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> <a href="{{ .RelPermalink }}">{{ partial "news-headline.html" .Title }}</a></li>
         {{ end }}
       </ul>
     </div>

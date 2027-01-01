@@ -1,0 +1,4 @@
+{{/* layouts/partials/news-topic.html: the entry of data/news_topics.yaml for a topic key (or nothing). */}}
+{{ $key := . }}{{ $out := "" }}
+{{ range hugo.Data.news_topics }}{{ if eq .key $key }}{{ $out = . }}{{ end }}{{ end }}
+{{ return $out }}

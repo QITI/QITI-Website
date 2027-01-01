@@ -1736,10 +1736,11 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 /* the homepage hero and the Processors intro use the same gap */
 .qiti-home .qiti-home-hero, .qiti-procs-intro{ padding-top: var(--qiti-page-top) !important; }
 /* pages from the older templates: no padding stacked on the outer article and its first row */
-main > article:first-child{ padding-top: var(--qiti-page-top) !important; }
-main > article:first-child > .mw8 > .pt2:first-child{ padding-top: 0 !important; }
-main > article:first-child .qiti-page-title{ margin-top: 0 !important; }
-.qiti-pagehead + article, .qiti-pagehead + main > article:first-child{ padding-top: 0.5rem !important; }
+/* first-of-type, not first-child: on profile and publication pages a script (equation support) comes first */
+main > article:first-of-type{ padding-top: var(--qiti-page-top) !important; }
+main > article:first-of-type > .mw8 > .pt2:first-child{ padding-top: 0 !important; }
+main > article:first-of-type .qiti-page-title{ margin-top: 0 !important; }
+.qiti-pagehead + article, .qiti-pagehead + main > article:first-of-type{ padding-top: 0.5rem !important; }
 .qiti-backlink{ font-size: 15px !important; margin: 0 0 1.1rem !important; }
 .qiti-backlink a{ color: #555; text-decoration: none; }
 .qiti-backlink a:hover{ color: var(--qiti-plum); text-decoration: underline; text-underline-offset: 3px; }
@@ -1831,6 +1832,162 @@ main > article[style*="250,248,250"], main > article[style*="250, 248, 250"], ma
   .qiti-rs-question{ font-size: 18.5px !important; }
   .qiti-longdoc{ padding-top: 1.75rem; }
   .qiti-longdoc h2{ font-size: 24px; }
+}
+
+/* ==========================================================================
+   Impact page (layouts/impact/list.html)
+   ========================================================================== */
+.qiti-home-impact-head .qiti-impact-more{ margin-top: 1rem; }
+.qiti-impact-note{ font-size: 15px !important; color: #555 !important; max-width: 46em; margin-top: 0.6rem !important; }
+.qiti-impact-tech{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; }
+.qiti-impact-card{ display: flex; flex-direction: column; }
+.qiti-impact-card-body{ display: flex; flex-direction: column; flex: 1 1 auto; }
+.qiti-impact-card-title{ font-size: 24px !important; }
+.qiti-impact-sub{ font-size: 16.5px !important; font-weight: 600; color: var(--qiti-violet) !important; margin: 0.15rem 0 0.75rem !important; }
+.qiti-impact-text{ font-size: 17px !important; line-height: 1.6 !important; color: #444 !important; max-width: 38em; }
+.qiti-impact-links{ list-style: none; margin: auto 0 0; padding: 0.6rem 0 0; display: flex; flex-wrap: wrap; gap: 0.5rem 1.75rem; }
+.qiti-impact-ext{ font-weight: 600; }
+.qiti-impact-feature{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3.5rem; align-items: center; }
+.qiti-impact-feature.is-right .qiti-impact-feature-media{ order: 2; }
+.qiti-impact-feature-media .qiti-home-img, .qiti-impact-feature-media .qiti-home-ph{ border-radius: 6px; }
+.qiti-impact-feature-text .qiti-home-h2{ margin-bottom: 0.9rem; }
+.qiti-impact-feature-text .qiti-impact-links{ margin-top: 0.4rem; }
+@media (max-width: 60em){
+  .qiti-impact-feature{ gap: 2.25rem; }
+}
+@media (max-width: 47.99em){
+  .qiti-impact-tech{ grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .qiti-impact-feature{ grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .qiti-impact-feature.is-right .qiti-impact-feature-media{ order: 0; }   /* phones: always the picture, then its text */
+  .qiti-impact-card-title{ font-size: 22px !important; }
+}
+
+/* ==========================================================================
+   News: reusable cards (partials/news-cards.html), topic links and labels, topic archives
+   ========================================================================== */
+.qiti-newscards{ list-style: none; margin: 0 0 1.1rem; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 1.5rem; }
+.qiti-newscard{ position: relative; display: flex; flex-direction: column; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; overflow: hidden; transition: border-color .15s, box-shadow .15s; }
+.qiti-newscard:hover{ border-color: rgba(52,46,52,0.3); box-shadow: 0 4px 14px rgba(43,34,48,0.08); }
+.qiti-newscard .qiti-home-img{ border-radius: 0; border: 0; }
+.qiti-newscard-body{ display: flex; flex-direction: column; flex: 1 1 auto; padding: 1rem 1.15rem 1.1rem; }
+.qiti-newscard-date{ font-size: 13.5px !important; font-weight: 600; color: var(--qiti-violet) !important; margin: 0 0 0.35rem !important; }
+.qiti-newscard-title{ font-size: 17px; line-height: 1.35; font-weight: 650; color: var(--qiti-plum); margin: 0 0 0.75rem; }
+.qiti-newscard-title a{ color: inherit; text-decoration: none; }
+.qiti-newscard-more{ margin-top: auto !important; font-size: 14.5px !important; }
+.qiti-newscard-sum{ font-size: 14.5px !important; line-height: 1.5 !important; color: rgba(0,0,0,0.62) !important; margin: -0.35rem 0 0.9rem !important;
+  display: -webkit-box; -webkit-line-clamp: 4; line-clamp: 4; -webkit-box-orient: vertical; overflow: hidden; }
+.qiti-newscard.is-portrait{ padding-top: 1.25rem; }
+.qiti-newscard.is-figure .qiti-home-img{ background: #fff; object-fit: contain; aspect-ratio: 3 / 2 !important; width: 100%; height: auto; padding: 0.5rem; border-bottom: 1px solid rgba(0,0,0,0.06); }
+.qiti-newscard-face{ display: block; width: 96px; height: 96px; border-radius: 50%; object-fit: cover; margin: 0 0 0 1.15rem; box-shadow: 0 0 0 1px rgba(0,0,0,0.08); }
+/* a story without a photograph: a text-only card, same size, with a quiet tinted ground and a larger title */
+.qiti-newscard.is-text{ background: var(--qiti-tint); border-color: rgba(107,91,210,0.18); }
+.qiti-newscard.is-text .qiti-newscard-body{ padding: 1.4rem 1.35rem 1.2rem; border-top: 3px solid rgba(107,91,210,0.45); }
+.qiti-newscard.is-text .qiti-newscard-title{ font-size: 21px; line-height: 1.3; letter-spacing: -0.01em; }
+.qiti-impact-news{ margin-top: 3rem; padding-top: 2.25rem; border-top: 1px solid rgba(52,46,52,0.1); }
+.qiti-impact-news-title{ font-size: 22px !important; margin-bottom: 1.1rem !important; }
+/* topic labels on cards and articles */
+.qiti-topiclabels a{ display: inline-block; font-size: 12.5px; font-weight: 600; line-height: 1.5; color: var(--qiti-violet); background: #fff; border: 1px solid rgba(107,91,210,0.3); border-radius: 999px; padding: 0 0.55rem; margin-left: 0.4rem; text-decoration: none; }
+.qiti-topiclabels{ list-style: none; display: flex; flex-wrap: wrap; gap: 0.35rem; margin: 0.5rem 0 0; padding: 0; }
+.qiti-topiclabels a{ margin-left: 0; }
+.qiti-topiclabels a:hover{ border-color: var(--qiti-violet); }
+/* the row of topic links (News page, topic archives, stories): the same pills as the Members tabs (.qiti-jump) */
+.qiti-topicnav{ padding: 0.25rem 0 0.75rem; }
+.qiti-topicnav ul{ list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem; }
+.qiti-topicnav a{ display: inline-flex; align-items: baseline; gap: 0.35rem; padding: 0.3rem 0.85rem; border: 1px solid rgba(0,0,0,0.18); border-radius: 9999px;
+  background: #fff; color: rgba(0,0,0,0.78); font-size: 15px; line-height: 1.35; text-decoration: none; white-space: nowrap; transition: background .15s, color .15s, border-color .15s; }
+.qiti-topicnav a:hover, .qiti-topicnav a:focus-visible{ border-color: rgba(0,0,0,0.55); color: #111; }
+.qiti-topicnav a[aria-current]{ background: rgb(52,46,52); border-color: rgb(52,46,52); color: #fff; }
+.qiti-topicnav-n{ font-size: 13px; color: rgba(0,0,0,0.45); }
+.qiti-topicnav a[aria-current] .qiti-topicnav-n{ color: rgba(255,255,255,0.7); }
+.qiti-topic-page .qiti-topicnav:not(.is-top){ margin-top: 2.5rem; padding-top: 1.25rem; border-top: 1px solid rgba(0,0,0,0.08); }
+.qiti-topicnav.is-top{ margin-top: 1.1rem; padding-bottom: 0; }
+/* a topic archive */
+.qiti-topic-count{ font-size: 14.5px !important; color: #666 !important; margin: 0.25rem 0 0 !important; }
+.qiti-topic-list-sec{ padding: 0.75rem 0 4rem; }
+/* news as open rows (partials/news-list.html): News page and topic archives */
+.qiti-newslist{ list-style: none; margin: 0; padding: 0; border-top: 1px solid rgba(0,0,0,0.08); }
+.qiti-newsrow{ display: grid; grid-template-columns: 7.5rem minmax(0,1fr) auto; gap: 0 1.5rem; align-items: start; padding: 1rem 0; border-bottom: 1px solid rgba(0,0,0,0.08); }
+.qiti-newsrow-date{ font-size: 14px; font-weight: 600; color: var(--qiti-violet); padding-top: 0.15rem; white-space: nowrap; }
+.qiti-newsrow-title{ font-size: 17px; line-height: 1.35; font-weight: 600; margin: 0 0 0.25rem; }
+.qiti-newsrow-title a{ color: rgba(0,0,0,0.85); text-decoration: none; }
+.qiti-newsrow-title a:hover{ color: rgb(52,46,52); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.qiti-newsrow-sum{ font-size: 15px !important; line-height: 1.5 !important; color: rgba(0,0,0,0.62) !important; margin: 0 !important; max-width: 46rem;
+  display: -webkit-box; -webkit-line-clamp: 2; line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.qiti-newsrow-topics{ font-size: 13px !important; font-weight: 600; color: var(--qiti-violet) !important; margin: 0.35rem 0 0 !important; }
+.qiti-newsrow-pic{ display: block; width: 88px; height: 66px; object-fit: cover; border-radius: 4px; background: #f3f0f6; }
+.qiti-newsrow-pic.is-fig{ object-fit: contain; background: #fff; box-shadow: inset 0 0 0 1px rgba(0,0,0,0.08); padding: 3px; }
+.qiti-newsrow-pic.is-face{ width: 56px; height: 56px; border-radius: 50%; margin: 0.25rem 1rem 0; }
+/* the News page (layouts/news/list.html): Members-page pattern */
+.qiti-newspage{ padding: var(--qiti-page-top) 0 4rem; }
+.qiti-newspage .qiti-page-title{ margin: 0 0 0.6rem !important; }
+.qiti-newspage .qiti-topicnav.is-top{ margin-top: 0; padding-bottom: 1rem; }   /* clear of the white strip the pinned year bar paints above itself */
+.qiti-newspage-intro{ margin-bottom: 0.5rem; }
+.qiti-newspage [id]{ scroll-margin-top: calc(var(--qiti-nav-h) + 64px); }
+.qiti-newspage-sec{ padding-top: 1.75rem; }
+.qiti-newspage-sec .qiti-sec-title{ margin-bottom: 0.75rem; }
+.qiti-newspage-featured .qiti-newscards{ margin-bottom: 0.5rem; }
+.qiti-newspage .qiti-find-status{ margin-top: 0.6rem; }
+.qiti-newspage-none{ margin: 2rem 0 0; font-size: 15.5px; color: rgba(0,0,0,0.6); }
+/* a news story (layouts/news/single.html): the member profile's own classes, plus these few */
+.qiti-prof-hero--text{ grid-template-columns: minmax(0,1fr); }          /* no person's photo */
+.qiti-newsitem-date{ font-size: 15px !important; font-weight: 600; color: var(--qiti-violet) !important; margin: 0 0 0.4rem !important; }
+.qiti-newsitem .qiti-topiclabels{ margin-top: 0.6rem; }
+.qiti-topiclabels--plain span{ display: inline-block; font-size: 12.5px; color: #555; border: 1px solid rgba(52,46,52,0.2); border-radius: 999px; padding: 0 0.55rem; }
+.qiti-newsitem-figure{ margin: 1.5rem 0 0; max-width: 72ch; }
+.qiti-newsitem-figure .qiti-home-img{ display: block; aspect-ratio: auto !important; width: auto; height: auto; max-width: 100%; max-height: 32rem; object-fit: contain; object-position: left top; border-radius: 6px; }   /* its own shape, aligned with the text */
+.qiti-newsitem-figure figcaption{ font-size: 14px; color: #666; margin-top: 0.5rem; }
+.qiti-newsitem-body iframe{ max-width: 100%; border: 0; }
+.qiti-newsitem-body a{ color: rgb(52,46,52); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+/* cards that scroll sideways (news-cards.html with class "is-scroller"), e.g. "In the news" on profiles */
+.qiti-newscards.is-scroller{ display: flex; gap: 1rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-left: 0; padding: 0.15rem 0.15rem 0.9rem; margin: 0 -0.15rem;
+  scrollbar-width: thin; scrollbar-color: rgba(52,46,52,0.25) transparent; -webkit-overflow-scrolling: touch; }
+.qiti-newscards.is-scroller > li{ flex: 0 0 calc((100% - 3rem) / 4); min-width: 0; scroll-snap-align: start; }   /* four fit across; more scroll */
+@media (max-width: 60em){ .qiti-newscards.is-scroller > li{ flex-basis: calc((100% - 1rem) / 2.3); } }
+.qiti-newscards.is-scroller .qiti-newscard.is-text .qiti-newscard-title{ font-size: 18px; }
+.qiti-newscards.is-scroller .qiti-newscard-title{ font-size: 16px; }
+.qiti-newscards.is-scroller:focus-visible{ outline: 2px solid var(--qiti-violet); outline-offset: 2px; }
+.qiti-prof-news-head{ display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; }
+.qiti-prof-news-head h2{ margin-bottom: 0.75rem; }
+.qiti-scroller-btns{ display: flex; gap: 0.4rem; }
+.qiti-scroller-btns[hidden]{ display: none; }
+.qiti-scroller-btn{ display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 9999px; border: 1px solid rgba(0,0,0,0.18); background: #fff; color: rgba(0,0,0,0.7); cursor: pointer; }
+.qiti-scroller-btn:hover:not(:disabled){ border-color: rgba(0,0,0,0.55); color: #111; }
+.qiti-scroller-btn:disabled{ opacity: 0.35; cursor: default; }
+.qiti-scroller-btn:focus-visible{ outline: 2px solid rgba(52,46,52,0.6); outline-offset: 1px; }
+@media (max-width: 47.99em){
+  .qiti-newscards.is-scroller{ display: flex; }
+  .qiti-newscards.is-scroller > li{ flex-basis: 78%; }
+  .qiti-newscards.is-scroller .qiti-newscard:not(.is-text):not(.is-portrait){ display: flex; }   /* keep the picture on top inside the row */
+  .qiti-newscards.is-scroller .qiti-newscard:not(.is-text):not(.is-portrait) .qiti-home-img{ height: auto; aspect-ratio: 3 / 2 !important; }
+}
+/* footer links */
+.qiti-footlinks{ list-style: none; margin: 0.9rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: 0.4rem 1.4rem; }
+.qiti-footlinks a{ color: rgba(255,255,255,0.86); text-decoration: none; font-size: 14px; }
+.qiti-footlinks a:hover{ color: #fff; text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 60em){
+  .qiti-newscards{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+}
+@media (max-width: 47.99em){
+  .qiti-newscards{ grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .qiti-newscard:not(.is-text):not(.is-portrait){ display: grid; grid-template-columns: 7.5rem minmax(0,1fr); }   /* phones: a small photo beside the headline */
+  .qiti-newscard:not(.is-text):not(.is-portrait) .qiti-home-img{ height: 100%; aspect-ratio: auto !important; }
+  .qiti-newscard.is-figure .qiti-home-img{ aspect-ratio: auto !important; }
+  .qiti-newscard.is-portrait{ display: grid; grid-template-columns: auto minmax(0,1fr); align-items: start; padding-top: 0.9rem; }
+  .qiti-newscard-face{ width: 64px; height: 64px; margin-left: 1rem; }
+  .qiti-newscard-body{ padding: 0.85rem 1rem; }
+  .qiti-newscard.is-text .qiti-newscard-title{ font-size: 18px; }
+  .qiti-newsrow{ grid-template-columns: minmax(0,1fr) auto; gap: 0.15rem 1rem; }
+  .qiti-newsrow-date{ grid-column: 1; font-size: 13.5px; }
+  .qiti-newsrow-main{ grid-column: 1; }
+  .qiti-newsrow-pic{ grid-column: 2; grid-row: 1 / span 2; width: 72px; height: 54px; margin-top: 0.2rem; }
+  .qiti-newsrow-pic.is-face{ width: 48px; height: 48px; margin: 0.2rem 0 0; }
+  .qiti-newspage [id]{ scroll-margin-top: calc(var(--qiti-nav-h-mobile) + 58px); }
+  /* the topic row at the top of News pages: one line that scrolls sideways */
+  .qiti-topicnav:not(.is-bottom){ display: block; }
+  .qiti-topicnav:not(.is-bottom) ul{ flex-wrap: nowrap; overflow-x: auto; scrollbar-width: none; margin-right: -1rem; padding-right: 1rem; -webkit-overflow-scrolling: touch; }
+  .qiti-topicnav:not(.is-bottom) ul::-webkit-scrollbar{ display: none; }
+  .qiti-topicnav:not(.is-bottom) li{ flex: 0 0 auto; }
+  .qiti-topicnav a{ white-space: nowrap; }
 }
 
 /* ==========================================================================

@@ -4,6 +4,8 @@ date: 2021-03-29T22:24:20-04:00
 draft: false
 image: "images/news/npr_shortwave.png"
 url: "/news/2021-Rajibul-on-NPR/"
+topics: ["outreach"]
+members: ["rajibul-islam"]      # member pages this story is about (file names under content/members, lower case)
 ---
 
 Rajibul took part in a podcast on the National Public Radio (NPR) along with Emily Kwong and Geoff Brumfiel of NPR, Chris Monroe, co-founder of IonQ and Marissa Giustina, Google.

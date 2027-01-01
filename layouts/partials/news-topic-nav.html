@@ -1,0 +1,21 @@
+{{/* layouts/partials/news-topic-nav.html: links to every news topic that has stories, in the order of
+     data/news_topics.yaml, with counts. dict "current" (the topic being shown, or ""), "big", "top" and "bottom" (optional: larger links; the copies at the top and foot of an archive). */}}
+{{ $cur := .current }}
+{{ $tax := site.Taxonomies.topics }}
+<nav class="qiti-topicnav{{ if .big }} is-big{{ end }}{{ if .top }} is-top{{ end }}{{ if .bottom }} is-bottom{{ end }}" aria-label="{{ if .bottom }}News topics, again{{ else }}News topics{{ end }}">
+  <ul>
+    <li><a href="{{ "/news/" | relURL }}"{{ if eq $cur "all" }} aria-current="page"{{ end }}>All news</a></li>
+    {{ range hugo.Data.news_topics }}{{ $t := . }}
+      {{ with index $tax $t.key }}
+        <li><a href="{{ printf "/news/topic/%s/" $t.key | relURL }}"{{ if eq $t.key $cur }} aria-current="page"{{ end }}>{{ $t.plural }} <span class="qiti-topicnav-n">{{ len .Pages }}</span></a></li>
+      {{ end }}
+    {{ end }}
+  </ul>
+</nav>
+{{ if not .bottom }}
+{{/* on phones this row scrolls sideways: bring the current topic into view */}}
+<script>
+(function(){var s=document.currentScript,n=s&&s.previousElementSibling;if(!n)return;var c=n.querySelector('[aria-current]'),u=n.querySelector('ul');
+if(c&&u&&u.scrollWidth>u.clientWidth){u.scrollLeft=c.parentNode.offsetLeft-u.offsetLeft-16;}})();
+</script>
+{{ end }}

@@ -5,7 +5,7 @@ draft: false
 image: "images/news/Sainath_Phd_thesis.jpg"
 ---
 
-Congratulations to [Dr. Sainath Motlakunta](/members/Sainath-Motlakunta/) for successfully defending his PhD thesis, "Developing a Large-Scale, Programmable Trapped Ion Quantum Simulator with In Situ Mid-Circuit Measurement and Reset"!
+Congratulations to [Dr. Sainath Motlakunta](/members/sainath-motlakunta/) for successfully defending his PhD thesis, "Developing a Large-Scale, Programmable Trapped Ion Quantum Simulator with In Situ Mid-Circuit Measurement and Reset"!
 
 
 

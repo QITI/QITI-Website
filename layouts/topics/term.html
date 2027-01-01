@@ -1,0 +1,24 @@
+{{/* layouts/topics/term.html: the archive of one news topic, e.g. /news/topic/student-achievement/.
+     The title and introduction come from data/news_topics.yaml. */}}
+{{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
+{{ define "main" }}
+{{ $key := .Data.Term | urlize }}
+{{ $t := partial "news-topic.html" $key }}
+{{ $pages := .Pages.ByDate.Reverse }}
+<div class="qiti-home qiti-topic-page">
+  <section class="qiti-pagehead" aria-labelledby="topic-title">
+    <div class="qiti-home-wrap">
+      <h1 id="topic-title" class="qiti-home-h1 qiti-pagehead-h1">{{ with $t }}{{ .plural }}{{ else }}{{ $.Title }}{{ end }}</h1>
+      {{ with $t }}{{ with .intro }}<p class="qiti-home-lede qiti-pagehead-lede">{{ . }}</p>{{ end }}{{ end }}
+      <p class="qiti-topic-count">{{ len $pages }} {{ cond (eq (len $pages) 1) "story" "stories" }}, newest first</p>
+      {{ partial "news-topic-nav.html" (dict "current" $key "top" true) }}
+    </div>
+  </section>
+  <section class="qiti-topic-list-sec" aria-label="Stories">
+    <div class="qiti-home-wrap">
+      {{ partial "news-list.html" (dict "pages" $pages "level" 2 "hide" $key) }}
+      {{ partial "news-topic-nav.html" (dict "current" $key "bottom" true) }}
+    </div>
+  </section>
+</div>
+{{ end }}

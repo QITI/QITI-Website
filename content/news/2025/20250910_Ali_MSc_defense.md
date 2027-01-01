@@ -5,4 +5,4 @@ draft: false
 image: "images/news/ali_defends2.jpg"
 ---
 
-Congratulations to [Ali Mustafa Khatai](/../members/Ali-Mustafa-Khatai/) for successfully defending his MSc thesis titled "Vacuum assembly, atomic source development and micromotion studies for a trapped Ba+ based quantum processor"!  Check it out on UWSpace.
+Congratulations to [Ali Mustafa Khatai](/members/ali-mustafa-khatai/) for successfully defending his MSc thesis titled "Vacuum assembly, atomic source development and micromotion studies for a trapped Ba+ based quantum processor"!  Check it out on UWSpace.

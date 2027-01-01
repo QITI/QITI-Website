@@ -7,6 +7,8 @@ news_id: "lightflow"                 # <--- add this
 image: "images/news/lightflow-optics.webp"
 tags: ["Startup", "Optics", "LightFlow Optics"]
 url: /news/lightflow/
+topics: ["alumni-achievement"]
+members: ["sainath-motlakunta", "chung-you-shih"]      # member pages this story is about (file names under content/members, lower case)
 ---
 
 LightFlow Optics is a lab startup co-founded in 2024 by Sainath Motlakunta and Chung-You (Gilbert) Shih (both alumni of the group), together with Prof. Rajibul Islam.

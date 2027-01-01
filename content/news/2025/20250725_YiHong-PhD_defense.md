@@ -5,4 +5,4 @@ draft: false
 image: "images/people/yhteoh.jpg"
 ---
 
-Congratulations to [Dr. Yi Hong Teoh](/members/yhteoh/) for successfully defending his PhD thesis titled "Autoregressive Generative Models for Many-body Physics"!  Check it out on UWSpace.
+Congratulations to [Dr. Yi Hong Teoh](/members/yi-hong-teoh/) for successfully defending his PhD thesis titled "Autoregressive Generative Models for Many-body Physics"!  Check it out on UWSpace.

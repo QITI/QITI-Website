@@ -1,0 +1,30 @@
+{{/* layouts/partials/news-query.html: choose news entries by their metadata. Reusable anywhere.
+     Give a dict with any of:
+       topic       a topic key or a list of keys (data/news_topics.yaml); an entry needs at least one
+       member      a member key (e.g. "nikhil-kotibhaskar"): entries whose "members" include it,
+                   or whose text links to that member's profile (/members/nikhil-kotibhaskar/)
+       processor   a processor key (e.g. "bloodstone"): entries whose "processors" include it
+       count       how many to return (default: all)
+       featured    true (default): entries marked featured: true come first, then the most recent
+     Returns the entries (newest first within each group).
+     Example: {{ $items := partial "news-query.html" (dict "topic" "student-achievement" "count" 3) }} */}}
+{{ $all := where site.RegularPages "Section" "news" }}
+{{ with .topic }}
+  {{ $want := cond (reflect.IsSlice .) . (slice .) }}
+  {{ $all = where $all "Params.topics" "intersect" $want }}
+{{ end }}
+{{ with .member }}{{ $m := lower . }}{{ $link := printf "members/%s/" $m }}
+  {{/* a story is about a member if its "members" names them, or its text links to their profile */}}
+  {{ $hits := slice }}
+  {{ range $all }}{{ if or (in (.Params.members | default slice) $m) (strings.Contains (lower .RawContent) $link) }}{{ $hits = $hits | append . }}{{ end }}{{ end }}
+  {{ $all = $hits }}
+{{ end }}
+{{ with .processor }}{{ $all = where $all "Params.processors" "intersect" (slice .) }}{{ end }}
+{{ $all = sort $all "Date" "desc" }}
+{{ if ne .featured false }}
+  {{ $f := where $all "Params.featured" true }}
+  {{ $rest := where $all "Params.featured" "!=" true }}
+  {{ $all = $f | append $rest }}
+{{ end }}
+{{ with .count }}{{ $all = first . $all }}{{ end }}
+{{ return $all }}

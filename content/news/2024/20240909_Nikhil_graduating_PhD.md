@@ -5,4 +5,4 @@ draft: false
 image: "images/news/Nikhil_convocation.JPG"
 ---
 
-Congratulations to [Dr. Nikhil Kotibhaskar](/../members/Nikhil-Kotibhaskar/) for successfully defending his PhD thesis titled "Towards Large Scale Quantum Simulations with Trapped Ions: Programmable XY model, Precise Light Sensing, and Extreme High Vacuum"!
+Congratulations to [Dr. Nikhil Kotibhaskar](/members/nikhil-kotibhaskar/) for successfully defending his PhD thesis titled "Towards Large Scale Quantum Simulations with Trapped Ions: Programmable XY model, Precise Light Sensing, and Extreme High Vacuum"!

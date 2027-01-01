@@ -5,4 +5,4 @@ draft: false
 image: "images/news/shilpa_defends.png"
 ---
 
-Congratulations to [Shilpa Mahato](/../members/Shilpa-Mahato/) for successfully defending her MSc thesis titled "Mitigating Optical Crosstalk for In-Situ Mid-Circuit Measurement and Reset in a Trapped-Ion Quantum Simulator"!  Check it out on UWSpace.
+Congratulations to [Shilpa Mahato](/members/shilpa-mahato/) for successfully defending her MSc thesis titled "Mitigating Optical Crosstalk for In-Situ Mid-Circuit Measurement and Reset in a Trapped-Ion Quantum Simulator"!  Check it out on UWSpace.

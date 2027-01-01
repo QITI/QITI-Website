@@ -1,0 +1,14 @@
+{{/* layouts/partials/news-topic-tabs.html: the topics as the profile pages' tab row (same component:
+     .qiti-jumpbar--profile / .qiti-jump), for the top of a news story. dict "current" (a topic key or ""). */}}
+{{ $cur := .current }}
+{{ $tax := site.Taxonomies.topics }}
+<nav class="qiti-jumpbar qiti-jumpbar--profile" aria-label="News topics">
+  <div class="qiti-jumpbar-row">
+    <a href="{{ "/news/" | relURL }}" class="qiti-jump{{ if eq $cur "" }} is-current{{ end }}"{{ if eq $cur "" }} aria-current="true"{{ end }}>All news</a>
+    {{ range hugo.Data.news_topics }}{{ $t := . }}
+      {{ with index $tax $t.key }}
+        <a href="{{ printf "/news/topic/%s/" $t.key | relURL }}" class="qiti-jump{{ if eq $t.key $cur }} is-current{{ end }}"{{ if eq $t.key $cur }} aria-current="true"{{ end }}>{{ $t.plural }}</a>
+      {{ end }}
+    {{ end }}
+  </div>
+</nav>

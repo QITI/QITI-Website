@@ -1,0 +1,30 @@
+{{/* layouts/partials/news-prev-next.html: the newer and older story in the same topic as this one
+     (its first topic; all news if it has none). Same look as previous/next on member profiles. */}}
+{{ $me := .RelPermalink }}
+{{ $key := index (.Params.topics | default slice) 0 | default "" }}
+{{ $pages := partial "news-query.html" (dict "topic" $key "featured" false) }}
+{{ $pos := -1 }}
+{{ range $i, $p := $pages }}{{ if eq $p.RelPermalink $me }}{{ $pos = $i }}{{ end }}{{ end }}
+{{ if and (ge $pos 0) (gt (len $pages) 1) }}
+  {{ $newer := cond (gt $pos 0) (index $pages (sub $pos 1)) false }}
+  {{ $older := cond (lt (add $pos 1) (len $pages)) (index $pages (add $pos 1)) false }}
+  {{ $t := partial "news-topic.html" $key }}
+  <nav class="qiti-member-nav qiti-member-nav--plain qiti-news-nav" aria-label="{{ with $t }}{{ .plural }}{{ else }}News{{ end }}: newer and older story">
+    <div class="qiti-member-nav-prev">
+      {{ with $newer }}
+        <a href="{{ .RelPermalink }}" class="link dim" rel="prev">
+          <span class="qiti-member-nav-dir">‹ Newer</span>
+          <span class="qiti-member-nav-name">{{ partial "news-headline.html" .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+    <div class="qiti-member-nav-next">
+      {{ with $older }}
+        <a href="{{ .RelPermalink }}" class="link dim" rel="next">
+          <span class="qiti-member-nav-dir">Older ›</span>
+          <span class="qiti-member-nav-name">{{ partial "news-headline.html" .Title }}</span>
+        </a>
+      {{ end }}
+    </div>
+  </nav>
+{{ end }}

@@ -1,0 +1,36 @@
+{{/* layouts/partials/news-cards.html: compact, equal editorial cards for news entries.
+     dict "pages" (from news-query.html); optional "level" (heading level of the titles, default 3),
+     "class" and "id" (added to the list), "noPortraits" (true: people's photos are left out).
+     A wide photograph fills the top of the card; a person's photo (images/people/) becomes a small round portrait;
+     a paper's figure (images/publications/) or another image that is not wide is shown whole in the same frame;
+     an entry without an image gets a text-only card, with no placeholder. All cards are the same size. */}}
+{{ $lvl := .level | default 3 }}{{ $noface := .noPortraits | default false }}
+<ul class="qiti-newscards{{ with .class }} {{ . }}{{ end }}"{{ with .id }} id="{{ . }}"{{ end }}>
+  {{ range .pages }}
+    {{ $img := strings.TrimPrefix "/" (.Params.image | default "") }}
+    {{ $has := false }}{{ $portrait := false }}{{ $r := "" }}
+    {{ $fit := false }}
+    {{ with $img }}{{ with resources.Get . }}{{ with try (.Resize "32x") }}{{ if not .Err }}{{ $has = true }}{{ end }}{{ end }}{{ $r = . }}{{/* only pictures that can be processed; otherwise a text card, never a placeholder */}}
+      {{/* people's photos (images/people/...) become round portraits; other images that are not wide are shown whole.
+           A news entry can override this with  image_style: "portrait" | "photo" | "figure". */}}
+      {{ $wide := true }}{{ if $has }}{{ $wide = ge (div (float .Width) .Height) 1.25 }}{{ end }}
+      {{ if hasPrefix $img "images/people/" }}{{ $portrait = true }}{{ else if or (not $wide) (hasPrefix $img "images/publications/") }}{{ $fit = true }}{{ end }}
+    {{ end }}{{ end }}
+    {{ with .Params.image_style }}{{ $portrait = eq . "portrait" }}{{ $fit = eq . "figure" }}{{ end }}
+    {{ if and $portrait $noface }}{{ $has = false }}{{ $portrait = false }}{{ end }}{{/* e.g. on a profile, which already shows the person */}}
+    <li class="qiti-newscard{{ if not $has }} is-text{{ else if $portrait }} is-portrait{{ else if $fit }} is-figure{{ end }}">
+      {{ if and $has (not $portrait) }}
+        {{ partial "home-image.html" (dict "src" $img "alt" "" "w" 3 "h" 2 "widths" (slice 360 600) "sizes" "(min-width: 48em) 360px, 100vw" "fit" $fit) }}
+      {{ else if $portrait }}
+        {{/* a head-and-shoulders photo: a small round portrait, not stretched into a wide frame */}}
+        {{ with try ($r.Fill "192x192 Top webp q82") }}{{ if not .Err }}{{ with .Value }}<img class="qiti-newscard-face" src="{{ .RelPermalink }}" width="96" height="96" alt="" loading="lazy" decoding="async">{{ end }}{{ end }}{{ end }}
+      {{ end }}
+      <div class="qiti-newscard-body">
+        <p class="qiti-newscard-date"><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 January 2006" }}</time></p>
+        {{ printf "<h%d class=\"qiti-newscard-title\">" $lvl | safeHTML }}<a class="qiti-home-cardlink" href="{{ .RelPermalink }}">{{ partial "news-headline.html" .Title }}</a>{{ printf "</h%d>" $lvl | safeHTML }}
+        {{ if not $has }}{{ with .Params.blurb | default .Summary | plainify | htmlUnescape | strings.TrimSpace }}<p class="qiti-newscard-sum">{{ . | truncate 220 }}</p>{{ end }}{{ end }}{{/* text cards: a short summary */}}
+        <p class="qiti-home-more qiti-newscard-more" aria-hidden="true">Read the story <svg class="qiti-home-arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></p>
+      </div>
+    </li>
+  {{ end }}
+</ul>

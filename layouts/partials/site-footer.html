@@ -9,6 +9,12 @@
         <div class="mt1" style="color: rgba(255,255,255,0.70);">
           Institute for Quantum Computing, University of Waterloo
         </div>
+        {{/* footer links: [[menu.footer]] in config.toml */}}
+        {{ with site.Menus.footer }}
+        <ul class="qiti-footlinks">
+          {{ range . }}<li><a href="{{ .URL | relURL }}">{{ .Name }}</a></li>{{ end }}
+        </ul>
+        {{ end }}
       </div>
 
     <!-- Footer logo -->

@@ -325,3 +325,32 @@
   });
 })();
 </script>
+
+<script>
+/* Rows of cards that scroll sideways (e.g. "In the news" on profiles): arrow buttons appear only when the row
+   is wider than the page, scroll by about one card, and are disabled at either end. Swipe and trackpad work as usual. */
+(function(){
+  document.querySelectorAll(".qiti-newscards.is-scroller").forEach(function(row){
+    var sec = row.closest("section"); var box = sec && sec.querySelector(".qiti-scroller-btns");
+    if (!box) { return; }
+    var btns = box.querySelectorAll(".qiti-scroller-btn");
+    var reduce = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    function update(){
+      var over = row.scrollWidth > row.clientWidth + 2;
+      box.hidden = !over;
+      btns[0].disabled = row.scrollLeft <= 2;
+      btns[1].disabled = row.scrollLeft + row.clientWidth >= row.scrollWidth - 2;
+    }
+    btns.forEach(function(b){
+      b.addEventListener("click", function(){
+        var card = row.querySelector("li"); var step = card ? card.getBoundingClientRect().width + 16 : row.clientWidth * 0.8;
+        row.scrollBy({ left: +b.getAttribute("data-dir") * step, behavior: reduce ? "auto" : "smooth" });
+      });
+    });
+    row.addEventListener("scroll", function(){ window.requestAnimationFrame(update); }, { passive: true });
+    window.addEventListener("resize", update);
+    update();
+  });
+})();
+</script>
+

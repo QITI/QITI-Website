@@ -1,0 +1,4 @@
+{{/* layouts/partials/news-headline.html: a news title without the date many older titles begin with
+     ("12 Nov, 2020 - ", "11-13 Sept 2019 - "), first letter capitalised. */}}
+{{ $t := replaceRE `^\s*\d{1,2}(?:\s*[-–]\s*\d{1,2})?\s+[A-Za-z]{3,9}\.?,?\s+\d{4}\s*[-–:]\s*` "" . | strings.FirstUpper }}
+{{ return $t }}
