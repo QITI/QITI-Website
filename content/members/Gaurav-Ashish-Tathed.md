@@ -1,6 +1,6 @@
 ---
 currentInstitution: Physics Undergraduate, University of Waterloo
-now: ""   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
+now: "Graduate student, Crystal Senko's group, University of Waterloo"   # where they are now, if known (e.g. from LinkedIn); shown on the profile and card
 date: 2021-12-02 01:42:32
 draft: false
 email: null

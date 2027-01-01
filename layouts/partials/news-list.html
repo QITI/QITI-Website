@@ -24,7 +24,7 @@
         {{ with $labels }}<p class="qiti-newsrow-topics">{{ range $i, $l := . }}{{ if $i }} · {{ end }}{{ $l }}{{ end }}</p>{{ end }}
       </div>
       {{ with $r }}
-        {{ $spec := cond $face "112x112 Top webp q80" "176x132 Center webp q80" }}
+        {{ $spec := cond $face "112x112 Top webp q80" (printf "176x132 %s webp q80" ($p.Params.image_anchor | default "Center")) }}{{/* image_anchor: which part of a wide picture to keep when it is cropped */}}
         {{ $res := "" }}{{ $src := . }}
         {{ if $fig }}{{ with try ($src.Fit "176x132 webp q85") }}{{ $res = . }}{{ end }}{{ else }}{{ with try ($src.Fill $spec) }}{{ $res = . }}{{ end }}{{ end }}
         {{ with $res }}{{ if not .Err }}{{ with .Value }}
