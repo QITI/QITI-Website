@@ -1,71 +1,93 @@
+{{/* layouts/processors/list.html: the Processors landing page.
+     Each processor's name, subtitle, photo, description and comparison values come from its own file
+     (content/processors/*.md), the same record the homepage uses. The introduction and the comparison
+     rows are in content/processors/_index.md. */}}
+{{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
+
 {{ define "main" }}
+{{ $arrow := `<svg class="qiti-home-arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` | safeHTML }}
+{{ $procs := .Pages.ByWeight }}
+{{ $rows := .Params.compare_rows | default slice }}
 
-<article class="qiti-flat dark-gray pv3 ph0 mh2 center" style="background-color: rgb(250,248,250)">
-  <div class="center mw8 ph3 ph4-ns">
+<div class="qiti-home qiti-procs-page">
 
-    {{/* Page title + intro */}}
-  
-    {{ if .Content }}
-      <section class="pb3">
-        <div class="ba b--black-10 bg-white pa3">
-          <div class="lh-copy f5 dark-gray">
-            {{ .Content }}
-          </div>
-        </div>
-      </section>
-    {{ end }}
+  {{/* ===== Compact introduction ===== */}}
+  <section class="qiti-procs-intro" aria-labelledby="procs-title">
+    <div class="qiti-home-wrap">
+      <h1 id="procs-title" class="qiti-home-h1 qiti-procs-h1">{{ .Title }}</h1>
+      {{ with .Params.intro }}<p class="qiti-home-lede qiti-procs-lede">{{ . }}</p>{{ end }}
+      {{ with .Content }}<div class="qiti-procs-body">{{ . }}</div>{{ end }}
+    </div>
+  </section>
 
-    {{/* All processor pages */}}
-    {{ $procs := .Pages.ByWeight }}
-
-{{/* ===== Overview blocks (2-col on large, no duplication) ===== */}}
-<div class="flex flex-wrap nl2 nr2">
-  {{ range $procs }}
-    {{ $p := . }}
-
-    <section class="w-100 w-50-l ph2 pt3 pb2">
-      <div class="ba b--black-10 bg-white h-100">
-
-        {{ with $p.Params.hero_image }}
-          <div class="qiti-proc-card-media">
-            <a href="{{ $p.RelPermalink }}" class="link">
-              <img
-                src="{{ . | absURL }}"
-                alt="{{ $p.Title }}"
-                loading="lazy"
-                decoding="async"
-              >
+  {{/* ===== The three processors, with equal space ===== */}}
+  <section class="qiti-procs-portfolio" aria-label="Our processors">
+    <div class="qiti-home-wrap">
+      <div class="qiti-procs-grid">
+        {{ range $procs }}
+          <article class="qiti-proc" id="{{ .Slug | default .File.TranslationBaseName }}">
+            <a class="qiti-proc-media" href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+              {{ partial "home-image.html" (dict "src" (.Params.photo | default (.Params.hero_image | default "")) "alt" "" "w" 16 "h" 10 "widths" (slice 400 700 1000) "sizes" "(min-width: 60em) 370px, (min-width: 48em) 45vw, 100vw" "placeholder" (printf "Photograph: %s apparatus" .Title)) }}
+              {{ if .Params.flagship }}<span class="qiti-proc-badge">Flagship processor</span>{{ end }}
             </a>
-          </div>
+            <h2 class="qiti-proc-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h2>
+            {{ with .Params.subtitle }}<p class="qiti-proc-sub">{{ . }}</p>{{ end }}
+            <div class="qiti-proc-text">
+              {{ with .Params.intro }}{{ range . }}<p>{{ . }}</p>{{ end }}{{ else }}<p>{{ .Summary | plainify }}</p>{{ end }}
+            </div>
+            <a class="qiti-home-link qiti-home-link--big qiti-proc-more" href="{{ .RelPermalink }}">{{ .Params.cta_label | default (printf "Explore %s" .Title) }} {{ $arrow }}</a>
+          </article>
         {{ end }}
-
-        <div class="pa3 pa4-ns">
-          <h2 class="f3 fw6 near-black mt0 mb2">
-            <a href="{{ $p.RelPermalink }}" class="link near-black dim">
-              {{ $p.Title }}
-            </a>
-          </h2>
-
-          {{ with $p.RawSummary }}
-            <p class="f5 mid-gray mt0 mb2 lh-copy">
-              {{ . }}
-            </p>
-          {{ end }}
-
-         <div class="qiti-card-cta mt3">
-            <a href="{{ $p.RelPermalink }}" class="link dib ph3 pv2 white bg-dark-gray dim">
-                {{ with $p.Params.cta_label }}{{ . }}{{ else }}Explore{{ end }}
-            </a>
-</div>
-
-        </div>
-
       </div>
-    </section>
+    </div>
+  </section>
+
+  {{/* ===== Complementary architectures: a table on wide screens, one list per processor on phones ===== */}}
+  {{ with $rows }}
+  <section class="qiti-home-sec qiti-home-sec--warm qiti-procs-compare" id="comparison" aria-labelledby="compare-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead">
+        <h2 id="compare-title" class="qiti-home-h2">{{ $.Params.compare_title | default "Complementary architectures" }}</h2>
+        {{ with $.Params.compare_intro }}<p class="qiti-home-intro">{{ . }}</p>{{ end }}
+      </header>
+
+      <div class="qiti-cmp-wrap">
+        <table class="qiti-cmp">
+          <caption class="visually-hidden">{{ $.Params.compare_title | default "Complementary architectures" }}</caption>
+          <thead>
+            <tr>
+              <th scope="col"><span class="visually-hidden">Feature</span></th>
+              {{ range $procs }}<th scope="col"><a href="{{ .RelPermalink }}">{{ .Title }}</a></th>{{ end }}
+            </tr>
+          </thead>
+          <tbody>
+            {{ range $rows }}{{ $r := . }}
+              <tr>
+                <th scope="row">{{ $r.label }}{{ if $r.design }} <span class="qiti-cmp-tag">design</span>{{ end }}</th>
+                {{ range $procs }}<td>{{ (index (.Params.compare | default dict) $r.key) | default "—" }}</td>{{ end }}
+              </tr>
+            {{ end }}
+          </tbody>
+        </table>
+      </div>
+
+      <div class="qiti-cmp-stack">
+        {{ range $procs }}{{ $p := . }}
+          <section class="qiti-cmp-card" aria-label="{{ .Title }}">
+            <h3 class="qiti-home-h3"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+            <dl>
+              {{ range $rows }}
+                <div><dt>{{ .label }}{{ if .design }} <span class="qiti-cmp-tag">design</span>{{ end }}</dt><dd>{{ (index ($p.Params.compare | default dict) .key) | default "—" }}</dd></div>
+              {{ end }}
+            </dl>
+          </section>
+        {{ end }}
+      </div>
+
+      {{ with $.Params.compare_note }}<p class="qiti-cmp-note">{{ . }}</p>{{ end }}
+    </div>
+  </section>
   {{ end }}
+
 </div>
-
-
-</article>
-
 {{ end }}

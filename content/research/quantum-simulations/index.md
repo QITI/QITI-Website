@@ -4,6 +4,7 @@ draft: false
 research_area: "quantum-simulation"
 image: "images/publications/2021-Czichek_MPT.png"
 summary: "Trapped ions allow us to simulate a variety of quantum systems that are otherwise intractable."
+image_fit: true                # show the whole figure
 weight: 10
 ---
 

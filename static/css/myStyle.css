@@ -15,6 +15,11 @@
 
 :root{
   --qiti-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --qiti-ink: #1e1a1e;
+  --qiti-plum: rgb(52,46,52);
+  --qiti-violet: #6b5bd2;
+  --qiti-deep: #2b2230;   /* deep plum panel (Bloodstone) */
+  --qiti-wide: 74rem;     /* main content width, site-wide (about 1180 px) */
 
   /* Fixed nav height (desktop / mobile) */
   --qiti-nav-h: 50px;
@@ -43,6 +48,11 @@ body{
 
 @media (max-width: 30em){
   body{ padding-top: var(--qiti-nav-h-mobile); }
+}
+/* below 1024 px the menu collapses to the taller bar with the menu button: leave room for it
+   (this also moves the pinned tab bars and jump targets, which use --qiti-nav-h) */
+@media (max-width: 63.99em){
+  :root{ --qiti-nav-h: var(--qiti-nav-h-mobile); }
 }
 
 /* Main grows, footer sticks */
@@ -756,12 +766,12 @@ a.qiti-author-highlight{
   position: sticky;
   top: var(--qiti-nav-h);
   z-index: 50;
-  background: rgb(250,248,250);
+  background: #fff;                 /* the page ground */
   border-bottom: 1px solid rgba(0,0,0,0.08);
   margin: 0 0 0.5rem;
   padding: 0.75rem 0;
   /* cover the thin strip between the site menu and the bar, so text doesn't show through */
-  box-shadow: 0 -14px 0 rgb(250,248,250);
+  box-shadow: 0 -14px 0 #fff;
 }
 .qiti-jumpbar-row{
   display: flex;
@@ -1047,14 +1057,15 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
 
 /* --- Members page title (replaces the shared title bar on this page) --- */
 .qiti-page-title{
-  font-size: 40px;
-  line-height: 1.1;
-  font-weight: 650;
-  letter-spacing: -0.02em;
+  font-size: 46px;                 /* same scale as the shared page title (.qiti-pagehead-h1) */
+  line-height: 1.04;
+  font-weight: 750;
+  letter-spacing: -0.032em;
   color: rgb(52,46,52);
   margin: 1.25rem 0 1rem;          /* at least the 14px the pinned bar paints above itself */
 }
-@media (max-width: 30em){ .qiti-page-title{ font-size: 32px; margin: 0.9rem 0 1rem; } }
+@media (max-width: 60em){ .qiti-page-title{ font-size: 40px; } }
+@media (max-width: 47.99em){ .qiti-page-title{ font-size: 34px; margin: 0.9rem 0 1rem; } }
 
 /* --- tighter tab bar --- */
 .qiti-jumpbar{ padding: 0.5rem 0; margin-bottom: 0; }
@@ -1364,3 +1375,465 @@ a.qiti-prof-link:hover, a.qiti-prof-link:focus-visible{ border-color: rgb(52,46,
   .qiti-prof-venue{ font-size: 15px; }
   .qiti-prof-publist .qiti-equal-note{ font-size: 14.5px; }
 }
+
+
+/* ==========================================================================
+   Header: group wordmark and main navigation (site-wide)
+   ========================================================================== */
+.qiti-wordmark{ display: inline-flex; align-items: center; color: var(--qiti-ink); min-width: 0; flex: 0 1 auto; }
+.qiti-wordmark-abbr{ font-weight: 800; font-size: 24px; line-height: 1; letter-spacing: 0.06em; }
+.qiti-wordmark-name{ font-size: 12.5px; line-height: 1.2; color: #444; margin-left: 0.7rem; padding-left: 0.7rem; border-left: 1px solid rgba(0,0,0,0.25); }
+@media (max-width: 30em){
+  .qiti-wordmark-abbr{ font-size: 21px; }
+  .qiti-wordmark-name{ font-size: 11.5px; margin-left: 0.55rem; padding-left: 0.55rem; }
+}
+.qiti-nav-links .qiti-nav-item{ font-size: 15px; padding-right: 1.05rem; }
+.qiti-nav-links .qiti-nav-item:last-child{ padding-right: 0; }
+.qiti-nav-links .qiti-nav-item:last-child > a{ color: var(--qiti-violet) !important; font-weight: 600; }
+.qiti-nav-social{ display: none !important; }            /* social links stay in the footer */
+@media (min-width: 52em) and (max-width: 63.99em){       /* eight items need a wide screen: hamburger below 1024 px */
+  .qiti-nav-links{ display: none; }
+  .qiti-nav-toggle{ display: inline-flex; }
+}
+
+/* ==========================================================================
+   Homepage (layouts/index.html, words in data/home.yaml)
+   Rhythm: white hero, warm off-white, dark Bloodstone, white, warm, white, tinted strip, warm.
+   ========================================================================== */
+.visually-hidden{ position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+.qiti-home{ --qiti-warm: #f8f6f2; --qiti-tint: #f3f0f6; background: #fff; color: var(--qiti-ink); }
+.qiti-home-wrap{ max-width: var(--qiti-wide); margin: 0 auto; padding: 0 1rem; }
+@media (min-width: 30em){ .qiti-home-wrap{ padding: 0 2rem; } }
+.qiti-home a:focus-visible{ outline: 2px solid var(--qiti-violet); outline-offset: 3px; border-radius: 2px; }
+
+/* type: Inter throughout, hierarchy from size, weight and space */
+.qiti-home-h1{ font-size: 56px; line-height: 1.04; font-weight: 750; letter-spacing: -0.032em; color: var(--qiti-plum); margin: 0 0 1.25rem; text-wrap: balance; }
+.qiti-home-h2{ font-size: 34px; line-height: 1.15; font-weight: 700; letter-spacing: -0.024em; color: var(--qiti-plum); margin: 0; text-wrap: balance; }
+.qiti-home-h2--small{ font-size: 26px; }
+.qiti-home-h3{ font-size: 20px; line-height: 1.3; font-weight: 650; letter-spacing: -0.012em; color: var(--qiti-plum); margin: 0 0 0.45rem; }
+.qiti-home-h3 a{ color: inherit; text-decoration: none; }
+.qiti-home p{ font-size: 16px; line-height: 1.6; color: #444; margin: 0 0 0.8rem; }
+.qiti-home-lede{ font-size: 20px !important; line-height: 1.5 !important; color: #2f2a30 !important; font-weight: 500; max-width: 30em; margin-bottom: 1rem !important; }
+.qiti-home-intro{ font-size: 17px !important; color: #555 !important; max-width: 44em; margin: 0.7rem 0 0 !important; }
+.qiti-home-sechead{ margin-bottom: 2.25rem; }
+.qiti-home-sechead--row{ display: flex; align-items: baseline; justify-content: space-between; gap: 0.5rem 2rem; flex-wrap: wrap; }
+.qiti-home-seclinks{ font-size: 15.5px !important; margin: 0 !important; }
+.qiti-home-seclinks a, .qiti-home-link{ color: var(--qiti-plum); font-weight: 600; text-decoration: none; }
+.qiti-home-seclinks a:hover, .qiti-home-link:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.qiti-home-link{ display: inline-flex; align-items: center; gap: 0.35rem; font-size: 15.5px; }
+.qiti-home-link--big{ font-size: 17px; }
+.qiti-home-link--small{ font-size: 14.5px; }
+.qiti-home-arr{ flex: 0 0 auto; transition: transform .15s; }
+.qiti-home-link:hover .qiti-home-arr{ transform: translateX(2px); }
+.qiti-home-herotext{ font-size: 17px !important; line-height: 1.6 !important; color: #444 !important; max-width: 34em; margin-bottom: 1.5rem !important; }
+.qiti-home-affil{ font-size: 14.5px !important; color: #555 !important; margin-top: 2rem !important; max-width: 36em; line-height: 1.55 !important; }
+.qiti-home-ledby, .qiti-home-affil-line{ display: block; text-wrap: balance; }
+.qiti-home-ledby{ color: #333; font-weight: 600; font-size: 16px; margin-bottom: 0.15rem; }
+.qiti-home-ledby a{ color: var(--qiti-plum); text-decoration: none; }
+.qiti-home-ledby a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+/* images and placeholders */
+.qiti-home-img{ display: block; width: 100%; height: auto; object-fit: cover; border-radius: 4px; background: #ece8ee; }
+.qiti-home-img.is-fit{ object-fit: contain; background: #fff; }
+.qiti-home-ph{ display: flex; align-items: center; justify-content: center; text-align: center; width: 100%; padding: 1rem;
+  border-radius: 4px; border: 1px dashed rgba(52,46,52,0.25); color: #6a5f6c; font-size: 14px; line-height: 1.4;
+  background: repeating-linear-gradient(135deg, #f1edf2 0 12px, #ece7ee 12px 24px); }
+
+/* sections */
+.qiti-home-sec{ padding: 4.5rem 0; }
+.qiti-home-sec--warm{ background: var(--qiti-warm); }
+
+/* hero */
+.qiti-home-hero{ padding: 2.5rem 0 4rem; }
+.qiti-home-hero-grid{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.05fr); gap: 4rem; align-items: center; }
+.qiti-home-hero-media{ margin: 0; }
+.qiti-home-hero-media .qiti-home-img{ border-radius: 6px; background: #000; }
+.qiti-home-hero-media figcaption{ font-size: 13.5px; color: #666; margin-top: 0.6rem; }
+
+/* three research layers */
+.qiti-home-layers{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3rem; }
+.qiti-home-layer{ position: relative; display: flex; flex-direction: column; container-type: inline-size; }
+.qiti-home-layer > :last-child{ margin-top: auto; }
+.qiti-home-layer:not(:last-child)::after{ content: ""; position: absolute; top: calc(100cqw * 10 / 32); right: -2.1rem; width: 1.2rem; height: 1px; background: rgba(52,46,52,0.35); }   /* level with the middle of the image */
+.qiti-home-layer .qiti-home-h3{ margin-top: 1.15rem; }
+.qiti-home-layerlink{ color: inherit; text-decoration: none; }
+.qiti-home-layerlink:hover{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.qiti-home-layer > p{ color: #555; }
+
+/* our processors: one dark section; Bloodstone 55:45 at full width, Beryl a smaller companion below */
+.qiti-home-procs{ background: var(--qiti-deep); color: #fff; padding: 4.5rem 0 4.5rem; }
+.qiti-home-procs-head{ display: flex; align-items: flex-end; justify-content: space-between; gap: 1rem 3rem; flex-wrap: wrap; margin-bottom: 2.5rem; }
+.qiti-home-procs .qiti-home-h2{ color: #fff; }
+.qiti-home-procs .qiti-home-intro{ color: #ddd4e2 !important; }
+.qiti-home-procs a:focus-visible{ outline-color: #c3b8f4; }
+.qiti-home-proc-title{ font-size: 44px; line-height: 1.08; font-weight: 750; letter-spacing: -0.03em; color: #fff; margin: 0; }
+.qiti-home-proc-title--small{ font-size: 32px; }
+.qiti-home-proc-sub{ font-size: 17px !important; font-weight: 600; color: #c3b8f4 !important; margin: 0.4rem 0 1rem !important; }
+.qiti-home-flagship{ display: grid; grid-template-columns: minmax(0,55fr) minmax(0,45fr); background: #221b27; min-height: 30rem; }
+.qiti-home-flagship-media{ position: relative; min-height: 22rem; }
+.qiti-home-flagship-media .qiti-home-img, .qiti-home-flagship-media .qiti-home-ph{ position: absolute; inset: 0; width: 100%; height: 100%; border-radius: 0; }
+.qiti-home-flagship-panel{ align-self: center; padding: 3.5rem clamp(2rem, 5vw, 5rem); max-width: 40rem; }
+.qiti-home-kicker{ font-size: 13.5px !important; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; color: #c3b8f4 !important; margin: 0 0 0.6rem !important; }
+.qiti-home-flagship-text{ font-size: 18px !important; line-height: 1.6 !important; color: #ece6ef !important; margin-bottom: 1.5rem !important; }
+.qiti-home-fact{ display: flex; align-items: baseline; gap: 0.75rem; margin: 0 0 1.75rem !important; padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.18); border-bottom: 1px solid rgba(255,255,255,0.18); }
+.qiti-home-fact-fig{ font-size: 52px; line-height: 1; font-weight: 750; letter-spacing: -0.03em; color: #fff; flex: 0 0 auto; }
+.qiti-home-fact-label{ font-size: 17px; line-height: 1.35; font-weight: 600; color: #ece6ef; }
+.qiti-home-link--light{ color: #fff !important; }
+.qiti-home-companion{ display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap: 3rem; align-items: center; margin-top: 3rem; padding-top: 3rem; border-top: 1px solid rgba(255,255,255,0.14); }
+.qiti-home-companion-body{ font-size: 17px !important; line-height: 1.6 !important; color: #ece6ef !important; max-width: 34em; margin-bottom: 1.4rem !important; }
+.qiti-home-companion-media .qiti-home-img, .qiti-home-companion-media .qiti-home-ph{ border-radius: 6px; }
+
+/* highlights: editorial, figures shown whole in a quiet frame; the whole item opens the paper */
+.qiti-home-highlights{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 3rem; }
+.qiti-home-hl{ position: relative; display: flex; flex-direction: column; }
+.qiti-home-hl-fig{ position: relative; aspect-ratio: 16 / 10; border: 1px solid rgba(0,0,0,0.07); border-radius: 6px; background: #fff; margin-bottom: 1.4rem; transition: border-color .15s, box-shadow .15s; }
+.qiti-home-hl-fig .qiti-home-img, .qiti-home-hl-fig .qiti-home-ph{ position: absolute; inset: 0.75rem; width: calc(100% - 1.5rem); height: calc(100% - 1.5rem); aspect-ratio: auto !important; border-radius: 2px; border: 0; }
+.qiti-home-more--end{ margin-top: auto !important; padding-top: 0.4rem; }
+.qiti-home-zoom{ position: absolute; z-index: 2; right: 0.6rem; bottom: -18px; display: inline-flex; align-items: center; justify-content: center; width: 36px; height: 36px; border-radius: 50%;
+  background: #fff; border: 1px solid rgba(52,46,52,0.28); color: var(--qiti-plum) !important; box-shadow: 0 1px 3px rgba(0,0,0,0.08); }
+.qiti-home-zoom::before{ content: ""; position: absolute; inset: -4px; }   /* a 44px touch target */
+.qiti-home-zoom:hover{ border-color: var(--qiti-plum); }
+.qiti-zoom{ border: 0; border-radius: 8px; padding: 1rem 1.25rem 1.25rem; width: min(68rem, calc(100vw - 2rem)); max-height: calc(100vh - 2rem); background: #fff; color: var(--qiti-ink); }
+.qiti-zoom::backdrop{ background: rgba(30,24,34,0.72); }
+.qiti-zoom-bar{ display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+.qiti-zoom-title{ font-size: 17px !important; font-weight: 650; color: var(--qiti-plum) !important; margin: 0.35rem 0 0 !important; }
+.qiti-zoom-close{ flex: 0 0 auto; font: inherit; font-size: 15px; font-weight: 600; color: var(--qiti-plum); background: #fff; border: 1px solid rgba(52,46,52,0.25); border-radius: 999px; padding: 0.45rem 1rem; min-height: 44px; cursor: pointer; }
+.qiti-zoom-close:hover{ border-color: var(--qiti-plum); }
+.qiti-zoom-img{ display: block; width: 100%; height: auto; max-height: calc(100vh - 11rem); object-fit: contain; margin-bottom: 0.9rem; }
+.qiti-zoom button:focus-visible, .qiti-zoom a:focus-visible{ outline: 2px solid var(--qiti-violet); outline-offset: 3px; }
+.qiti-home-status{ font-size: 13.5px !important; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase; color: #777 !important; margin: 0 0 0.4rem !important; }
+.qiti-home-hl .qiti-home-h3{ font-size: 21px; }
+.qiti-home-cardlink::after{ content: ""; position: absolute; inset: 0; z-index: 1; }
+.qiti-home-more{ color: var(--qiti-plum) !important; font-weight: 600; font-size: 15px !important; display: flex; align-items: center; gap: 0.35rem; margin: 0.4rem 0 0 !important; }
+.qiti-home-hl:hover .qiti-home-hl-fig{ border-color: rgba(52,46,52,0.3); box-shadow: 0 6px 18px rgba(0,0,0,0.06); }
+.qiti-home-hl:hover .qiti-home-cardlink, .qiti-home-card:hover .qiti-home-cardlink{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.qiti-home-hl:hover .qiti-home-arr, .qiti-home-card:hover .qiti-home-arr{ transform: translateX(2px); }
+
+/* research timeline: a year row (always visible) above a carousel of stories, one at a time */
+.qiti-tl-years ol{ list-style: none; margin: 0 0 1.75rem; padding: 0; display: flex; position: relative; overflow-x: auto; scrollbar-width: none; }
+.qiti-tl-years ol::-webkit-scrollbar{ display: none; }
+.qiti-tl-years ol::before{ content: ""; position: absolute; left: 0; right: 0; top: 9px; height: 2px; background: rgba(52,46,52,0.18); }
+.qiti-tl-years li{ flex: 1 0 9.5rem; min-width: 0; position: relative; }
+.qiti-tl-year{ display: block; padding: 1.9rem 1rem 0.4rem 0; color: #555; text-decoration: none; border-radius: 4px; }
+.qiti-tl-dot{ position: absolute; top: 0; left: 0; width: 20px; height: 20px; border-radius: 50%; background: var(--qiti-warm); border: 2px solid rgba(52,46,52,0.45); }
+.qiti-tl-yr{ display: block; font-size: 26px; line-height: 1.1; font-weight: 750; letter-spacing: -0.02em; color: #6a5f6c; }
+.qiti-tl-ytitle{ display: block; font-size: 14.5px; line-height: 1.35; margin-top: 0.25rem; }
+.qiti-tl-year:hover .qiti-tl-yr{ color: var(--qiti-plum); }
+.qiti-tl-year[aria-current] .qiti-tl-dot{ background: var(--qiti-violet); border-color: var(--qiti-violet); box-shadow: 0 0 0 5px rgba(107,91,210,0.18); }
+.qiti-tl-year[aria-current] .qiti-tl-yr{ color: var(--qiti-plum); }
+.qiti-tl-year[aria-current] .qiti-tl-ytitle{ color: #333; font-weight: 600; }
+.qiti-tl-view{ display: flex; overflow-x: auto; scroll-snap-type: x mandatory; scroll-behavior: smooth; overscroll-behavior-x: contain; gap: 1.5rem; border-radius: 6px; scrollbar-width: thin; }
+.qiti-tl.is-ready .qiti-tl-view{ scrollbar-width: none; gap: 0; }
+.qiti-tl.is-ready .qiti-tl-view::-webkit-scrollbar{ display: none; }
+.qiti-tl-view:focus-visible{ outline: 2px solid var(--qiti-violet); outline-offset: 4px; }
+.qiti-tl-slide{ flex: 0 0 100%; min-width: 0; scroll-snap-align: start; display: grid; grid-template-columns: minmax(0,1.15fr) minmax(0,1fr); gap: 2.5rem; align-items: center; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; padding: 1.25rem; }
+.qiti-tl-media .qiti-home-img, .qiti-tl-media .qiti-home-ph{ border-radius: 4px; }
+.qiti-tl-media.is-fig{ position: relative; aspect-ratio: 16 / 10; background: #fff; }
+.qiti-tl-media.is-fig .qiti-home-img{ position: absolute; inset: 0; width: 100%; height: 100%; aspect-ratio: auto !important; background: #fff; }
+.qiti-tl-body{ padding: 0.5rem 1.5rem 0.5rem 0; }
+.qiti-tl-meta{ font-size: 14px !important; font-weight: 600; color: var(--qiti-violet) !important; margin: 0 0 0.5rem !important; }
+.qiti-tl-review{ display: inline-block; font-size: 13px !important; font-weight: 600; color: #7a4b00 !important; background: #fff3d6; border: 1px solid #f0d79a; border-radius: 999px; padding: 0.15rem 0.7rem; margin: 0 0 0.7rem !important; }
+.qiti-tl-slide.is-review{ border-style: dashed; border-color: #d9b860; }
+.qiti-tl-body .qiti-home-h3{ font-size: 24px; }
+.qiti-tl-body > p:not([class]){ font-size: 17px !important; color: #444 !important; }
+.qiti-tl-controls{ display: none; }
+.qiti-tl.is-ready .qiti-tl-controls{ display: flex; align-items: center; justify-content: flex-end; gap: 0.75rem; margin-top: 1rem; }
+.qiti-tl-status{ font-size: 15px !important; color: #555 !important; margin: 0 !important; min-width: 10.5em; text-align: center; }
+.qiti-tl-btn{ display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; border-radius: 50%; background: #fff; border: 1px solid rgba(52,46,52,0.3); color: var(--qiti-plum); cursor: pointer; }
+.qiti-tl-btn:hover:not(:disabled){ border-color: var(--qiti-plum); }
+.qiti-tl-btn:disabled{ opacity: 0.35; cursor: default; }
+.qiti-tl-btn:focus-visible, .qiti-tl-year:focus-visible{ outline: 2px solid var(--qiti-violet); outline-offset: 3px; }
+
+/* beyond the laboratory: two cards, as on the Members and Publications pages */
+.qiti-home-pair{ display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 2rem; }
+.qiti-home-card{ position: relative; background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; overflow: hidden;
+  transition: box-shadow .15s, border-color .15s, transform .15s; }
+.qiti-home-card .qiti-home-img, .qiti-home-card .qiti-home-ph{ border-radius: 0; border-width: 0 0 1px; }
+.qiti-home-card-body{ padding: 1.25rem 1.4rem 1.4rem; }
+.qiti-home-card .qiti-home-h3{ font-size: 21px; }
+.qiti-home-impact{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.25rem; align-items: stretch; }
+.qiti-home-impact-head{ padding-top: 0.25rem; }
+.qiti-home-impact-head .qiti-home-intro{ margin-top: 1rem !important; }
+.qiti-home-impact .qiti-home-card{ display: flex; flex-direction: column; }
+.qiti-home-impact .qiti-home-card-body{ display: flex; flex-direction: column; flex: 1 1 auto; }
+.qiti-home-impact .qiti-home-more{ margin-top: auto !important; padding-top: 0.5rem; }
+.qiti-home-card:hover{ border-color: rgba(52,46,52,0.35); box-shadow: 0 6px 18px rgba(0,0,0,0.07); transform: translateY(-1px); }
+
+/* learn: a slim tinted strip */
+.qiti-home-learn{ background: var(--qiti-tint); padding: 2.75rem 0; }
+.qiti-home-learn-grid{ display: grid; grid-template-columns: minmax(0,18rem) minmax(0,1fr); gap: 2.5rem; align-items: center; }
+.qiti-home-learn .qiti-home-h2{ margin-bottom: 0.6rem; }
+.qiti-home-learn p{ max-width: 42em; }
+
+/* people, the PI, and the latest news */
+.qiti-home-people{ display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,1fr); gap: 3.5rem; align-items: center; }
+.qiti-home-people-text .qiti-home-h2{ margin-bottom: 0.9rem; }
+.qiti-home-people-text > p{ font-size: 17px !important; }
+.qiti-home-pi{ display: flex; gap: 1.1rem; align-items: flex-start; margin-top: 1.6rem; padding: 1.1rem 1.25rem; background: #fff; border: 1px solid rgba(0,0,0,0.1); border-radius: 6px; }
+.qiti-home-pi-photo{ width: 84px; height: 84px; border-radius: 50%; object-fit: cover; flex: 0 0 auto; }
+.qiti-home-pi-text{ min-width: 0; }
+.qiti-home-pi p{ margin: 0 !important; }
+.qiti-home-pi .qiti-home-pi-kicker{ font-size: 12.5px !important; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #666 !important; }
+.qiti-home-pi .qiti-home-pi-name{ font-size: 18px !important; font-weight: 700; margin-top: 0.15rem !important; }
+.qiti-home-pi .qiti-home-pi-name a{ color: var(--qiti-plum); text-decoration: none; }
+.qiti-home-pi .qiti-home-pi-name a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.qiti-home-pi .qiti-home-pi-role, .qiti-home-pi .qiti-home-pi-blurb{ font-size: 15px !important; color: #555 !important; line-height: 1.5 !important; margin-top: 0.2rem !important; }
+.qiti-home-pi .qiti-home-pi-blurb{ margin-top: 0.5rem !important; }
+.qiti-home-pi .qiti-home-pi-links{ font-size: 15px !important; margin-top: 0.55rem !important; }
+.qiti-home-pi-links a{ color: var(--qiti-plum); font-weight: 600; text-decoration: none; }
+.qiti-home-pi-links a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.qiti-home-news{ margin-top: 3.5rem; }
+.qiti-home-news-head{ display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; border-top: 1px solid rgba(52,46,52,0.16); padding-top: 1.5rem; margin-bottom: 1rem; }
+.qiti-home-h4{ font-size: 13.5px; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; color: #666; margin: 0; }
+.qiti-home-news ul{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem; }
+.qiti-home-news time{ display: block; font-size: 14px; color: #666; margin-bottom: 0.25rem; }
+.qiti-home-news li a{ color: var(--qiti-plum); font-weight: 600; font-size: 16px; line-height: 1.4; text-decoration: none; }
+.qiti-home-news li a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+
+@media (prefers-reduced-motion: reduce){
+  .qiti-home-card, .qiti-home-hl-fig, .qiti-home-arr{ transition: none; }
+  .qiti-tl-view{ scroll-behavior: auto; }
+  .qiti-home-card:hover{ transform: none; }
+}
+
+/* laptops */
+@media (max-width: 71.99em){
+  .qiti-home-h1{ font-size: 50px; }
+  .qiti-home-hero-grid{ gap: 2.75rem; }
+  .qiti-home-layers, .qiti-home-highlights{ gap: 2.25rem; }
+  .qiti-home-layer:not(:last-child)::after{ right: -1.7rem; width: 1rem; }
+  .qiti-home-proc-title{ font-size: 40px; }
+}
+/* tablets */
+@media (max-width: 60em){
+  .qiti-home-sec{ padding: 3.5rem 0; }
+  .qiti-home-hero-grid{ grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .qiti-home .qiti-home-hero{ padding-top: 2rem; }
+  .qiti-home-h1{ font-size: 46px; }
+  .qiti-home-h2{ font-size: 30px; }
+  .qiti-home-flagship{ grid-template-columns: minmax(0,1fr); min-height: 0; }
+  .qiti-home-flagship-media{ min-height: 0; aspect-ratio: 16 / 9; }
+  .qiti-home-flagship-panel{ max-width: none; padding: 2.5rem 2rem 2.75rem; }
+  .qiti-home-procs{ padding: 3.5rem 0; }
+  .qiti-home-companion{ grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .qiti-home-companion-media{ order: -1; }
+  .qiti-tl-slide{ grid-template-columns: minmax(0,1fr); gap: 1.25rem; padding: 1rem; align-items: start; }
+  .qiti-tl-body{ padding: 0 0.25rem 0.25rem; }
+  .qiti-tl-ytitle{ display: none; }
+  .qiti-tl-years li{ flex: 1 0 5.5rem; }
+  .qiti-home-people{ grid-template-columns: minmax(0,1fr); gap: 2rem; }
+  .qiti-home-impact{ grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.75rem; }
+  .qiti-home-impact-head{ grid-column: 1 / -1; padding-top: 0; }
+}
+/* phones */
+@media (max-width: 47.99em){
+  .qiti-home-layers, .qiti-home-highlights, .qiti-home-pair, .qiti-home-impact, .qiti-home-news ul{ grid-template-columns: minmax(0,1fr); }
+  .qiti-home-layers{ gap: 2.75rem; }
+  .qiti-home-layer:not(:last-child)::after{ top: auto; bottom: -1.75rem; right: auto; left: 0; width: 1px; height: 1rem; }
+  .qiti-home-highlights{ gap: 2.75rem; }
+  .qiti-home-pair{ gap: 1.5rem; }
+  .qiti-home-news ul{ gap: 1.1rem; }
+  .qiti-home-learn-grid{ grid-template-columns: minmax(0,1fr); gap: 1.25rem; }
+  .qiti-home-learn-media{ max-width: 22rem; }
+  .qiti-tl.is-ready .qiti-tl-controls{ justify-content: center; }
+  .qiti-tl-slide{ align-content: start; }
+  .qiti-tl-yr{ font-size: 20px; }
+  .qiti-tl-years li{ flex: 1 0 4.1rem; }
+  .qiti-tl-body .qiti-home-h3{ font-size: 21px; }
+}
+@media (max-width: 30em){
+  .qiti-home .qiti-home-hero{ padding: 1.5rem 0 2.75rem; }
+  .qiti-home-sec{ padding: 2.75rem 0; }
+  .qiti-home-h1{ font-size: 38px; }
+  .qiti-home-h2{ font-size: 27px; }
+  .qiti-home-h2--small{ font-size: 23px; }
+  .qiti-home-lede{ font-size: 17.5px !important; }
+  .qiti-home-intro, .qiti-home-people-text > p{ font-size: 16.5px !important; }
+  .qiti-home-flagship-panel{ padding: 2rem 1rem 2.25rem; }
+  .qiti-home-proc-title{ font-size: 34px; }
+  .qiti-home-proc-title--small{ font-size: 28px; }
+  .qiti-home-fact-fig{ font-size: 44px; }
+  .qiti-home-procs{ padding: 2.75rem 0; }
+  .qiti-home-flagship-text{ font-size: 17.5px !important; }
+  .qiti-home-sechead{ margin-bottom: 1.6rem; }
+  .qiti-home-pi-photo{ width: 64px; height: 64px; }
+}
+
+/* ==========================================================================
+   Processors landing page (layouts/processors/list.html); uses the homepage type and links
+   ========================================================================== */
+.qiti-procs-intro{ padding: 2.5rem 0 2rem; }
+.qiti-procs-h1{ font-size: 46px; margin-bottom: 0.9rem; }
+.qiti-procs-lede{ max-width: 40em; margin-bottom: 0 !important; }
+.qiti-procs-portfolio{ padding: 0.5rem 0 4rem; }
+.qiti-procs-grid{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2.5rem; }
+.qiti-proc{ display: flex; flex-direction: column; min-width: 0; }
+.qiti-proc-media{ position: relative; display: block; margin-bottom: 1.1rem; }
+.qiti-proc-media .qiti-home-img{ border-radius: 6px; }
+.qiti-proc-badge{ position: absolute; left: 0.75rem; top: 0.75rem; font-size: 12.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase;
+  color: #fff; background: rgba(43,34,48,0.88); padding: 0.3rem 0.65rem; border-radius: 999px; }
+.qiti-proc-title{ font-size: 30px; line-height: 1.1; font-weight: 750; letter-spacing: -0.025em; margin: 0; }
+.qiti-proc-title a{ color: var(--qiti-plum); text-decoration: none; }
+.qiti-proc-title a:hover{ text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 4px; }
+.qiti-proc-sub{ font-size: 16.5px !important; font-weight: 600; color: var(--qiti-violet) !important; margin: 0.35rem 0 0.9rem !important; }
+.qiti-proc-text p{ color: #444; }
+.qiti-proc-more{ margin-top: auto; padding-top: 0.6rem; align-self: flex-start; }
+@media (min-width: 60.01em){   /* desktop: titles, subtitles, text and links line up across the three columns */
+  .qiti-procs-grid{ grid-template-rows: repeat(5, auto); row-gap: 0; }
+  .qiti-proc{ display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .qiti-proc-more{ align-self: end; }
+}
+/* comparison */
+.qiti-cmp-wrap{ overflow-x: auto; }
+.qiti-cmp{ width: 100%; border-collapse: collapse; table-layout: fixed; background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; font-size: 16px; line-height: 1.5; }
+.qiti-cmp th, .qiti-cmp td{ text-align: left; vertical-align: top; padding: 0.9rem 1.1rem; border-bottom: 1px solid rgba(52,46,52,0.1); }
+.qiti-cmp tbody tr:last-child > *{ border-bottom: 0; }
+.qiti-cmp thead th{ font-size: 18px; font-weight: 700; border-bottom: 2px solid rgba(52,46,52,0.18); }
+.qiti-cmp thead th:first-child, .qiti-cmp tbody th{ width: 22%; }
+.qiti-cmp thead a, .qiti-cmp-card h3 a{ color: var(--qiti-plum); text-decoration: none; }
+.qiti-cmp thead a:hover, .qiti-cmp-card h3 a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.qiti-cmp tbody th{ font-weight: 600; color: #333; font-size: 15px; }
+.qiti-cmp td{ color: #444; }
+.qiti-cmp-tag{ display: inline-block; font-size: 11.5px; font-weight: 600; letter-spacing: 0.06em; text-transform: uppercase; color: var(--qiti-violet); border: 1px solid rgba(107,91,210,0.35); border-radius: 999px; padding: 0 0.45rem; margin-left: 0.25rem; vertical-align: 1px; }
+.qiti-cmp-note{ font-size: 14.5px !important; color: #555 !important; margin: 1rem 0 0 !important; max-width: 50em; }
+.qiti-cmp-stack{ display: none; }
+.qiti-cmp-card{ background: #fff; border: 1px solid rgba(0,0,0,0.08); border-radius: 6px; padding: 1rem 1.1rem; }
+.qiti-cmp-card + .qiti-cmp-card{ margin-top: 1rem; }
+.qiti-cmp-card dl{ margin: 0.3rem 0 0; }
+.qiti-cmp-card dl > div{ padding: 0.55rem 0; border-top: 1px solid rgba(52,46,52,0.1); }
+.qiti-cmp-card dt{ font-size: 14px; font-weight: 600; color: #555; }
+.qiti-cmp-card dd{ margin: 0.1rem 0 0; font-size: 16px; color: #333; line-height: 1.45; }
+.qiti-procs-page a:focus-visible{ outline: 2px solid var(--qiti-violet); outline-offset: 3px; }
+@media (max-width: 60em){
+  .qiti-procs-h1{ font-size: 40px; }
+}
+@media (min-width: 48em) and (max-width: 60em){   /* tablets: one processor per row, photo beside the text */
+  .qiti-procs-grid{ grid-template-columns: minmax(0,1fr); gap: 2.5rem; }
+  .qiti-proc{ display: grid; grid-template-columns: minmax(0,0.85fr) minmax(0,1fr); column-gap: 2rem; align-content: start; }
+  .qiti-proc-media{ grid-row: 1 / span 5; margin: 0; }
+  .qiti-proc-more{ margin-top: 0.4rem; }
+}
+@media (max-width: 47.99em){
+  .qiti-procs-grid{ grid-template-columns: minmax(0,1fr); gap: 2.75rem; }
+  .qiti-procs-intro{ padding: 1.75rem 0 1.5rem; }
+  .qiti-procs-h1{ font-size: 34px; }
+  .qiti-proc-title{ font-size: 27px; }
+  .qiti-cmp-wrap{ display: none; }
+  .qiti-cmp-stack{ display: block; }
+}
+
+/* ==========================================================================
+   Shared page top (all pages): one gap between the fixed header and the first content,
+   and one page-title style, so landing pages and content pages start the same way.
+   ========================================================================== */
+:root{ --qiti-page-top: 28px; }
+@media (max-width: 47.99em){ :root{ --qiti-page-top: 20px; } }
+.qiti-pagehead{ padding: var(--qiti-page-top) 0 2.25rem; background: #fff; }
+.qiti-pagehead-h1{ font-size: 46px; margin-bottom: 0.9rem; }
+.qiti-pagehead-lede{ max-width: 40em; margin-bottom: 0.9rem !important; }
+.qiti-pagehead--plain{ padding-bottom: 0.5rem; }             /* title only, content follows */
+.qiti-pagehead--plain .qiti-pagehead-h1{ margin-bottom: 0; }
+/* the homepage hero and the Processors intro use the same gap */
+.qiti-home .qiti-home-hero, .qiti-procs-intro{ padding-top: var(--qiti-page-top) !important; }
+/* pages from the older templates: no padding stacked on the outer article and its first row */
+main > article:first-child{ padding-top: var(--qiti-page-top) !important; }
+main > article:first-child > .mw8 > .pt2:first-child{ padding-top: 0 !important; }
+main > article:first-child .qiti-page-title{ margin-top: 0 !important; }
+.qiti-pagehead + article, .qiti-pagehead + main > article:first-child{ padding-top: 0.5rem !important; }
+.qiti-backlink{ font-size: 15px !important; margin: 0 0 1.1rem !important; }
+.qiti-backlink a{ color: #555; text-decoration: none; }
+.qiti-backlink a:hover{ color: var(--qiti-plum); text-decoration: underline; text-underline-offset: 3px; }
+@media (max-width: 60em){ .qiti-pagehead-h1{ font-size: 40px; } }
+@media (max-width: 47.99em){ .qiti-pagehead{ padding-bottom: 1.6rem; } .qiti-pagehead-h1{ font-size: 34px; } }
+
+/* inner pages from the older templates share the homepage's white ground */
+main > article[style*="250,248,250"], main > article[style*="250, 248, 250"], main > article[style*="faf8fa"]{ background-color: #fff !important; }
+.qiti-deflist-body{ padding-top: 0.25rem; padding-bottom: 3rem; }
+.qiti-longdoc > :first-child > :first-child{ margin-top: 0; }
+.qiti-deflist-body .measure, .qiti-deflist-body .f5{ max-width: none; font-size: inherit; }
+.qiti-pubs-hl{ margin: -0.35rem 0 1.1rem !important; font-size: 15px; }
+.qiti-pubs-hl a{ color: #555; text-decoration: none; }
+.qiti-pubs-hl a:hover{ color: var(--qiti-plum); text-decoration: underline; text-underline-offset: 3px; }
+
+/* ==========================================================================
+   Research page (layouts/research/list.html) and research direction pages (single.html)
+   ========================================================================== */
+.qiti-home-link--inline{ display: inline; }
+.qiti-home-link--inline .qiti-home-arr{ display: inline-block; vertical-align: -1px; margin-left: 0.2rem; }
+.qiti-research-text{ max-width: 40em; margin-bottom: 1rem !important; }
+.qiti-dir-grid{ display: grid; grid-template-columns: repeat(3, minmax(0,1fr)); gap: 2rem; }
+.qiti-dir-card{ display: flex; flex-direction: column; }
+.qiti-dir-body{ display: flex; flex-direction: column; flex: 1 1 auto; }
+@media (min-width: 60.01em){   /* desktop: each card's image, title, question, text and link sit on shared rows */
+  .qiti-dir-grid{ grid-template-rows: repeat(5, auto); row-gap: 0; }
+  .qiti-dir-card{ display: grid; grid-row: span 5; grid-template-rows: subgrid; }
+  .qiti-dir-body{ display: contents; }
+  .qiti-dir-body > *{ padding-left: 1.4rem; padding-right: 1.4rem; }
+  .qiti-dir-title{ padding-top: 1.25rem; margin-bottom: 0.45rem !important; }
+  .qiti-dir-more{ padding-bottom: 1.4rem; align-self: end; }
+}
+.qiti-dir-title{ font-size: 22px !important; }
+.qiti-dir-question{ font-size: 16.5px !important; font-weight: 600; color: var(--qiti-violet) !important; line-height: 1.45 !important; }
+.qiti-dir-more{ margin-top: auto !important; padding-top: 0.5rem; }
+.qiti-method-list{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(4, minmax(0,1fr)); gap: 1.75rem; }
+.qiti-method{ border-top: 2px solid rgba(107,91,210,0.35); padding-top: 0.9rem; display: flex; flex-direction: column; }
+.qiti-method-title{ font-size: 17px; line-height: 1.3; font-weight: 650; color: var(--qiti-plum); margin: 0 0 0.4rem; }
+.qiti-method-title a{ color: inherit; text-decoration: none; }
+.qiti-method-title a:hover{ text-decoration: underline; text-underline-offset: 3px; }
+.qiti-method p{ font-size: 15px !important; color: #555 !important; line-height: 1.55 !important; }
+.qiti-method .qiti-home-link{ margin-top: auto; }
+.qiti-explore{ background: var(--qiti-tint); padding: 2.5rem 0; }
+.qiti-explore .qiti-home-h4{ margin-bottom: 1rem; }
+.qiti-explore-list{ list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 1.25rem 2.5rem; }
+.qiti-explore-list a{ display: block; text-decoration: none; }
+.qiti-explore-title{ display: inline-flex; align-items: center; gap: 0.35rem; font-size: 18px; font-weight: 650; color: var(--qiti-plum); }
+.qiti-explore-text{ display: block; font-size: 15.5px; color: #555; margin-top: 0.2rem; line-height: 1.5; }
+.qiti-explore-list a:hover .qiti-explore-title{ text-decoration: underline; text-underline-offset: 3px; }
+/* direction pages */
+.qiti-rs-head{ padding-bottom: 2.5rem; border-bottom: 1px solid rgba(52,46,52,0.1); }
+.qiti-rs-hero{ display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,0.9fr); gap: 3rem; align-items: center; }
+.qiti-rs-hero.is-textonly{ grid-template-columns: minmax(0,1fr); }
+.qiti-rs-question{ font-size: 21px !important; max-width: 32em; }
+.qiti-rs-summary{ max-width: 38em; margin-bottom: 0 !important; }
+.qiti-rs-hero-media{ margin: 0; }
+.qiti-rs-hero-media figcaption{ font-size: 13.5px; color: #666; margin-top: 0.5rem; }
+/* long-form text: a readable column, left-aligned with the page */
+.qiti-longdoc{ max-width: 44rem; padding: 2.5rem 0 1rem; font-size: 17px; line-height: 1.7; color: #333; }
+.qiti-longdoc > :first-child{ margin-top: 0; }
+.qiti-longdoc p, .qiti-longdoc li{ font-size: 17px !important; line-height: 1.7 !important; color: #333 !important; }
+.qiti-longdoc h2{ font-size: 28px; line-height: 1.2; font-weight: 700; letter-spacing: -0.02em; color: var(--qiti-plum); margin: 2.5rem 0 0.8rem; }
+.qiti-longdoc h3{ font-size: 21px; line-height: 1.3; font-weight: 650; color: var(--qiti-plum); margin: 2rem 0 0.6rem; }
+.qiti-longdoc h4{ font-size: 17px; font-weight: 650; color: var(--qiti-plum); margin: 1.5rem 0 0.4rem; }
+.qiti-longdoc a{ color: var(--qiti-plum); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 3px; }
+.qiti-longdoc figure, .qiti-longdoc .fig{ margin: 2rem 0; }
+.qiti-longdoc img{ max-width: 100%; height: auto; border-radius: 4px; }
+.qiti-longdoc figcaption{ font-size: 14.5px; line-height: 1.5; color: #555; margin-top: 0.6rem; }
+.qiti-longdoc mjx-container[display="true"]{ overflow-x: auto; overflow-y: hidden; padding: 0.25rem 0; }
+.qiti-longdoc blockquote{ margin: 1.5rem 0; padding-left: 1rem; border-left: 3px solid rgba(107,91,210,0.4); color: #444; }
+.qiti-longdoc ol, .qiti-longdoc ul{ padding-left: 1.3rem; }
+.qiti-rs-pubs{ padding: 2.5rem 0 4rem; }
+.qiti-rs-pubs.is-first{ padding-top: 2.25rem; }
+.qiti-rs-pubs .qiti-home-h2{ margin-bottom: 1.25rem; }
+.qiti-rs-publist{ max-width: 52rem; }
+.qiti-rs-allpubs{ margin-top: 1.25rem !important; }
+@media (max-width: 60em){
+  .qiti-dir-grid{ grid-template-columns: minmax(0,1fr); gap: 1.5rem; }
+  .qiti-dir-card{ display: grid; grid-template-columns: minmax(0,0.8fr) minmax(0,1fr); align-items: start; }
+  .qiti-dir-card .qiti-home-img, .qiti-dir-card .qiti-home-ph{ margin: 1rem 0 1rem 1rem; width: calc(100% - 1rem); border-radius: 4px; border-width: 1px; }   /* keeps its 16:10 shape */
+  .qiti-method-list{ grid-template-columns: repeat(2, minmax(0,1fr)); }
+  .qiti-rs-hero{ grid-template-columns: minmax(0,1fr); gap: 1.75rem; }
+  .qiti-rs-hero-media{ max-width: 34rem; }
+}
+@media (max-width: 47.99em){
+  .qiti-dir-card{ display: flex; }
+  .qiti-dir-card .qiti-home-img, .qiti-dir-card .qiti-home-ph{ margin: 0; width: 100%; border-radius: 0; border-width: 0 0 1px; }
+  .qiti-method-list, .qiti-explore-list{ grid-template-columns: minmax(0,1fr); gap: 1.4rem; }
+  .qiti-rs-question{ font-size: 18.5px !important; }
+  .qiti-longdoc{ padding-top: 1.75rem; }
+  .qiti-longdoc h2{ font-size: 24px; }
+}
+
+/* ==========================================================================
+   Site-wide content width: wider than Tachyons' mw8 (64rem) on large screens
+   ========================================================================== */
+.mw8{ max-width: var(--qiti-wide) !important; }

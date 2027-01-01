@@ -1,102 +1,88 @@
-{{/* layouts/research/list.html */}}
+{{/* layouts/research/list.html: the Research page.
+     All words are in content/research/_index.md and in one file per direction or method
+     (research_kind: "direction" or "method"); see the comments in _index.md. */}}
+{{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
+
 {{ define "main" }}
+{{ $arrow := `<svg class="qiti-home-arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` | safeHTML }}
+{{ $all := .RegularPagesRecursive }}
+{{ $directions := (where $all "Params.research_kind" "direction").ByWeight }}
+{{ $methods := (where $all "Params.research_kind" "method").ByWeight }}
 
-{{ $topicPages := where .Pages "Kind" "page" }}
-{{ $topicPages = sort $topicPages "Weight" "asc" }}
+<div class="qiti-home qiti-research-page">
 
-<article class="qiti-flat dark-gray pv3 ph0 mh2 center" style="background-color: rgb(250,248,250)">
-  <div class="center mw8 ph3 ph4-ns">
+  {{/* ===== Introduction ===== */}}
+  <section class="qiti-pagehead" aria-labelledby="research-title">
+    <div class="qiti-home-wrap">
+      <h1 id="research-title" class="qiti-home-h1 qiti-pagehead-h1">{{ .Title }}</h1>
+      {{ with .Params.lede }}<p class="qiti-home-lede qiti-pagehead-lede">{{ . }}</p>{{ end }}
+      {{ with .Params.text }}<p class="qiti-home-herotext qiti-research-text">{{ . }}</p>{{ end }}
+      {{ with .Params.background }}<a class="qiti-home-link qiti-home-link--inline" href="{{ .url | relURL }}">{{ .label }} {{ $arrow }}</a>{{ end }}
+      {{ with .Content }}<div class="qiti-research-body">{{ . }}</div>{{ end }}
+    </div>
+  </section>
 
-    {{ if .Content }}
-      <section class="pb3">
-        <div class="ba b--black-10 bg-white pa3">
-          <div class="lh-copy f5 dark-gray">
-            {{ .Content }}
-          </div>
-        </div>
-      </section>
-    {{ end }}
-
-    <section class="pb4">
-      <div class="flex flex-wrap nl2 nr2 items-stretch">
-        {{ range $topicPages }}
-
-          {{/* Resolve hero image for the card (same idea as processors: fixed media box) */}}
-          {{ $showImg := false }}
-          {{ $imgURL := "" }}
-
-          {{/* 1) hero_image in /static */}}
-          {{ if .Params.hero_image }}
-            {{ if (fileExists (printf "%s%s" "static/" .Params.hero_image)) }}
-              {{ $showImg = true }}
-              {{ $imgURL = .Params.hero_image | relURL }}
-            {{ end }}
-          {{ end }}
-
-          {{/* 2) image in /static */}}
-          {{ if and (not $showImg) .Params.image }}
-            {{ if (fileExists (printf "%s%s" "static/" .Params.image)) }}
-              {{ $showImg = true }}
-              {{ $imgURL = .Params.image | relURL }}
-            {{ end }}
-          {{ end }}
-
-          {{/* 3) page bundle image */}}
-          {{ if not $showImg }}
-            {{ with (.Resources.GetMatch "featured*") }}
-              {{ $showImg = true }}
-              {{ $imgURL = .RelPermalink }}
-            {{ else }}
-              {{ with (.Resources.GetMatch "cover*") }}
-                {{ $showImg = true }}
-                {{ $imgURL = .RelPermalink }}
-              {{ else }}
-                {{ with (.Resources.GetMatch "hero*") }}
-                  {{ $showImg = true }}
-                  {{ $imgURL = .RelPermalink }}
-                {{ end }}
-              {{ end }}
-            {{ end }}
-          {{ end }}
-
-          <div class="w-100 w-50-l w-third-xl ph2 mb3">
-            <!-- flex flex-column enables bottom-aligned CTA -->
-            <div class="ba b--black-10 bg-white qiti-card h-100 flex flex-column">
-
-              {{ if $showImg }}
-                <div class="qiti-proc-card-media">
-                  <a href="{{ .RelPermalink }}" class="db">
-                    <img src="{{ $imgURL }}" alt="{{ .Title }}">
-                  </a>
-                </div>
-              {{ end }}
-
-              <!-- flex-auto makes this block take remaining height -->
-              <div class="pa3 flex flex-column flex-auto">
-                <h3 class="f4 fw6 near-black mt0 mb2">
-                  <a href="{{ .RelPermalink }}" class="link near-black dim">{{ .Title }}</a>
-                </h3>
-
-                {{ with .RawSummary }}
-                  <p class="f6 mid-gray mt0 mb3">{{ . }}</p>
-                {{ end }}
-
-                <!-- mt-auto pushes CTA to the bottom of the card -->
-                <div class="qiti-card-cta mt-auto">
-                  <a href="{{ .RelPermalink }}" class="link dib ph3 pv2 white bg-dark-gray dim">
-                    Explore
-                  </a>
-                </div>
-              </div>
-
+  {{/* ===== Scientific research directions: the main focus ===== */}}
+  {{ with $directions }}
+  <section class="qiti-home-sec qiti-home-sec--warm" id="directions" aria-labelledby="directions-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead">
+        <h2 id="directions-title" class="qiti-home-h2">{{ $.Params.directions_title | default "Scientific research directions" }}</h2>
+      </header>
+      <div class="qiti-dir-grid">
+        {{ range . }}
+          <article class="qiti-home-card qiti-dir-card">
+            {{/* image, title, question, text and "Read more" line up across the cards (see the CSS) */}}
+            {{ partial "home-image.html" (dict "src" (.Params.image | default "") "alt" "" "w" 16 "h" 10 "widths" (slice 400 700 1000) "sizes" "(min-width: 60em) 370px, (min-width: 48em) 45vw, 100vw" "placeholder" (.Params.placeholder | default "Illustration to come")) }}
+            <div class="qiti-home-card-body qiti-dir-body">
+              <h3 class="qiti-home-h3 qiti-dir-title"><a class="qiti-home-cardlink" href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+              <p class="qiti-dir-question">{{ .Params.question }}</p>
+              <p class="qiti-dir-text">{{ .Params.card_summary | default .RawSummary }}</p>
+              <p class="qiti-home-more qiti-dir-more" aria-hidden="true">Read more {{ $arrow }}</p>
             </div>
-          </div>
-
+          </article>
         {{ end }}
       </div>
-    </section>
+    </div>
+  </section>
+  {{ end }}
 
-  </div>
-</article>
+  {{/* ===== Developing experimental methods: compact, subordinate ===== */}}
+  {{ with $methods }}
+  <section class="qiti-home-sec" id="methods" aria-labelledby="methods-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead">
+        <h2 id="methods-title" class="qiti-home-h2 qiti-home-h2--small">{{ $.Params.methods_title | default "Developing experimental methods" }}</h2>
+        {{ with $.Params.methods_intro }}<p class="qiti-home-intro">{{ . }}</p>{{ end }}
+      </header>
+      <ul class="qiti-method-list">
+        {{ range . }}
+          {{ $url := "" }}
+          {{ with .Params.link }}{{ $url = . | relURL }}{{ else }}{{ $url = .RelPermalink }}{{ end }}{{/* empty for a method without a page */}}
+          <li class="qiti-method">
+            <h3 class="qiti-method-title">{{ if $url }}<a href="{{ $url }}">{{ .Title }}</a>{{ else }}{{ .Title }}{{ end }}</h3>
+            {{ with .RawSummary }}<p>{{ . }}</p>{{ end }}
+            {{ with $url }}<a class="qiti-home-link qiti-home-link--small" href="{{ . }}" aria-hidden="true" tabindex="-1">Read more {{ $arrow }}</a>{{ end }}
+          </li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+  {{ end }}
 
+  {{/* ===== Explore further ===== */}}
+  {{ with .Params.explore }}
+  <section class="qiti-explore" aria-labelledby="explore-title">
+    <div class="qiti-home-wrap">
+      <h2 id="explore-title" class="qiti-home-h4">{{ $.Params.explore_title | default "Explore further" }}</h2>
+      <ul class="qiti-explore-list">
+        {{ range . }}
+          <li><a href="{{ .url | relURL }}"><span class="qiti-explore-title">{{ .title }} {{ $arrow }}</span><span class="qiti-explore-text">{{ .text }}</span></a></li>
+        {{ end }}
+      </ul>
+    </div>
+  </section>
+  {{ end }}
+
+</div>
 {{ end }}

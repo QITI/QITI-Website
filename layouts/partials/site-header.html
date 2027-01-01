@@ -8,33 +8,7 @@
 {{ partial "site-navigation.html" . }}
 
 {{ if .IsHome }}
-  {{ if $featured_image }}
-    {{ $featured_image = (trim $featured_image "/") | absURL }}
-  {{ end }}
-
-  <header class="relative"
-          {{ if $featured_image }}style="background: url('{{ $featured_image }}') no-repeat center; background-size: cover;"{{ else }}style="background-color: rgb(74,70,80)"{{ end }}>
-    {{/* Dark overlay for readability */}}
-    <div style="background: rgba(0,0,0,0);">
-      <div class="mw8 center ph3 ph4-ns pt4 pb4">
-        <h1 class="f2 f1-l fw4 white-90 mv0 lh-title">
-          {{ $heroTitle }}
-        </h1>
-
-        <!-- <div class="mt4 flex flex-column flex-row-ns items-start">
-          <a href="{{ "/bloodstone/" | relURL }}" class="link dib ph3 pv2 mb2 mr3-ns white bg-black dim ba b--black">
-            Processors
-          </a>
-          <a href="{{ "/research/" | relURL }}" class="link dib ph3 pv2 mb2 mr3-ns white bg-black dim ba b--black">
-            Research
-          </a>
-          <a href="{{ "/join/" | relURL }}" class="link dib ph3 pv2 mb2 mr3-ns white bg-black dim ba b--black">
-            Join
-          </a>
-        </div> -->
-      </div>
-    </div>
-  </header>
+  {{/* the homepage draws its own hero (layouts/index.html) */}}
 
 {{ else }}
 
@@ -46,12 +20,10 @@
 
   {{ else }}
 
-    {{/* All other non-home pages: simple clean title bar, LEFT aligned */}}
-    <header style="background-color: rgb(250,248,250); border-bottom: 1px solid rgba(0,0,0,0.08);">
-      <div class="mw8 center ph3 ph4-ns pv3">
-        <h1 class="f2 fw6 dark-gray mv0 lh-title">
-          {{ .Title | default .Site.Title }}
-        </h1>
+    {{/* All other pages: the shared page title (same style and top gap as the homepage and landing pages) */}}
+    <header class="qiti-pagehead qiti-pagehead--plain">
+      <div class="qiti-home-wrap">
+        <h1 class="qiti-home-h1 qiti-pagehead-h1">{{ .Title | default .Site.Title }}</h1>
       </div>
     </header>
 

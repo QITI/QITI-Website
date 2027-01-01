@@ -1,5 +1,14 @@
 ---
-title: "Processors"
-description: "Our trapped-ion quantum processors"
+title: "Quantum processors"
+description: "QITI's complementary trapped-ion quantum processors: Bloodstone, Beryl and Amethyst"
+intro: "Different scientific questions demand different combinations of experimental capabilities. We develop complementary trapped-ion quantum processors, each designed to explore particular opportunities in quantum control and simulation."
+compare_title: "Complementary architectures"
+compare_intro: "How the three instruments differ in their architectural choices and the scientific objectives that motivated them."
+compare_rows:                  # each processor's values are in its own file, under "compare"
+  - { key: "species",    label: "Ion species" }
+  - { key: "trap",       label: "Trap architecture" }
+  - { key: "objective",  label: "Primary objective",                  design: true }
+  - { key: "direction",  label: "Distinctive architectural direction", design: true }
+  - { key: "first_ions", label: "First ions trapped" }
+compare_note: "Rows marked “design” describe what each instrument is built to do. Demonstrated capabilities are reported on each processor’s page and in our publications."
 ---
-Our group has built and is continuing to develop three complementary trapped-ion quantum processors at the University of Waterloo, including platforms created in close collaboration with other research groups at the University of Waterloo and external partners. Together, they span rapid prototyping of control methods, a flagship long-chain ytterbium ion (Yb+) system with mid-circuit capabilities, and a barium ion (Ba+) qubit/qudit platform emphasizing flexible individual-ion addressing in a high-performance surface trap. This portfolio supports research ranging from fundamental light–matter interaction and control to advanced quantum simulation experiments and scalable architectures.

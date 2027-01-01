@@ -1,0 +1,8 @@
+{{/* layouts/partials/home-full-image.html
+     Returns the address of a large WebP copy of an image under static/ (for the "Enlarge" view),
+     or "" if the image is missing. */}}
+{{ $out := "" }}
+{{ with . }}{{ with resources.Get . }}
+  {{ with try (cond (gt .Width 1600) (.Resize "1600x webp q85") (.Process "webp q90")) }}{{ if not .Err }}{{ $out = .Value.RelPermalink }}{{ end }}{{ end }}
+{{ end }}{{ end }}
+{{ return $out }}

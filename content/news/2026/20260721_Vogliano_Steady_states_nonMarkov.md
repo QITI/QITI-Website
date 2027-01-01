@@ -1,6 +1,7 @@
 ---
 title: "21 July 2026 - paper on quantum simulation of non-Markovian steady-states is now up on Arxiv!"
 date: 2026-07-21T00:00:00-04:00
+featured: true                      # shown under "Featured news" on the homepage
 image: "images/publications/Vogliano_SS_nonMarkov_pic.webp"
 draft: false
 url: /news/2026-Vogliano-SSnonMarkov-paper-on-arXiv/

@@ -29,6 +29,7 @@
     </div>
 
     {{ with .Content }}<div class="qiti-sec-intro">{{ . }}</div>{{ end }}
+    {{ with .Params.highlights_link }}<p class="qiti-pubs-hl"><a href="{{ .url | relURL }}">{{ .label }} <span aria-hidden="true">→</span></a></p>{{ end }}
 
     {{ partial "pub-jumpbar.html" (dict "onList" true) }}
 

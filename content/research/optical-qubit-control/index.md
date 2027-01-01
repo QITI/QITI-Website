@@ -4,7 +4,10 @@ draft: false
 research_area: "optical-addressing"
 image: "/images/publications/binai-motlagh2023-a-guided-light.jpg"
 summary: "Trapped ion qubits can be precisely controlled by laser beams"
+image_fit: true                # show the whole figure
 weight: 20
+publications:                  # shown under "Related publications", with those tagged research_areas: optical-addressing
+  - "2024-Motlakunta-preserving-a-qubit-crosstalk-paper.md"
 ---
 
 <!-- ![Trapped ions hero](hero.jpg) -->
@@ -25,7 +28,3 @@ One novel research direction is in situ mid-circuit measurement: measuring a tar
 
 Check back soon for more details.
 
-
-### Representative publications
-{{< publist 2024-Motlakunta-preserving-a-qubit-crosstalk-paper.md >}}
-{{< publist 2023-Binai-Motlagh2023-A-guided-light-system.md>}}

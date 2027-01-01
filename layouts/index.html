@@ -1,304 +1,317 @@
 {{ define "main" }}
-<article class="qiti-flat dark-gray pv2 ph0 mh2 center" style="background-color: rgb(250,248,250)">
+{{/* Homepage. All words, links and images come from data/home.yaml.
+     Order: hero, highlights, three research questions, processors (Bloodstone and Beryl), timeline,
+     beyond the laboratory, learning resources, people (with the PI) and featured news. */}}
+{{ $d := hugo.Data.home }}
+{{ $arrow := `<svg class="qiti-home-arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` | safeHTML }}
 
-  <div class="center mw8 ph3 ph4-ns">
+<div class="qiti-home">
 
-{{/* ====== Lead / intro (from content/_index.md) with wrapped logo on desktop; logo below text on mobile ====== */}}
-<div class="pt3 pb2">
-
-  <style>
-    /* Clearfix for desktop float */
-    .qiti-intro-wrap::after { content:""; display:block; clear:both; }
-
-    /* Mobile/tablet: stack with text first, logo second */
-    @media (max-width: 59.999em) {
-      .qiti-intro-wrap { display:flex; flex-direction:column; }
-      .qiti-intro-text { order:1; }
-      .qiti-affil-wrap { order:2; float:none; width:auto; margin:12px 0 0 0; text-align:center; }
-      .qiti-affil-wrap img { width:min(520px, 92vw); height:auto; display:block; margin:0 auto; }
-    }
-
-    /* Desktop: float logo right and wrap text */
-    @media (min-width: 60em) {
-      .qiti-intro-wrap { display:block; }
-      .qiti-affil-wrap{
-        float:right;
-        width:300px;
-        max-width:30%;
-        margin:6px 0 12px 28px;
-        text-align:right;
-      }
-      .qiti-affil-wrap img{ width:100%; height:auto; display:block; }
-    }
-  </style>
-
-  <div class="qiti-intro-wrap">
-    <div class="qiti-affil-wrap">
-      <a href="https://uwaterloo.ca/institute-for-quantum-computing/" class="dib dim" target="_blank" rel="noopener">
-        <img src="/images/logos/uwaterloo_iqc.svg"
-             alt="University of Waterloo and Institute for Quantum Computing"
-             style="opacity:0.95;">
-      </a>
-    </div>
-
-    <div class="f5 lh-copy qiti-intro-text">
-      {{ .Content }}
-    </div>
-  </div>
-
-</div>
-
-
-    {{/* ====== Pillars (3 cards) ====== */}}
-<section class="pb2">
-  <h2 class="f2 mt3 mb2">
-    What we do
-  </h2>
-
-  <div class="flex flex-column flex-row-ns nl2 nr2">
-
-    {{/* Card 1 */}}
-    <div class="w-100 w-third-ns ph2 mb3">
-      <div class="ba b--black-10 bg-white pa3 h-100 qiti-card">
-
-        {{/* Image (static/) with fallback */}}
-        {{ $img1 := "images/home/whatwedo-processors.webp" }}
-        {{ $img1url := $img1 | absURL }}
-        {{ if not (fileExists (printf "%s%s" "static/" $img1)) }}
-          {{ $img1url = "images/default.png" | absURL }}
-        {{ end }}
-
-        <div class="qiti-home-card-media">
-          <img src="{{ $img1url }}"
-               alt="Building trapped-ion quantum processors"
-               loading="lazy" decoding="async">
-        </div>
-
-        <h3 class="f3 mt0 mb2">Building quantum processors</h3>
-        <p class="mt0 mb3 lh-copy">
-          We engineer scalable trapped-ion quantum processors with an emphasis on high-fidelity control, modular hardware, and paths to larger systems.
+  {{/* ===== Hero: scientific vision (white) ===== */}}
+  {{ with $d.hero }}
+  <section class="qiti-home-hero" aria-labelledby="home-title">
+    <div class="qiti-home-wrap qiti-home-hero-grid">
+      <div class="qiti-home-hero-text">
+        <h1 id="home-title" class="qiti-home-h1">{{ .title }}</h1>
+        {{ with .question }}<p class="qiti-home-lede">{{ . }}</p>{{ end }}
+        {{ with .text }}<p class="qiti-home-herotext">{{ . }}</p>{{ end }}
+        <a class="qiti-home-link qiti-home-link--big" href="{{ .link.url | relURL }}">{{ .link.label }} {{ $arrow }}</a>
+        {{ $pi := site.GetPage ($d.pi.page | default "") }}
+        <p class="qiti-home-affil">
+          {{- with .led_by }}{{ $lb := . }}<span class="qiti-home-ledby">Led by {{ with $pi }}<a href="{{ .RelPermalink }}">{{ $lb }}</a>{{ else }}{{ $lb }}{{ end }}</span>{{ end }}
+          {{- range .affiliation }}<span class="qiti-home-affil-line">{{ . }}</span>{{ end -}}
         </p>
-        <div class="qiti-card-cta pt3">
-          <a href="{{ "/processors/" | relURL }}" class="link dib ph3 pv2 white bg-dark-gray dim">
-            Explore our Processors
-          </a>
-        </div>
       </div>
+      <figure class="qiti-home-hero-media">
+        {{ partial "home-image.html" (dict "src" .image "alt" .alt "w" 3 "h" 1 "widths" (slice 600 1000 1600) "sizes" "(min-width: 64em) 600px, 100vw" "eager" true "placeholder" .placeholder) }}
+        {{ with .caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+      </figure>
     </div>
-
-    {{/* Card 2 */}}
-    <div class="w-100 w-third-ns ph2 mb3">
-      <div class="ba b--black-10 bg-white pa3 h-100 qiti-card">
-
-        {{ $img2 := "images/home/whatwedo-simulation.webp" }}
-        {{ $img2url := $img2 | absURL }}
-        {{ if not (fileExists (printf "%s%s" "static/" $img2)) }}
-          {{ $img2url = "images/default.png" | absURL }}
-        {{ end }}
-
-        <div class="qiti-home-card-media">
-          <img src="{{ $img2url }}"
-               alt="Quantum simulation and quantum information"
-               loading="lazy" decoding="async">
-        </div>
-
-        <h3 class="f3 mt0 mb2">Quantum simulation and computation</h3>
-        <p class="mt0 mb3 lh-copy">
-          We develop quantum control protocols for trapped-ion qubits and explore algorithms for quantum simulation of complex, interacting many-body systems.
-        </p>
-        <div class="qiti-card-cta pt3">
-          <a href="{{ "/research/" | relURL }}" class="link dib ph3 pv2 white bg-dark-gray dim">
-            Research overview
-          </a>
-        </div>
-      </div>
-    </div>
-
-    {{/* Card 3 */}}
-    <div class="w-100 w-third-ns ph2 mb3">
-      <div class="ba b--black-10 bg-white pa3 h-100 qiti-card">
-
-        {{ $img3 := "images/home/whatwedo-oqd.webp" }}
-        {{ $img3url := $img3 | absURL }}
-        {{ if not (fileExists (printf "%s%s" "static/" $img3)) }}
-          {{ $img3url = "images/default.png" | absURL }}
-        {{ end }}
-
-        <div class="qiti-home-card-media">
-          <img src="{{ $img3url }}"
-               alt="Open full-stack ecosystem"
-               loading="lazy" decoding="async">
-        </div>
-
-        <h3 class="f3 mt0 mb2">Open full-stack ecosystem (OQD)</h3>
-        <p class="mt0 mb3 lh-copy">
-          Through Open Quantum Design (OQD), we help build and share open hardware and software components that make trapped-ion systems more accessible and extensible.
-        </p>
-        <div class="qiti-card-cta pt3">
-          <a href="https://openquantumdesign.org/"
-              class="link dib ph3 pv2 white bg-dark-gray dim"
-              target="_blank"
-              rel="noopener noreferrer">
-              Learn about OQD
-            </a>
-        </div>
-      </div>
-    </div>
-
-  </div>
-</section>
-
-
-{{/* ====== Featured highlight (user-selected News item, compact card: image left, text right) ====== */}}
-{{ $newsPages := where .Site.RegularPages "Section" "news" }}
-{{ $newsSorted := sort $newsPages "Date" "desc" }}
-
-{{ $featuredID := .Site.Params.featured_news_id | default "" }}
-{{ $featuredNews := false }}
-
-{{ if ne $featuredID "" }}
-  {{ range $newsSorted }}
-    {{ if eq (.Params.news_id | default "") $featuredID }}
-      {{ $featuredNews = . }}
-    {{ end }}
+  </section>
   {{ end }}
-{{ end }}
 
-{{ if not $featuredNews }}
-  {{ if gt (len $newsSorted) 0 }}
-    {{ $featuredNews = index $newsSorted 0 }}
-  {{ end }}
-{{ end }}
-
-{{ if $featuredNews }}
-  {{ $img := $featuredNews.Params.image | default $featuredNews.Params.hero_image | default $featuredNews.Params.featured_image }}
-  {{ $sum := $featuredNews.RawSummary | default $featuredNews.Summary }}
-
-  <section class="pb2">
-    <h2 class="f2 mt3 mb2">
-      Featured highlight
-    </h2>
-
-    <div class="ba b--black-10 bg-white pa3">
-      <div class="flex flex-column flex-row-ns" style="gap:16px;">
-
-        {{ if $img }}
-          <div class="w-100 w-40-ns">
-            <a href="{{ $featuredNews.RelPermalink }}" class="db">
-              <img src="{{ $img | relURL }}"
-                   alt="{{ $featuredNews.Title }}"
-                   class="db w-100 ba b--black-10"
-                   style="border-radius:6px; max-height:160px; object-fit:cover;">
-            </a>
-          </div>
-        {{ end }}
-
-        <div class="w-100 {{ if $img }}w-60-ns{{ end }}">
-          <div class="f4 fw6 near-black lh-title">
-            <a class="link near-black dim" href="{{ $featuredNews.RelPermalink }}">
-              {{ $featuredNews.Title }}
-            </a>
-          </div>
-
-          {{ with $sum }}
-            <p class="f6 mid-gray mt2 mb2" style="line-height:1.45;">
-              {{ . | plainify }}
-            </p>
+  {{/* ===== Selected research highlights, straight after the hero so returning visitors see new results first
+       (warm off-white; editorial: figures shown whole, no boxes). The selection is in data/home.yaml. */}}
+  {{ with $d.highlights }}
+  <section class="qiti-home-sec qiti-home-sec--warm" id="results" aria-labelledby="results-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead qiti-home-sechead--row">
+        <h2 id="results-title" class="qiti-home-h2">{{ .title }}</h2>
+        <p class="qiti-home-seclinks">{{ range $i, $l := .links }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<a href="{{ $l.url | relURL }}">{{ $l.label }}</a>{{ end }}</p>
+      </header>
+      <div class="qiti-home-highlights">
+        {{ range .items }}
+          {{/* "page": any file under content/ (a publication, news story, processor page...). Its address and
+               image are used; for a publication the journal (or "Preprint") and year are shown, for news the date.
+               Without "page", give "link: { label, url }" and "image". "label" and "more" override the small
+               line above the title and the link text. */}}
+          {{ $p := "" }}{{ with .page }}{{ $p = site.GetPage . }}{{ end }}
+          {{ $url := "" }}{{ $img := "" }}{{ $status := .label | default "" }}{{ $more := .more | default "" }}
+          {{ with $p }}
+            {{ $url = .RelPermalink }}
+            {{ $img = .Params.image | default (.Params.hero_image | default "") }}
+            {{ if eq .Section "publications" }}
+              {{ $kind := partial "pub-kind.html" . }}
+              {{ $j := strings.TrimSpace (replaceRE `\s*\[[^\]]*\]` "" (printf "%v" (.Params.journal | default ""))) }}
+              {{ if not $status }}{{ $status = cond (eq $kind "Preprint") (printf "Preprint, %s" (.Date.Format "2006")) (printf "%s, %s" $j (.Date.Format "2006")) }}{{ end }}
+              {{ if not $more }}{{ $more = "Read the paper" }}{{ end }}
+            {{ else if eq .Section "news" }}
+              {{ if not $status }}{{ $status = printf "News, %s" (.Date.Format "January 2006") }}{{ end }}
+              {{ if not $more }}{{ $more = "Read the story" }}{{ end }}
+            {{ end }}
           {{ end }}
-
-          <a href="{{ $featuredNews.RelPermalink }}"
-   class="dib mt2 ph3 pv2 white bg-dark-gray dim bn br2 link">
-  Read more
-</a>
-
-
+          {{ with .link }}{{ $url = .url | relURL }}{{ with .label }}{{ if not $more }}{{ $more = . }}{{ end }}{{ end }}{{ end }}
+          {{ if not $more }}{{ $more = "Read more" }}{{ end }}
+          {{ $item := . }}
+          <article class="qiti-home-hl">
+            {{ with .image }}{{ $img = . }}{{ end }}{{/* an optional panel chosen for the homepage */}}
+            <div class="qiti-home-hl-fig">
+              {{ partial "home-image.html" (dict "src" $img "alt" "" "w" 16 "h" 10 "widths" (slice 400 700 1000) "sizes" "(min-width: 64em) 360px, (min-width: 48em) 30vw, 100vw" "fit" true "placeholder" (.placeholder | default "Figure to come")) }}
+                {{ with partial "home-full-image.html" $img }}
+              <a class="qiti-home-zoom" href="{{ . }}" title="Enlarge figure" data-zoom data-zoom-title="{{ $item.title }}" data-zoom-url="{{ $url }}">
+                <svg viewBox="0 0 20 20" width="16" height="16" aria-hidden="true"><path d="M8.5 3.5a5 5 0 1 0 0 10 5 5 0 0 0 0-10ZM16.5 16.5l-4.4-4.4M8.5 6.3v4.4M6.3 8.5h4.4" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg>
+                <span class="visually-hidden">Enlarge figure: {{ $item.title }}</span>
+              </a>
+              {{ end }}
+            </div>
+            {{ with $status }}<p class="qiti-home-status">{{ . }}</p>{{ end }}
+            <h3 class="qiti-home-h3">{{ if $url }}<a class="qiti-home-cardlink" href="{{ $url }}">{{ .title }}</a>{{ else }}{{ .title }}{{ end }}</h3>
+            <p>{{ .text }}</p>
+            {{ if $url }}<p class="qiti-home-more qiti-home-more--end" aria-hidden="true">{{ $more }} {{ $arrow }}</p>{{ end }}
+          </article>
+        {{ end }}
       </div>
     </div>
   </section>
-{{ end }}
-
-
-    {{/* ====== Video + Join block ====== */}}
-    <section class="pb4">
-      <div class="flex flex-column flex-row-ns nl2 nr2">
-
-        <div class="w-100 w-50-ns ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100">
-            <h3 class="f3 mt0 mb3">Featured video</h3>
-            <iframe
-              width="100%"
-              height="315"
-              src="https://www.youtube.com/embed/L7nipA12EWg"
-              title="QITI video"
-              frameborder="0"
-              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
-              allowfullscreen>
-            </iframe>
-          </div>
-        </div>
-
-        <div class="w-100 w-50-ns ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100 qiti-card">
-            <h3 class="f3 mt0 mb2">Join and collaborate</h3>
-            <p class="mt0 mb3 lh-copy">
-              We welcome strong applicants at the undergraduate, graduate, and postdoctoral levels, and we are interested in research collaborations across quantum science and engineering.
-            </p>
-
-            <div class="qiti-card-cta pt2">
-              <a href="{{ "/join/" | relURL }}" class="link dib ph3 pv2 mr2 white bg-dark-gray dim">Join</a>
-              <a href="{{ "/research/" | relURL }}" class="link dib ph3 pv2 white bg-dark-gray dim">Research</a>
-            </div>
-
-            <p class="f6 mt3 mb0 lh-copy dark-gray">
-              We acknowledge financial support from the University of Waterloo, NSERC, the Government of Ontario, NFRF, and CFREF through the Transformative Quantum Technologies (TQT) program.
-            </p>
-          </div>
-        </div>
-
-      </div>
-    </section>
-
-  </div>
-
-  {{/* ====== Recent sections (News, Publications) in flat tile style ====== */}}
-  {{ range .Site.Params.homeList }}
-    {{ $sectionName := . }}
-    {{ $sectionPages := where $.Site.RegularPages "Section" $sectionName }}
-    {{ $sectionPages = sort $sectionPages "Date" "desc" }}
-    {{ $sectionCount := len $sectionPages }}
-
-    {{ if ge $sectionCount 1 }}
-      <section class="center mw8 ph3 ph4-ns pb4">
-
-        {{ with $.Site.GetPage "section" $sectionName }}
-          <h2 class="f2 mt3 mb2">
-            {{ $.Param "recent_copy" | default (i18n "recentTitle" .) }}
-          </h2>
-        {{ end }}
-
-        {{ $nPosts := $.Param "recent_posts_number" | default 3 }}
-
-        <div class="flex flex-column flex-row-ns nl2 nr2">
-          {{ range (first $nPosts $sectionPages) }}
-            <div class="w-100 w-third-ns ph2 mb3">
-              {{ partial "recent-tile.html" . }}
-            </div>
-          {{ end }}
-        </div>
-
-        {{ if gt $sectionCount $nPosts }}
-          <div class="pt2">
-            {{ with $.Site.GetPage "section" $sectionName }}
-              <a href="{{ .Permalink }}" class="link dib ph3 pv2 white bg-dark-gray dim">
-                {{ i18n "allTitle" . }}
-              </a>
-            {{ end }}
-          </div>
-        {{ end }}
-
-      </section>
-    {{ end }}
   {{ end }}
 
-</article>
+  {{/* ===== How do we turn scientific questions into experiments? (white) ===== */}}
+  {{ with $d.approach }}
+  <section class="qiti-home-sec" id="approach" aria-labelledby="approach-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead">
+        <h2 id="approach-title" class="qiti-home-h2">{{ .title }}</h2>
+        <p class="qiti-home-intro">{{ .intro }}</p>
+      </header>
+      <ol class="qiti-home-layers">
+        {{ range $i, $p := .parts }}
+          <li class="qiti-home-layer" id="{{ $p.anchor }}">
+            {{ partial "home-image.html" (dict "src" $p.image "alt" "" "w" 16 "h" 10 "widths" (slice 400 700 1000) "sizes" "(min-width: 64em) 360px, (min-width: 48em) 30vw, 100vw" "placeholder" $p.placeholder) }}
+            <h3 class="qiti-home-h3"><a class="qiti-home-layerlink" href="{{ $p.link.url | relURL }}">{{ $p.title }}</a></h3>
+            <p>{{ $p.text }}</p>
+            <a class="qiti-home-link" href="{{ $p.link.url | relURL }}">{{ $p.link.label }} {{ $arrow }}</a>
+          </li>
+        {{ end }}
+      </ol>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ===== Our quantum processors: Bloodstone (flagship) and Beryl (dark) ===== */}}
+  <section class="qiti-home-procs" id="processors-feature" aria-labelledby="procs-title">
+    {{ with $d.processors }}
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-procs-head">
+        <div>
+          <h2 id="procs-title" class="qiti-home-h2">{{ .title }}</h2>
+          <p class="qiti-home-intro">{{ .intro }}</p>
+        </div>
+        {{ with .all }}<a class="qiti-home-link qiti-home-link--light" href="{{ .url | relURL }}">{{ .label }} {{ $arrow }}</a>{{ end }}
+      </header>
+    </div>
+    {{ end }}
+    {{/* Bloodstone and Beryl: everything comes from their processor records (content/processors/*.md),
+         the same records the Processors page uses. */}}
+    {{ with $d.bloodstone }}{{ $ph := .placeholder }}{{ with site.GetPage .page }}
+    <div class="qiti-home-flagship" id="bloodstone">
+      <div class="qiti-home-flagship-media">
+        {{ partial "home-image.html" (dict "src" (.Params.photo | default "") "alt" (.Params.photo_alt | default .Title) "w" 16 "h" 9 "widths" (slice 700 1100 1600) "sizes" "(min-width: 52em) 55vw, 100vw" "placeholder" $ph) }}
+      </div>
+      <div class="qiti-home-flagship-panel">
+        {{ if .Params.flagship }}<p class="qiti-home-kicker">Flagship processor</p>{{ end }}
+        <h3 class="qiti-home-proc-title">{{ .Title }}</h3>
+        {{ with .Params.subtitle }}<p class="qiti-home-proc-sub">{{ . }}</p>{{ end }}
+        {{ with .Params.home_text }}<p class="qiti-home-flagship-text">{{ . }}</p>{{ end }}
+        {{ with .Params.fact }}<p class="qiti-home-fact"><span class="qiti-home-fact-fig">{{ .figure }}</span> <span class="qiti-home-fact-label">{{ .label }}</span></p>{{ end }}
+        <a class="qiti-home-link qiti-home-link--light qiti-home-link--big" href="{{ .RelPermalink }}">{{ .Params.cta_label | default (printf "Explore %s" .Title) }} {{ $arrow }}</a>
+      </div>
+    </div>
+    {{ end }}{{ end }}
+    {{ with $d.beryl }}{{ $ph := .placeholder }}{{ with site.GetPage .page }}
+    <div class="qiti-home-wrap">
+      <div class="qiti-home-companion" id="beryl">
+        <div class="qiti-home-companion-text">
+          <h3 class="qiti-home-proc-title qiti-home-proc-title--small">{{ .Title }}</h3>
+          {{ with .Params.subtitle }}<p class="qiti-home-proc-sub">{{ . }}</p>{{ end }}
+          {{ with .Params.home_text }}<p class="qiti-home-companion-body">{{ . }}</p>{{ end }}
+          <a class="qiti-home-link qiti-home-link--light qiti-home-link--big" href="{{ .RelPermalink }}">{{ .Params.cta_label | default (printf "Explore %s" .Title) }} {{ $arrow }}</a>
+        </div>
+        <div class="qiti-home-companion-media">
+          {{ partial "home-image.html" (dict "src" (.Params.photo | default "") "alt" (.Params.photo_alt | default .Title) "w" 16 "h" 9 "widths" (slice 500 800) "sizes" "(min-width: 60em) 520px, 100vw" "placeholder" $ph) }}
+        </div>
+      </div>
+    </div>
+    {{ end }}{{ end }}
+  </section>
+
+  {{/* ===== Research timeline: a year selector and a photographic carousel (warm off-white) =====
+       Stories come from data/home.yaml (progress.years). A story with review: true is shown only in the
+       local preview (hugo server), never in the public build. */}}
+  {{ with $d.progress }}
+  {{ $preview := hugo.IsDevelopment }}
+  {{ $years := slice }}{{ $total := 0 }}
+  {{ range .years }}
+    {{ $st := slice }}
+    {{ range .stories }}{{ if or (not .review) $preview }}{{ $st = $st | append . }}{{ end }}{{ end }}
+    {{ if $st }}{{ $years = $years | append (dict "year" .year "title" .title "stories" $st "first" $total) }}{{ $total = add $total (len $st) }}{{ end }}
+  {{ end }}
+  <section class="qiti-home-sec qiti-home-sec--warm" id="progress" aria-labelledby="progress-title">
+    <div class="qiti-home-wrap">
+      <header class="qiti-home-sechead">
+        <h2 id="progress-title" class="qiti-home-h2">{{ .title }}</h2>
+        <p class="qiti-home-intro">{{ .text }}</p>
+      </header>
+      <div class="qiti-tl" data-tl>
+        <nav class="qiti-tl-years" aria-label="Timeline years">
+          <ol>
+            {{ range $i, $y := $years }}
+              <li><a class="qiti-tl-year" href="#tl-{{ $y.year | urlize }}-1" data-first="{{ $y.first }}" data-count="{{ len $y.stories }}"{{ if eq $i 0 }} aria-current="true"{{ end }}>
+                <span class="qiti-tl-dot" aria-hidden="true"></span>
+                <span class="qiti-tl-yr">{{ $y.year }}</span>
+                <span class="qiti-tl-ytitle">{{ $y.title }}</span>
+              </a></li>
+            {{ end }}
+          </ol>
+        </nav>
+        <div class="qiti-tl-view" tabindex="0" role="region" aria-roledescription="carousel" aria-label="Timeline stories, {{ $total }} in all. Use the arrow keys to move between stories.">
+          {{ $n := 0 }}
+          {{ range $y := $years }}
+            {{ range $j, $s := $y.stories }}
+              {{ $n = add $n 1 }}
+              {{ $pg := "" }}{{ with $s.page }}{{ $pg = site.GetPage . }}{{ end }}
+              {{ $img := $s.image | default "" }}{{ if and (not $img) $pg }}{{ $img = $pg.Params.image | default "" }}{{ end }}
+              {{ $url := "" }}{{ $label := $s.label | default "Read more" }}
+              {{ with $s.link }}{{ $url = .url }}{{ $label = .label }}{{ else }}{{ with $pg }}{{ $url = .RelPermalink }}{{ end }}{{ end }}
+              <article class="qiti-tl-slide{{ if $s.review }} is-review{{ end }}" id="tl-{{ $y.year | urlize }}-{{ add $j 1 }}" data-year="{{ $y.year }}" aria-roledescription="slide" aria-label="{{ $y.year }}, story {{ add $j 1 }} of {{ len $y.stories }}">
+                <div class="qiti-tl-media{{ if $s.fit }} is-fig{{ end }}">
+                  {{ partial "home-image.html" (dict "src" $img "alt" ($s.alt | default "") "w" 16 "h" 10 "widths" (slice 500 800 1200) "sizes" "(min-width: 60em) 620px, 100vw" "fit" ($s.fit | default false) "placeholder" ($s.placeholder | default "Photograph to come")) }}
+                </div>
+                <div class="qiti-tl-body">
+                  <p class="qiti-tl-meta">{{ $y.year }}{{ if gt (len $y.stories) 1 }} <span aria-hidden="true">·</span> {{ add $j 1 }} of {{ len $y.stories }}{{ end }}</p>
+                  {{ if $s.review }}<p class="qiti-tl-review">Awaiting approval: local preview only, not on the public site</p>{{ end }}
+                  <h3 class="qiti-home-h3">{{ $s.title }}</h3>
+                  <p>{{ $s.text }}</p>
+                  {{ with $url }}{{ $ext := hasPrefix . "http" }}<a class="qiti-home-link" href="{{ . | relURL }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ $label }} {{ if $ext }}↗{{ else }}{{ $arrow }}{{ end }}</a>{{ end }}
+                </div>
+              </article>
+            {{ end }}
+          {{ end }}
+        </div>
+        <div class="qiti-tl-controls">
+          <button type="button" class="qiti-tl-btn" data-tl-prev aria-label="Previous story"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M13 8H4M7.5 4.5 4 8l3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+          <p class="qiti-tl-status" aria-live="polite" data-tl-status>{{ with index $years 0 }}{{ .year }}, story 1 of {{ len .stories }}{{ end }}</p>
+          <button type="button" class="qiti-tl-btn" data-tl-next aria-label="Next story"><svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+        </div>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ===== Beyond the laboratory (white): introduction, then the two cards; three columns on desktop ===== */}}
+  {{ with $d.impact }}
+  <section class="qiti-home-sec" id="impact" aria-labelledby="impact-title">
+    <div class="qiti-home-wrap">
+      <div class="qiti-home-impact">
+      <header class="qiti-home-impact-head">
+        <h2 id="impact-title" class="qiti-home-h2">{{ .title }}</h2>
+        <p class="qiti-home-intro">{{ .text }}</p>
+      </header>
+        {{ range .items }}
+          {{ $ext := hasPrefix .link.url "http" }}
+          <article class="qiti-home-card">
+            {{ partial "home-image.html" (dict "src" .image "alt" .alt "w" 16 "h" 9 "widths" (slice 500 800 1200) "sizes" "(min-width: 60em) 360px, (min-width: 48em) 45vw, 100vw" "placeholder" .placeholder) }}
+            <div class="qiti-home-card-body">
+              <h3 class="qiti-home-h3"><a class="qiti-home-cardlink" href="{{ .link.url | relURL }}"{{ if $ext }} target="_blank" rel="noopener"{{ end }}>{{ .title }}{{ if $ext }}<span class="visually-hidden"> (opens another site)</span>{{ end }}</a></h3>
+              <p>{{ .text }}</p>
+              <p class="qiti-home-more" aria-hidden="true">{{ .link.label }} {{ if $ext }}↗{{ else }}{{ $arrow }}{{ end }}</p>
+            </div>
+          </article>
+        {{ end }}
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ===== Learning and research resources (a compact tinted strip for now) ===== */}}
+  {{ with $d.learn }}
+  <section class="qiti-home-learn" id="learn" aria-labelledby="learn-title">
+    <div class="qiti-home-wrap qiti-home-learn-grid">
+      <div class="qiti-home-learn-media">
+        {{ partial "home-image.html" (dict "src" .image "alt" "" "w" 16 "h" 10 "widths" (slice 400 700) "sizes" "(min-width: 48em) 300px, 100vw" "placeholder" .placeholder) }}
+      </div>
+      <div>
+        <h2 id="learn-title" class="qiti-home-h2 qiti-home-h2--small">{{ .title }}</h2>
+        <p>{{ .text }}</p>
+        <a class="qiti-home-link" href="{{ .link.url | relURL }}">{{ .link.label }} {{ $arrow }}</a>
+      </div>
+    </div>
+  </section>
+  {{ end }}
+
+  {{/* ===== People and opportunities, the PI, and featured news (warm off-white) ===== */}}
+  <section class="qiti-home-sec qiti-home-sec--warm" id="people" aria-labelledby="people-title">
+    <div class="qiti-home-wrap qiti-home-people">
+      {{ with $d.people }}
+      <div class="qiti-home-people-media">
+        {{ partial "home-image.html" (dict "src" .image "alt" .alt "w" 3 "h" 2 "widths" (slice 600 1000 1400) "sizes" "(min-width: 64em) 600px, 100vw" "placeholder" .placeholder) }}
+      </div>
+      <div class="qiti-home-people-text">
+        <h2 id="people-title" class="qiti-home-h2">{{ .title }}</h2>
+        <p>{{ .text }}</p>
+        <p class="qiti-home-seclinks">{{ range $i, $l := .links }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<a href="{{ $l.url | relURL }}">{{ $l.label }}</a>{{ end }}</p>
+        {{/* principal investigator: photo, name and title from the Members profile */}}
+        {{ with $d.pi }}{{ $pg := site.GetPage .page }}{{ with $pg }}
+        <div class="qiti-home-pi">
+          <img class="qiti-home-pi-photo" src="{{ partial "member-photo.html" (dict "page" . "size" 160) }}" width="80" height="80" alt="" loading="lazy" decoding="async">
+          <div class="qiti-home-pi-text">
+            <p class="qiti-home-pi-kicker">{{ $d.pi.title }}</p>
+            <p class="qiti-home-pi-name"><a href="{{ .RelPermalink }}">{{ $d.pi.name | default .Title }}</a></p>
+            {{ with .Params.tenure }}<p class="qiti-home-pi-role">{{ . }}</p>{{ end }}
+            {{ with $d.pi.text }}<p class="qiti-home-pi-blurb">{{ . }}</p>{{ end }}
+            <p class="qiti-home-pi-links">{{ range $i, $l := $d.pi.links }}{{ if $i }}<span aria-hidden="true"> · </span>{{ end }}<a href="{{ $l.url | relURL }}">{{ $l.label }}</a>{{ end }}</p>
+          </div>
+        </div>
+        {{ end }}{{ end }}
+      </div>
+      {{ end }}
+    </div>
+    {{ with $d.news }}
+    {{/* news items marked "featured: true" in their front matter, newest first; the latest news if none are marked */}}
+    {{ $all := where site.RegularPages "Section" "news" }}
+    {{ $feat := where $all "Params.featured" true }}
+    {{ $news := first (.count | default 3) (cond (gt (len $feat) 0) $feat $all).ByDate.Reverse }}
+    <div class="qiti-home-wrap qiti-home-news">
+      <div class="qiti-home-news-head">
+        <h2 class="qiti-home-h4">{{ .title }}</h2>
+        <a class="qiti-home-link qiti-home-link--small" href="{{ "/news/" | relURL }}">All news {{ $arrow }}</a>
+      </div>
+      <ul>
+        {{ range $news }}
+          <li><time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2 Jan 2006" }}</time> <a href="{{ .RelPermalink }}">{{ replaceRE `^\d{1,2}\s+\w{3,9}\s+\d{4}\s*[-–]\s*` "" .Title | strings.FirstUpper }}</a></li>
+        {{ end }}
+      </ul>
+    </div>
+    {{ end }}
+  </section>
+
+  <dialog class="qiti-zoom" aria-labelledby="qiti-zoom-title" data-zoom-dialog>
+    <div class="qiti-zoom-bar">
+      <p id="qiti-zoom-title" class="qiti-zoom-title"></p>
+      <button type="button" class="qiti-zoom-close" data-zoom-close>Close<span class="visually-hidden"> enlarged figure</span></button>
+    </div>
+    <img class="qiti-zoom-img" alt="" src="data:image/gif;base64,R0lGODlhAQABAAAAACw=">
+    <a class="qiti-home-link qiti-zoom-paper" href="#" data-zoom-paper>Read the paper {{ $arrow }}</a>
+  </dialog>
+</div>
+<script src="{{ "js/home.js" | relURL }}{{ if hugo.IsServer }}?v={{ now.Unix }}{{ end }}" defer></script>
 {{ end }}

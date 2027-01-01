@@ -1,0 +1,50 @@
+{{/* layouts/partials/home-image.html
+     A responsive homepage image, cropped to a fixed shape, in WebP at several widths.
+     If "src" is empty or the file is missing, a labelled placeholder box of the same shape is shown.
+
+     dict:
+       src          path under static/, e.g. "images/header/Bloodstone_33_ions.jpg"
+       alt          text for screen readers ("" if decorative)
+       w, h         shape (e.g. 16, 9); the image is cropped to it
+       widths       slice of widths to make, e.g. (slice 480 800 1200)
+       sizes        the sizes attribute, e.g. "(min-width: 64em) 600px, 100vw"
+       eager        true for the image at the top of the page (loads first)
+       anchor       crop anchor: Center (default), Left, Right, Top, Bottom, Smart
+       placeholder  label shown in the placeholder box
+       class        extra class on the <img> or box
+       fit          true: show the whole image inside the shape (no cropping; for scientific figures)
+*/}}
+{{ $src := .src | default "" }}
+{{ $w := .w | default 16 }}{{ $h := .h | default 9 }}
+{{ $widths := .widths | default (slice 480 800 1200) }}
+{{ $anchor := .anchor | default "Center" }}
+{{ $fit := .fit | default false }}
+{{ $img := "" }}
+{{ with $src }}{{ $img = resources.Get . }}{{ end }}
+{{ $ok := false }}
+{{ with $img }}{{ with try (.Process "webp") }}{{ if not .Err }}{{ $ok = true }}{{ end }}{{ end }}{{ end }}
+
+{{ if $ok }}
+  {{ $set := slice }}
+  {{ $fallback := "" }}
+  {{ range $widths }}
+    {{ $tw := . }}
+    {{ $th := math.Round (div (mul (float $tw) $h) $w) | int }}
+    {{ if gt $tw $img.Width }}{{ continue }}{{ end }}
+    {{ $r := cond $fit ($img.Resize (printf "%dx webp q85" $tw)) ($img.Fill (printf "%dx%d %s webp q80" $tw $th $anchor)) }}
+    {{ $set = $set | append (printf "%s %dw" $r.RelPermalink $tw) }}
+    {{ if not $fallback }}{{ $fallback = $r }}{{ end }}
+  {{ end }}
+  {{ if not $fallback }}
+    {{ $fallback = cond $fit ($img.Resize (printf "%dx webp q85" $img.Width)) ($img.Fill (printf "%dx%d %s webp q80" $img.Width (math.Round (div (mul (float $img.Width) $h) $w) | int) $anchor)) }}
+    {{ $set = slice (printf "%s %dw" $fallback.RelPermalink $fallback.Width) }}
+  {{ end }}
+  <img class="qiti-home-img{{ if $fit }} is-fit{{ end }} {{ .class }}" src="{{ $fallback.RelPermalink }}" srcset="{{ delimit $set ", " }}"
+       sizes="{{ .sizes | default "100vw" }}" width="{{ $w }}" height="{{ $h }}"
+       alt="{{ .alt | default "" }}" {{ if .eager }}fetchpriority="high"{{ else }}loading="lazy"{{ end }} decoding="async"
+       style="aspect-ratio: {{ $w }} / {{ $h }}">
+{{ else }}
+  <div class="qiti-home-ph {{ .class }}" style="aspect-ratio: {{ $w }} / {{ $h }}" role="img" aria-label="{{ .placeholder | default "Image to come" }}">
+    <span>{{ .placeholder | default "Image to come" }}</span>
+  </div>
+{{ end }}

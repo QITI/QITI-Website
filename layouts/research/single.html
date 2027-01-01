@@ -1,143 +1,77 @@
-{{/* layouts/research/single.html */}}
+{{/* layouts/research/single.html: a research direction (or other research page), as a long-form document.
+     Top: back link, title, question and summary beside the representative illustration.
+     Then the page's own text (headings, figures, equations, references), then related publications
+     taken from the publication records: the files listed in "publications" plus any publication whose
+     research_areas contains this page's research_area. */}}
 {{ define "header" }}{{ partial "site-navigation.html" . }}{{ end }}
 
 {{ define "main" }}
+{{ if .Params.math }}{{ partial "mathjax.html" . }}{{ end }}
 
-{{/* ===== Determine research_area term for filtering publications ===== */}}
-{{ $term := "" }}
-{{ with .Params.research_area }}
-  {{ $term = . }}
-{{ else }}
-  {{ if .File }}{{ $term = .File.TranslationBaseName }}{{ end }}
-{{ end }}
-
-{{/* ===== Gather publications and filter by research_areas ===== */}}
-{{ $pubSection := site.GetPage "section" "publications" }}
+{{/* ===== related publications ===== */}}
 {{ $pubs := slice }}
-{{ if $pubSection }}
-  {{ $pubs = $pubSection.RegularPagesRecursive }}
+{{ $pubSection := site.GetPage "section" "publications" }}
+{{ $allPubs := cond (ne $pubSection nil) $pubSection.RegularPagesRecursive slice }}
+{{ range .Params.publications }}
+  {{ $name := . }}
+  {{ range where $allPubs "File.LogicalName" $name }}{{ $pubs = $pubs | append . }}{{ end }}
 {{ end }}
-{{ $matches := where $pubs ".Params.research_areas" "intersect" (slice $term) }}
-{{ $matches = sort $matches "Date" "desc" }}
-
-{{/* ===== Hero image logic (parallel to Publications single + Research list cards) ===== */}}
-{{ $showImg := false }}
-{{ $imgURL := "" }}
-
-{{/* Option A: front matter image under /static/ (like Publications single checks) */}}
-{{ if .Params.image }}
-  {{ if (fileExists (printf "%s%s" "static/" .Params.image)) }}
-    {{ $showImg = true }}
-    {{ $imgURL = .Params.image | relURL }}
-  {{ end }}
+{{ with .Params.research_area }}
+  {{ range where $allPubs ".Params.research_areas" "intersect" (slice .) }}{{ $pubs = $pubs | append . }}{{ end }}
 {{ end }}
+{{ $pubs = sort ($pubs | uniq) "Date" "desc" }}
 
-{{/* Option A2: allow hero_image under /static/ as well */}}
-{{ if and (not $showImg) .Params.hero_image }}
-  {{ if (fileExists (printf "%s%s" "static/" .Params.hero_image)) }}
-    {{ $showImg = true }}
-    {{ $imgURL = .Params.hero_image | relURL }}
-  {{ end }}
-{{ end }}
+{{/* ===== illustration: image under static/ (image or hero_image), else a labelled placeholder ===== */}}
+{{ $img := .Params.image | default (.Params.hero_image | default "") }}
+{{ $img = strings.TrimPrefix "/" $img }}
 
-{{/* Option B: page bundle resource (featured*, cover*, hero*) like your Research list */}}
-{{ if not $showImg }}
-  {{ with (.Resources.GetMatch "featured*") }}
-    {{ $showImg = true }}
-    {{ $imgURL = .RelPermalink }}
-  {{ else }}
-    {{ with (.Resources.GetMatch "cover*") }}
-      {{ $showImg = true }}
-      {{ $imgURL = .RelPermalink }}
-    {{ else }}
-      {{ with (.Resources.GetMatch "hero*") }}
-        {{ $showImg = true }}
-        {{ $imgURL = .RelPermalink }}
-      {{ end }}
-    {{ end }}
-  {{ end }}
-{{ end }}
-
-<article class="qiti-flat dark-gray pv3 ph0 mh2 center" style="background-color: rgb(250,248,250)">
-  <div class="center mw8 ph3 ph4-ns">
-
-    {{/* Back link (same idea as Publications single) */}}
-    <div class="pt2 pb2">
-      <a href="{{ "/research/" | relURL }}" class="link dim dark-gray f6">
-        ← Back to Research Directions
-      </a>
-    </div>
-
-    {{/* =========================
-        Row 1: Image | Title+Summary
-        (parallel to Publications single layout)
-       ========================= */}}
-    <section class="pb3">
-      <div class="flex flex-column flex-row-ns nl2 nr2 items-stretch">
-
-        {{ if $showImg }}
-          <div class="w-100 w-third-ns ph2 mb3">
-            <div class="ba b--black-10 bg-white pa3 h-100">
-              <img src="{{ $imgURL }}" alt="Image for {{ .Title }}"
-                   loading="lazy" decoding="async"
-                   style="display:block; width:100%; height:auto;">
-            </div>
-          </div>
-        {{ end }}
-
-        <div class="w-100 {{ if $showImg }}w-two-thirds-ns{{ end }} ph2 mb3">
-          <div class="ba b--black-10 bg-white pa3 h-100 qiti-hero-card">
-            <h1 class="f4 f3-l fw7 near-black mt2 mb2 lh-title">
-              {{ .Title }}
-            </h1>
-            {{ with .RawSummary }}
-              <p class="f5 mid-gray mt0 mb0">
-                {{ . }}
-              </p>
-            {{ end }}
-          </div>
+<div class="qiti-home qiti-research-single">
+  <header class="qiti-pagehead qiti-rs-head">
+    <div class="qiti-home-wrap">
+      <p class="qiti-backlink"><a href="{{ "/research/#directions" | relURL }}">← Research directions</a></p>
+      <div class="qiti-rs-hero{{ if not $img }}{{ if not .Params.placeholder }} is-textonly{{ end }}{{ end }}">
+        <div class="qiti-rs-hero-text">
+          <h1 class="qiti-home-h1 qiti-pagehead-h1">{{ .Title }}</h1>
+          {{ with .Params.question }}<p class="qiti-home-lede qiti-rs-question">{{ . }}</p>{{ end }}
+          {{ with .RawSummary }}<p class="qiti-home-herotext qiti-rs-summary">{{ . }}</p>{{ end }}
         </div>
-
-      </div>
-    </section>
-
-    {{/* Main content */}}
-   <section class="pb4">
-  <div class="pa0 qiti-longform">
-    <div class="lh-copy f5 dark-gray">
-      {{ .Content }}
-    </div>
-  </div>
-</section>
-
-
-    {{/* Related publications */}}
-    <section class="pb5">
-      <div class="flex items-center justify-between flex-wrap">
-        <h2 class="f3 fw6 near-black mt0 mb2">Related publications</h2>
-        {{ if gt (len $matches) 0 }}
-          <div class="f6 mid-gray mb2">
-            Showing {{ len $matches }} item(s)
-          </div>
+        {{ if or $img .Params.placeholder }}
+        <figure class="qiti-rs-hero-media">
+          {{ partial "home-image.html" (dict "src" $img "alt" (.Params.image_alt | default "") "w" 16 "h" 10 "widths" (slice 500 800 1200) "sizes" "(min-width: 60em) 520px, 100vw" "eager" true "fit" (.Params.image_fit | default false) "placeholder" (.Params.placeholder | default "Illustration to come")) }}
+          {{ with .Params.image_caption }}<figcaption>{{ . }}</figcaption>{{ end }}
+        </figure>
         {{ end }}
       </div>
+    </div>
+  </header>
 
-      {{ if gt (len $matches) 0 }}
-        <div class="flex flex-wrap nl2 nr2 items-stretch">
-          {{ range first 12 $matches }}
-            {{ partial "qiti-pub-card.html" . }}
-          {{ end }}
-        </div>
-      {{ else }}
-        <div class="ba b--black-10 bg-white pa3">
-          <p class="f6 mid-gray mt0 mb0">
-            No publications have been tagged for this research area yet.
-          </p>
-        </div>
-      {{ end }}
-    </section>
-
+  {{/* the long-form text; left out while the file holds nothing but editing notes (HTML comments) */}}
+  {{ $body := strings.TrimSpace (replaceRE `(?s)<!--.*?-->` "" .RawContent) }}
+  {{ if $body }}
+  <div class="qiti-home-wrap">
+    <div class="qiti-longdoc">{{ .Content }}</div>
   </div>
-</article>
+  {{ end }}
 
+  {{ with $pubs }}
+  <section class="qiti-rs-pubs{{ if not $body }} is-first{{ end }}" id="publications" aria-labelledby="rs-pubs-title">
+    <div class="qiti-home-wrap">
+      <h2 id="rs-pubs-title" class="qiti-home-h2 qiti-home-h2--small">Related publications</h2>
+      <ol class="qiti-prof-publist qiti-rs-publist">
+        {{ range . }}
+          {{ $kind := partial "pub-kind.html" . }}
+          <li>
+            <a class="qiti-prof-pubtitle" href="{{ .RelPermalink }}">{{ .Title }}</a>
+            {{ if and $kind (ne $kind "Article") }}<span class="qiti-prof-tag">{{ $kind }}</span>{{ end }}
+            <div class="qiti-prof-authors">{{ partial "authorList.html" (dict "pub" . "highlightTags" "") }}</div>
+            <div class="qiti-prof-venue">{{ partial "journal-link-bar.html" . }}</div>
+            {{ if .Params.equalContribution }}<div class="qiti-equal-note">* Equal contribution</div>{{ end }}
+          </li>
+        {{ end }}
+      </ol>
+      <p class="qiti-rs-allpubs"><a class="qiti-home-link" href="{{ "/publications/" | relURL }}">All publications {{ `<svg class="qiti-home-arr" viewBox="0 0 16 16" width="14" height="14" aria-hidden="true"><path d="M3 8h9M8.5 4.5 12 8l-3.5 3.5" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/></svg>` | safeHTML }}</a></p>
+    </div>
+  </section>
+  {{ end }}
+</div>
 {{ end }}

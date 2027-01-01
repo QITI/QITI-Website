@@ -1,0 +1,214 @@
+# Homepage content (layouts/index.html reads this file).
+# Edit the words, links and images here; the layout does not need to change.
+#
+# image: a path under static/ (e.g. "images/header/Bloodstone_33_ions.jpg").
+#        Leave it empty ("") to show a labelled placeholder box, with the text in "placeholder".
+# DRAFT: wording, numbers and images marked "placeholder" still need review before launch.
+
+hero:
+  title: "Designing quantum universes"
+  question: "What forms of quantum matter and dynamics become possible when we control not only the interactions between particles, but also how they exchange energy and information with their environment?"
+  text: "We develop programmable trapped-ion quantum simulators based on ytterbium and barium ions to explore this question, treating measurement, dissipation and environmental memory as controllable ingredients of quantum many-body dynamics."
+  led_by: "Prof. K. Rajibul Islam"        # shown as "Led by ...", linked to the PI's profile (pi.page below)
+  affiliation:                            # one line each
+    - "Institute for Quantum Computing and Department of Physics and Astronomy"
+    - "University of Waterloo"
+  link: { label: "Explore our research", url: "/research/" }
+  image: "images/home/hero-ion-chain-33.jpg"     # cropped from images/header/Bloodstone_33_ions.jpg (crop only)
+  alt: "Fluorescence image of a chain of 33 trapped ytterbium ions in Bloodstone"
+  caption: "A chain of 33 ytterbium ions in Bloodstone (fluorescence image)."
+  placeholder: "Hero image: ion-chain fluorescence or trap photograph"
+
+approach:
+  title: "How do we turn scientific questions into experiments?"
+  intro: "Scientific questions motivate new methods of quantum control, which guide the design of our instruments. These instruments, in turn, open new avenues of scientific inquiry."
+  parts:
+    - anchor: "research"
+      title: "What physics do we want to explore?"
+      text: "Our scientific goal is to uncover new phases of quantum matter and collective dynamical phenomena that emerge when coherent many-body interactions compete with measurement and dissipation, and to explore how environmental memory shapes these phenomena."
+      link: { label: "Research", url: "/research/" }
+      image: ""
+      placeholder: "Image: interacting spins / quantum matter"
+    - anchor: "architecture"
+      title: "What quantum control do we need?"
+      text: "To access these regimes experimentally, we develop methods for engineering new classes of interactions and performing direct, in situ mid-circuit measurement and reset of individual ions while preserving the quantum information stored in neighbouring qubits."
+      link: { label: "Optical qubit control", url: "/research/optical-qubit-control/" }
+      image: ""
+      placeholder: "Image: addressing a single ion in a chain"
+    - anchor: "processors"
+      title: "How do we realize these capabilities?"
+      text: "To realize these capabilities, we design and build trapped-ion quantum processors, often from the ground up. The resulting instruments become tools for discovery across a broad range of scientific problems, extending well beyond the questions that originally motivated their development."
+      link: { label: "Our processors", url: "/processors/" }
+      image: ""
+      placeholder: "Image: trap or vacuum-system photograph"
+
+processors:
+  title: "Our quantum processors"
+  intro: "We develop complementary trapped-ion quantum processors to explore different regimes of quantum control and simulation."
+  all: { label: "All processors, including Amethyst", url: "/processors/" }
+
+bloodstone:                    # name, subtitle, text, the "32+" fact and photo come from content/processors/bloodstone.md
+  page: "processors/bloodstone.md"
+  placeholder: "Image: Bloodstone apparatus"
+
+beryl:                         # from content/processors/beryl.md
+  page: "processors/beryl.md"
+  placeholder: "Image: Beryl apparatus"
+
+highlights:
+  title: "Selected research highlights"
+  links:
+    - { label: "All publications", url: "/publications/" }
+    - { label: "Research timeline", url: "#progress" }
+  # Change the featured results here; the homepage code does not need to change. Three items fit one row.
+  # Each item:
+  #   title, text   the homepage wording
+  #   page          a file under content/: a publication, news story, processor page...
+  #                 its address and image are used; publications show journal (or Preprint) and year, news the date
+  #   image         optional: a different image or figure panel for the homepage (a path under static/)
+  #   link          optional, instead of page: { label: "...", url: "..." } (for example a milestone or outside page)
+  #   label, more   optional: override the small line above the title, and the link text ("Read the paper")
+  items:
+    - title: "An environment with memory"
+      page: "publications/2026/2026_Vogliano_Steady_states_single.md"
+      text: "An engineered environment with memory produces steady-state behaviour that the corresponding memoryless environment cannot."
+    - title: "Measuring qubits while preserving their neighbours"
+      page: "publications/2024/2024-Motlakunta-preserving-a-qubit-crosstalk-paper.md"
+      text: "State-destroying operations on one ion, a few micrometres from a neighbour whose quantum information is preserved."
+    - title: "Programmable spin interactions"
+      page: "publications/2023/2023-Kotibhaskar-XY-paper.md"
+      text: "Programmable XY-type couplings from parallel spin-dependent forces on the same motional modes."
+
+impact:
+  title: "Beyond the laboratory"
+  text: "Building new scientific instruments often requires solving technical problems that are shared by many research laboratories. Through open-source collaboration and entrepreneurship, we seek to make the resulting technologies available to a broader community, enabling others to build upon and further develop them."
+  items:
+    - title: "Open Quantum Design"
+      text: "Open hardware and software for collaborative quantum technology development. Bloodstone's hardware designs and its control stack are part of an effort to let others inspect, reproduce and build upon quantum technology."
+      link: { label: "Explore OQD", url: "https://openquantumdesign.org/" }
+      image: "images/home/whatwedo-oqd.webp"
+      alt: "Open Quantum Design"
+      placeholder: "Image: OQD engineering illustration or full-stack diagram"
+    - title: "Lightflow Optics"
+      text: "Optical design tools born from the challenges of building scientific instruments, co-founded by researchers from our laboratory."
+      link: { label: "Read about Lightflow", url: "/news/lightflow/" }
+      image: "images/news/lightflow-optics.webp"
+      alt: "Lightflow Optics"
+      placeholder: "Image: Lightflow design-environment screenshot"
+
+progress:
+  title: "From an empty laboratory to new science"
+  text: "Experimental and technological milestones, from an empty laboratory in 2017 to increasingly ambitious experiments. Select a year, or step through the stories one by one."
+  # Each year holds one or more stories, shown in order. To add a milestone, add a story (or a year); the layout does not change.
+  # A story:  title, text, image (a path under static/; empty = labelled placeholder), alt,
+  #           fit: true for scientific figures (shown whole), false/omitted for photographs (cropped to fill),
+  #           link: { label, url }  or  page: a file under content/ (its address is used, and its image if no image is given),
+  #           review: true = awaiting approval: shown only in the local preview (hugo server), never on the public site.
+  years:
+    - year: "2017"
+      title: "Establishing the laboratory"
+      stories:
+        - title: "Starting from an empty laboratory"
+          text: "The group begins in an empty laboratory and builds its first experimental infrastructure."
+          image: ""
+          placeholder: "Archival photograph: the empty laboratory, 2017"
+          page: "news/older/20170628_temp_home_QITI_lab.md"
+          label: "The lab's first home"
+    - year: "2019"
+      title: "Amethyst"
+      stories:
+        - title: "Amethyst traps its first ions"
+          text: "Development of our first-generation trapped-ion quantum simulator, and the first trapped ions in Amethyst."
+          image: "images/news/First_ions.jpg"
+          alt: "Fluorescence image of the first ions trapped in Amethyst"
+          fit: true
+          link: { label: "About Amethyst", url: "/processors/amethyst/" }
+    - year: "2021"
+      title: "Holographic optical addressing"
+      stories:
+        - title: "Programmable holographic addressing of individual ions"
+          text: "Demonstration of programmable, high-precision holographic addressing of individual trapped ions."
+          page: "publications/2021/2021-Shih-DMD-paper.md"
+          fit: true
+          label: "Read the paper"
+    - year: "2024"
+      title: "New quantum control capabilities and Bloodstone"
+      stories:
+        - title: "Measurement and reset while preserving a neighbouring qubit"
+          text: "Experimental demonstration of the feasibility of direct measurement and reset of one ion while preserving the quantum information in its neighbour."
+          page: "publications/2024/2024-Motlakunta-preserving-a-qubit-crosstalk-paper.md"
+          fit: true
+          label: "Read the paper"
+        - title: "Programmable XY-type spin interactions"
+          text: "Programmable XY-type couplings from parallel spin-dependent forces on the same motional modes."
+          page: "publications/2023/2023-Kotibhaskar-XY-paper.md"
+          fit: true
+          label: "Read the paper"
+        - title: "Bloodstone traps its first ions"
+          text: "Bloodstone traps its first ions: a linear chain of 25 ytterbium ions."
+          page: "news/2024/20241001_Bloodstone_first_ion.md"
+          image: "images/news/bloodstone_ions_heatmap_taller.png"
+          alt: "Fluorescence image of a chain of 25 ytterbium ions in Bloodstone"
+          fit: true
+          label: "Read the news"
+    - year: "2026"
+      title: "Experimental capabilities and new science"
+      stories:
+        - title: "Beryl traps its first barium ions"
+          text: "Beryl traps its first Ba⁺ ions, starting calibrations with the ions themselves as the most sensitive probes."
+          page: "news/2026/20260109_Beryl_first_trapping.md"
+          fit: true
+          label: "Read the news"
+        - title: "Single-qubit benchmarking on Bloodstone"
+          text: "Benchmarking of single-qubit operations on Bloodstone. Wording and figures to follow after review."
+          image: ""
+          placeholder: "Figure: single-qubit benchmarking"
+          link: { label: "About Bloodstone", url: "/processors/bloodstone/" }
+          review: true
+        - title: "Steady states in an engineered non-Markovian environment"
+          text: "Experimental investigation of the steady states of a single trapped-ion spin coupled to an engineered environment with memory."
+          page: "publications/2026/2026_Vogliano_Steady_states_single.md"
+          fit: true
+          label: "Read the paper"
+        - title: "First two-qubit entangling operations on Bloodstone"
+          text: "Initial demonstration of two-qubit entangling operations on Bloodstone. Wording and figures to follow after review."
+          image: ""
+          placeholder: "Figure: two-qubit entangling operation"
+          link: { label: "About Bloodstone", url: "/processors/bloodstone/" }
+          review: true
+        - title: "End to end through an open full-stack control system"
+          text: "End-to-end execution of a quantum operation through the open full-stack control system developed with Open Quantum Design and its collaborators. Wording and collaborators to be confirmed."
+          image: ""
+          placeholder: "Diagram or photograph: the open full stack"
+          link: { label: "Open Quantum Design", url: "#impact" }
+          review: true
+
+learn:                         # a compact strip until the learning resources exist
+  title: "Learning and research resources"
+  text: "Explore selected introductions to quantum science, technical resources for trapped-ion physics, numerical tools and experimental demonstrations developed in our laboratory. We are also developing educational resources based on experimental data from our quantum processors."
+  link: { label: "Explore learning resources", url: "/learn/" }
+  image: ""
+  placeholder: "Image: Bloch sphere, Paul-trap trajectory or normal modes"
+
+people:
+  title: "People and opportunities"
+  text: "Physicists and engineers working side by side: students own their projects, from optics and electronics to vacuum systems, control software and the physics they make possible."
+  links:
+    - { label: "Meet the group", url: "/members/" }
+    - { label: "Join us", url: "/join/" }
+  image: "images/group/2025_front_of_QNC.JPG"
+  alt: "The QITI group in front of the Quantum-Nano Centre"
+  placeholder: "Image: group photograph"
+
+pi:                            # the principal investigator card in "People and opportunities"
+  page: "members/Rajibul-Islam.md"   # photo, name and title come from this profile
+  title: "Principal investigator"
+  name: "Prof. K. Rajibul Islam"     # optional; if empty, the profile's title is used
+  text: "Leads the group's research on trapped-ion quantum simulation, quantum architectures and the instruments behind them."
+  links:
+    - { label: "Profile", url: "/members/rajibul-islam/" }
+    - { label: "Publications", url: "/members/rajibul-islam/#publications" }
+
+news:                          # stories marked  featured: true  in their front matter (content/news/...), newest first
+  title: "Featured news"
+  count: 3                     # at most this many; if none are featured, the latest news is shown

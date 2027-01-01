@@ -1,11 +1,12 @@
 {{ define "main" }}
 {{ partial "mathjax.html"}}
-<article class="pv2 mw7-l nested-copy-line-height nested-img center">
+<article class="qiti-deflist nested-copy-line-height nested-img">
+<div class="qiti-home-wrap">
 {{ if .Params.nav }}
   {{ partial "nav-bar.html" .Params.nav }}
 {{ end }}
   {{ with .Content }}
-    <section class="center f4 lh-copy ">
+    <section class="qiti-longdoc qiti-deflist-body">
       {{- . -}}
     </section>
   {{ end }}
@@ -22,5 +23,6 @@
     {{ end }}
   </section>
   {{- template "_internal/pagination.html" . -}}
+</div>
 </article>
 {{ end }}

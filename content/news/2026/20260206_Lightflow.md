@@ -1,6 +1,7 @@
 ---
 title: "LightFlow Optics: A new lab startup for web-based optical circuit design"
 date: 2024-04-04
+featured: true                      # shown under "Featured news" on the homepage
 summary: "LightFlow Optics, co-founded in 2024 by Sainath Motlakunta, Chung-You (Gilbert) Shih, and Prof. Rajibul Islam, is building a cloud-based platform to design, visualize, and fabricate optical circuits with faster iteration and streamlined handoff to manufacturing."
 news_id: "lightflow"                 # <--- add this
 image: "images/news/lightflow-optics.webp"

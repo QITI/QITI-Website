@@ -38,43 +38,51 @@ featured_news_id = "lightflow"
       xhtml = false
 
 [menu]
-
+  # Main navigation. Items without a page yet point to a section of the homepage (/#...).
   [[menu.mainmenu]]
     name = "Research"
-    identifier = "research"
-    url = "#"
-    weight = 10
-
-    [[menu.mainmenu]]
-    name = "Research Themes"
-    parent = "research"
     url = "/research/"
-    weight = 11
-
-   [[menu.mainmenu]]
-    name = "Our Processors"
-    parent = "research"
+    weight = 10
+  [[menu.mainmenu]]
+    name = "Processors"
     url = "/processors/"
-    weight = 12
-[[menu.mainmenu]]
-    name = "Members"
-    url = "/members/"
-    weight = 20
-
+    weight = 30
   [[menu.mainmenu]]
     name = "Publications"
+    identifier = "publications"
     url = "/publications/"
-    weight = 30
-
-  [[menu.mainmenu]]
-    name = "News"
-    url = "/news/"
     weight = 40
-
+    [[menu.mainmenu]]
+      name = "All publications"
+      parent = "publications"
+      url = "/publications/"
+      weight = 41
+    [[menu.mainmenu]]
+      name = "Research highlights"
+      parent = "publications"
+      url = "/#results"
+      weight = 42
+    [[menu.mainmenu]]
+      name = "News"
+      parent = "publications"
+      url = "/news/"
+      weight = 43
   [[menu.mainmenu]]
-    name = "Join"
-    url = "/join/"
+    name = "Impact"
+    url = "/#impact"
     weight = 50
+  [[menu.mainmenu]]
+    name = "Learn"
+    url = "/learn/"
+    weight = 60
+  [[menu.mainmenu]]
+    name = "People"
+    url = "/members/"
+    weight = 70
+  [[menu.mainmenu]]
+    name = "Join us"
+    url = "/join/"
+    weight = 80
 
 
 [permalinks]

@@ -1,6 +1,7 @@
 ---
 title: "Beryl traps its first ions!"
 date: 2026-01-09
+featured: true                      # shown under "Featured news" on the homepage
 summary: "The Beryl trap has trapped Barium-138!"
 news_id: "Beryl Traps"                 # <--- add this
 image: "images/news/Beryl_Ba138.webp"
